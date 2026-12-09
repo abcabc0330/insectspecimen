@@ -281,3 +281,50 @@ body { background: var(--bg); color: var(--ink); }
 .hero-trust { color: var(--ink-soft); }
 .hero .btn-outline { border-color: var(--ink); color: var(--ink); }
 .hero .btn-outline:hover { background: var(--ink); color: #fff; }
+
+/* ===== MIMIC minimal Shopify stores (Bits&Bugs / BugFrames) ===== */
+:root{
+  --bg:#ffffff; --card:#ffffff; --ink:#111111; --ink-soft:#6b6b6b;
+  --primary:#1a1a1a; --primary-dark:#000000; --accent:#1a1a1a; --line:#e8e8e8;
+}
+body{ background:#fff; color:#111; }
+.topbar{ background:#111; color:#f4f4f4; border:0; }
+.site-header{ background:#fff; border-bottom:1px solid var(--line); }
+/* serif display headings */
+.hero h1,.hero-compact h1,.section-title,h2,.order-done h1{ font-family:Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:.2px; }
+/* minimal hero */
+.hero,.hero-compact{ background:#fafafa; color:#111; border-bottom:1px solid var(--line); }
+.hero h1,.hero-compact h1{ color:#111; }
+.hero h1 .accent,.hero-compact h1 .accent{ color:#111; }
+.hero-sub,.hero-compact p,.hero-trust{ color:#666; }
+/* black square buttons */
+.btn,.btn-primary{ background:#1a1a1a; color:#fff; border-radius:2px; }
+.btn-primary:hover{ background:#000; }
+.btn-outline{ border:1px solid #111; color:#111; border-radius:2px; }
+.hero .btn-outline,.hero-compact .btn-outline{ border-color:#111; color:#111; }
+.hero .btn-outline:hover,.hero-compact .btn-outline:hover{ background:#111; color:#fff; }
+/* product cards: borderless, flush image */
+.card{ padding:0; border:0; box-shadow:none; border-radius:0; background:#fff; }
+.card:hover{ transform:none; box-shadow:none; }
+.card .img-slot{ margin:0; border-radius:0; border:0; aspect-ratio:1/1; background:#f2f2f2; }
+.card h3{ padding:12px 12px 0; margin:0 0 4px; font-size:.95rem; }
+.card p,.card .latin{ padding:0 12px; font-size:.85rem; color:#666; }
+.card .species-facts{ padding:0 12px; margin:8px 0; }
+.card .card-link.btn-add{ margin:12px 12px 14px; display:block; text-align:center; background:#1a1a1a; color:#fff; border-radius:2px; }
+.shop-card{ border:0; box-shadow:none; border-radius:0; background:#fff; }
+.shop-card:hover{ transform:none; box-shadow:none; }
+.shop-img{ border-radius:0; background:#f2f2f2; }
+.shop-cta{ background:#1a1a1a; border-radius:2px; }
+.shop-card:hover .shop-cta{ background:#000; }
+/* trust + banner minimal */
+.trust-row{ background:#fafafa; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.native-banner{ background:#fafafa; border:1px solid var(--line); border-radius:0; }
+.native-banner .btn-primary{ background:#1a1a1a; }
+.native-banner .btn-primary:hover{ background:#000; }
+.site-footer{ background:#111; color:#cfcfcf; }
+.section-alt{ background:#fafafa; }
+.cat-tile{ border:0; border-radius:0; background:#fff; }
+.cat-tile span{ font-size:.82rem; text-transform:uppercase; letter-spacing:.5px; }
+/* force outline buttons transparent bg so text is visible on light hero */
+.btn-outline, .hero .btn-outline, .hero-compact .btn-outline { background: transparent !important; }
+.hero .btn-outline:hover, .hero-compact .btn-outline:hover { background:#111 !important; color:#fff !important; }
