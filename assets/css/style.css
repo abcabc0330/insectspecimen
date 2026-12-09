@@ -130,3 +130,10 @@ img { max-width: 100%; display: block; }
 }
 .img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .img-slot .ph-label { font-style: italic; opacity: .8; }
+
+/* Ecommerce product card additions */
+.card .price { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin: 4px 0 12px; }
+.card .price small { font-size: .78rem; font-weight: 500; color: var(--ink-soft); }
+.card .card-link.btn-add { display:inline-block; background:var(--primary); color:#fff; padding:9px 16px; border-radius:8px; font-size:.88rem; font-weight:700; }
+.card .card-link.btn-add:hover { background:var(--primary-dark); }
+.picks .pick .price { font-size:1.05rem; font-weight:800; color:var(--primary); margin:8px 0 10px; }
