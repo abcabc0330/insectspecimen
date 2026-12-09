@@ -3,6 +3,7 @@
   <url><loc>https://insectspecimen.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://insectspecimen.com/unmounted</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://insectspecimen.com/framed</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://insectspecimen.com/bug-frames</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://insectspecimen.com/beetles</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://insectspecimen.com/wholesale</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://insectspecimen.com/sourcing-compliance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
