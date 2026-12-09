@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | InsectSpecimen</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar">Wholesale insect specimens · Ethically sourced · No minimum order · Worldwide shipping</div>
+<header class="site-header"><div class="nav-row">
+  <a class="brand" href="/">Insect<span>Specimen</span></a>
+  <nav class="main-nav"><a href="/#shop">Shop</a><a href="/framed">Framed</a><a href="/unmounted">Unmounted</a><a href="/bug-frames">Bug Frames</a><a href="/framed-bugs">Single Framed Bugs</a><a href="/butterfly-company">Dried Specimens</a></nav>
+  <div class="nav-icons"><a href="#" id="cart-btn" class="cart-ico" aria-label="Cart">&#128722;<span class="cart-badge">0</span></a></div>
+</div></header>
+
+<main id="checkout-main">
+  <div class="checkout-wrap">
+    <h1>Checkout</h1>
+    <div class="order-summary" id="order-summary">
+      <h3>Order summary</h3>
+      <div id="order-lines"><p class="cart-empty">Your cart is empty.</p></div>
+      <p class="cart-note" style="margin-top:10px">Wholesale inquiry — final pricing confirmed by our team. No payment is taken online.</p>
+    </div>
+
+    <form id="checkout-form" class="checkout-form">
+      <div><label for="fname">First name</label><input id="fname" name="firstName" required></div>
+      <div><label for="lname">Last name</label><input id="lname" name="lastName" required></div>
+      <div class="full"><label for="company">Company / shop (optional)</label><input id="company" name="company"></div>
+      <div class="full"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+      <div class="full"><label for="address">Address</label><input id="address" name="address" required></div>
+      <div><label for="city">City</label><input id="city" name="city" required></div>
+      <div><label for="zip">Postcode / ZIP</label><input id="zip" name="zip" required></div>
+      <div class="full"><label for="country">Country</label>
+        <select id="country" name="country">
+          <option>United States</option><option>United Kingdom</option><option>Canada</option>
+          <option>Australia</option><option>Germany</option><option>France</option>
+          <option>Netherlands</option><option>Italy</option><option>Spain</option>
+          <option>Japan</option><option>Other</option>
+        </select>
+      </div>
+      <div class="full"><label for="notes">Order notes / custom requirements (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+      <button class="btn btn-primary full" type="submit">Place Order — No Payment</button>
+    </form>
+    <p class="note">This is a wholesale inquiry checkout. Submitting sends your order list to our team; we confirm stock, pricing and shipping before any payment. No card details are collected online.</p>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <div><strong>InsectSpecimen</strong><p>sales@insectspecimen.com</p></div>
+  <nav><a href="/framed">Framed</a><a href="/unmounted">Unmounted</a><a href="/bug-frames">Bug Frames</a><a href="/framed-bugs">Single Framed Bugs</a><a href="/butterfly-company">Dried Specimens</a><a href="/beetles">Beetles &amp; Scorpions</a><a href="/wholesale">Wholesale</a></nav>
+  <p class="fine">© 2026 InsectSpecimen. Ethically sourced, non-CITES, farm-raised preserved specimens only.</p>
+</div></footer>
+
+<script>
+/* render order summary on checkout page */
+(function(){
+  try{
+    var items=JSON.parse(localStorage.getItem('is_cart_v1')||'[]');
+    var box=document.getElementById('order-lines');
+    if(items.length){
+      box.innerHTML=items.map(function(i){
+        return '<div class="order-line"><span>'+i.name+'</span><span>&times; '+i.qty+'</span></div>';
+      }).join('')+'<div class="order-line" style="font-weight:700;border:none;margin-top:8px"><span>Total items</span><span>'+items.reduce(function(s,i){return s+i.qty;},0)+'</span></div>';
+    }
+  }catch(e){}
+})();
+</script>
+<script src="/assets/js/cart.js"></script>
+</body>
+</html>
