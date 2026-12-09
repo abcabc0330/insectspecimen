@@ -236,3 +236,9 @@ body.cart-open .cart-drawer { transform:translateX(0); }
 .native-banner .btn-primary { background:var(--accent); flex-shrink:0; }
 .native-banner .btn-primary:hover { background:#a3762f; }
 @media (max-width:640px){ .native-banner { flex-direction:column; text-align:center; } }
+/* species fact list on native-species page */
+.card .latin { font-size:.9rem; color:var(--ink-soft); margin:-2px 0 10px; }
+.species-facts { list-style:none; margin:0 0 14px; padding:0; font-size:.82rem; line-height:1.55; color:var(--ink-soft); }
+.species-facts li { padding-left:14px; position:relative; margin-bottom:4px; }
+.species-facts li::before { content:"›"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+.species-facts b { color:var(--ink); font-weight:700; }
