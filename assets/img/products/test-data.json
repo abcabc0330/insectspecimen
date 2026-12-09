@@ -1,0 +1,72 @@
+[
+  {
+    "file": "/assets/img/products/moths/atlas-moth.jpg",
+    "category": "moths",
+    "common": "Atlas Moth",
+    "latin": "Attacus atlas",
+    "price": 89
+  },
+  {
+    "file": "/assets/img/products/moths/luna-moon.jpg",
+    "category": "moths",
+    "common": "Chinese Moon Moth",
+    "latin": "Actias selene",
+    "price": 75
+  },
+  {
+    "file": "/assets/img/products/moths/ghost-moth.jpg",
+    "category": "moths",
+    "common": "Death's-head Hawk Moth",
+    "latin": "Acherontia atropos",
+    "price": 65
+  },
+  {
+    "file": "/assets/img/products/butterflies/dead-leaf.jpg",
+    "category": "butterflies",
+    "common": "Dead Leaf Butterfly",
+    "latin": "Kallima inachus",
+    "price": 55
+  },
+  {
+    "file": "/assets/img/products/butterflies/swallowtail.jpg",
+    "category": "butterflies",
+    "common": "Common Swallowtail",
+    "latin": "Papilio machaon",
+    "price": 48
+  },
+  {
+    "file": "/assets/img/products/butterflies/blue-morpho.jpg",
+    "category": "butterflies",
+    "common": "Blue Morpho",
+    "latin": "Morpho menelaus",
+    "price": 120
+  },
+  {
+    "file": "/assets/img/products/beetles/jewel-beetle.jpg",
+    "category": "beetles",
+    "common": "Jewel Beetle Set",
+    "latin": "Chrysochroa fulgidissima",
+    "price": 72
+  },
+  {
+    "file": "/assets/img/products/beetles/stag-beetle.jpg",
+    "category": "beetles",
+    "common": "Stag Beetle",
+    "latin": "Dorcus hopei",
+    "price": 68
+  },
+  {
+    "file": "/assets/img/products/beetles/rhinoceros.jpg",
+    "category": "beetles",
+    "common": "Rhinoceros Beetle",
+    "latin": "Trypoxylus dichotomus",
+    "price": 58
+  },
+  {
+    "file": "/assets/img/products/scorpions/scorpion.jpg",
+    "category": "scorpions",
+    "common": "Scorpion Display",
+    "latin": "Mesobuthus martensii",
+    "price": 62
+  }
+]
