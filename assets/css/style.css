@@ -111,3 +111,22 @@ img { max-width: 100%; display: block; }
   .section { padding: 48px 0; }
   .rfq { grid-template-columns: 1fr; }
 }
+
+/* Product image slots (placeholder until real photos dropped in) */
+.img-slot {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #eae6dc, #d8d2c4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #8a8478;
+  font-size: 0.8rem;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-slot .ph-label { font-style: italic; opacity: .8; }
