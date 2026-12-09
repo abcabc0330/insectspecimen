@@ -229,3 +229,10 @@ body.cart-open .cart-drawer { transform:translateX(0); }
 .order-check { width:64px; height:64px; border-radius:50%; background:var(--primary); color:#fff; font-size:2rem; display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
 .order-done h1 { margin-bottom:10px; }
 @media (max-width:600px){ .checkout-form { grid-template-columns:1fr; } }
+/* native species banner on homepage */
+.native-banner { display:flex; align-items:center; justify-content:space-between; gap:20px; background:linear-gradient(120deg,#1c2b20,#2f5d3a); color:#fff; border-radius:12px; padding:26px 32px; margin:26px auto; max-width:1120px; }
+.native-banner h3 { font-size:1.3rem; margin-bottom:4px; }
+.native-banner p { color:#cdd8cd; font-size:.92rem; }
+.native-banner .btn-primary { background:var(--accent); flex-shrink:0; }
+.native-banner .btn-primary:hover { background:#a3762f; }
+@media (max-width:640px){ .native-banner { flex-direction:column; text-align:center; } }
