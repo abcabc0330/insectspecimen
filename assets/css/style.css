@@ -242,3 +242,42 @@ body.cart-open .cart-drawer { transform:translateX(0); }
 .species-facts li { padding-left:14px; position:relative; margin-bottom:4px; }
 .species-facts li::before { content:"›"; position:absolute; left:0; color:var(--accent); font-weight:700; }
 .species-facts b { color:var(--ink); font-weight:700; }
+
+/* ===== NATURAL HISTORY PALETTE (replaces tech-green) ===== */
+:root {
+  --bg: #f4ecdb;          /* kraft paper */
+  --card: #fffdf7;
+  --ink: #2b241b;         /* deep ink-brown */
+  --ink-soft: #6f6354;
+  --primary: #6b4a26;     /* warm walnut */
+  --primary-dark: #4d3417;
+  --accent: #b8862f;      /* amber */
+  --line: #e3d8c3;
+}
+body { background: var(--bg); color: var(--ink); }
+.topbar { background: #ece1cd; color: #6f6354; border-bottom: 1px solid var(--line); }
+.site-header { background: var(--card); border-bottom: 1px solid var(--line); }
+.hero-compact { background: #efe4cf; color: var(--ink); border-bottom: 3px solid var(--accent); }
+.hero-compact h1 { color: var(--ink); }
+.hero-compact h1 .accent { color: var(--accent); }
+.hero-compact p { color: var(--ink-soft); }
+.hero-compact .btn-outline { border-color: var(--ink); color: var(--ink); }
+.hero-compact .btn-outline:hover { background: var(--ink); color: #fff; }
+.native-banner { background: #f0e6d2; color: var(--ink); border: 1px solid var(--line); }
+.native-banner h3 { color: var(--ink); }
+.native-banner p { color: var(--ink-soft); }
+.native-banner .btn-primary { background: var(--accent); }
+.native-banner .btn-primary:hover { background: #9e7126; }
+.site-footer { background: #2b241b; }
+.section-alt { background: #faf5ea; }
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); }
+
+/* inner pages use .hero (not .hero-compact) — recolor to match natural palette */
+.hero { background: #efe4cf; color: var(--ink); border-bottom: 3px solid var(--accent); }
+.hero h1 { color: var(--ink); }
+.hero h1 .accent { color: var(--accent); }
+.hero-sub { color: var(--ink-soft); }
+.hero-trust { color: var(--ink-soft); }
+.hero .btn-outline { border-color: var(--ink); color: var(--ink); }
+.hero .btn-outline:hover { background: var(--ink); color: #fff; }
