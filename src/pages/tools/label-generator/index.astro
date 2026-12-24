@@ -1,0 +1,882 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getRoute, site } from '../../../lib/routes';
+
+const route = getRoute('tool-label-generator');
+
+const months = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+const fontLadder = [4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: route.h1,
+  url: `${site.baseUrl}${route.slug}`,
+  url: 'https://insectspecimen.com/tools/label-generator/',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (browser)',
+  description:
+    'Free specimen label generator for entomology collections — locality, determination and catalog number labels, A4/Letter, millimetre-accurate sizing, DMS↔decimal coordinates, roman-numeral dates and vector PDF export.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<Base
+  title={route.title}
+  description={route.description}
+  description="Free specimen label generator for entomologists: locality (data) labels, determination labels and catalog number labels. A4 or Letter, millimetre-accurate sizing, font-size ladder, DMS↔decimal coordinates, roman-numeral dates, print-ready and vector PDF export. Runs entirely in your browser."
+  jsonLd={jsonLd}
+>
+  <section class="hero-compact lg-hero">
+    <div class="container">
+      <h1>{route.h1}</h1>
+      <p>
+        Museum-standard locality, determination and catalog-number labels. Millimetre-accurate sizing on A4 or
+        Letter, a proper font-size ladder, DMS↔decimal coordinates, roman-numeral collection dates, print CSS and
+        vector PDF export. Nothing you type leaves this page.
+      </p>
+    </div>
+  </section>
+
+  <div class="lg-wrap">
+    <form class="lg-form-panel" id="lg-form" autocomplete="off" onsubmit="return false">
+      <h2 class="lg-panel-title">Label data</h2>
+
+      <fieldset class="lg-fieldset">
+        <legend><label><input type="checkbox" id="includeLocality" checked /> Locality label (data label)</label></legend>
+
+        <div class="lg-row">
+          <label for="country">Country</label>
+          <input type="text" id="country" value="CHINA" />
+        </div>
+        <div class="lg-row">
+          <label for="region">Region / province</label>
+          <input type="text" id="region" value="Yunnan, Baoshan" />
+        </div>
+        <div class="lg-row">
+          <label for="locality">Locality</label>
+          <input type="text" id="locality" value="Gaoligong Shan, Nankang valley" />
+        </div>
+
+        <div class="lg-row lg-coord-row">
+          <label for="lat">Latitude</label>
+          <div class="lg-coord-inputs">
+            <input type="text" id="lat" value="24.9512" inputmode="decimal" />
+            <select id="latMode" class="lg-mini" aria-label="Latitude format">
+              <option value="dec" selected>decimal</option>
+              <option value="dms">DMS</option>
+            </select>
+          </div>
+        </div>
+        <div class="lg-row lg-coord-row">
+          <label for="lon">Longitude</label>
+          <div class="lg-coord-inputs">
+            <input type="text" id="lon" value="98.7500" inputmode="decimal" />
+            <select id="lonMode" class="lg-mini" aria-label="Longitude format">
+              <option value="dec" selected>decimal</option>
+              <option value="dms">DMS</option>
+            </select>
+          </div>
+        </div>
+        <p class="lg-hint" id="coordHint">DMS accepted, e.g. <code>24°57'04.3"N</code>.</p>
+
+        <div class="lg-row">
+          <label for="elevation">Elevation (m)</label>
+          <input type="text" id="elevation" value="1500" />
+        </div>
+
+        <div class="lg-row lg-date-row">
+          <label>Collection date</label>
+          <div class="lg-date-inputs">
+            <select id="colDay" class="lg-mini" aria-label="Day">{days.map((d) => <option value={d} selected={d === 12}>{d}</option>)}</select>
+            <select id="colMonth" class="lg-mini" aria-label="Month">
+              {months.map((m, i) => <option value={i + 1} selected={i === 6}>{m}</option>)}
+            </select>
+            <input type="text" id="colYear" class="lg-year" value="2024" inputmode="numeric" aria-label="Year" />
+          </div>
+        </div>
+
+        <div class="lg-row">
+          <label for="collector">Collector</label>
+          <input type="text" id="collector" value="Li Wei" />
+        </div>
+        <div class="lg-row">
+          <label for="method">Method / habitat</label>
+          <input type="text" id="method" value="beating, shrub layer" />
+        </div>
+      </fieldset>
+
+      <fieldset class="lg-fieldset">
+        <legend><label><input type="checkbox" id="includeDet" checked /> Determination label</label></legend>
+
+        <div class="lg-row">
+          <label for="genus">Genus</label>
+          <input type="text" id="genus" value="Papilio" />
+        </div>
+        <div class="lg-row">
+          <label for="species">Species / epithet</label>
+          <input type="text" id="species" value="bianor" />
+        </div>
+        <div class="lg-row">
+          <label for="author">Author, year</label>
+          <input type="text" id="author" value="Cramer, 1777" />
+        </div>
+        <div class="lg-row">
+          <label for="detBy">Determined by</label>
+          <input type="text" id="detBy" value="Li Wei" />
+        </div>
+        <div class="lg-row lg-date-row">
+          <label>Determination date</label>
+          <div class="lg-date-inputs">
+            <select id="detDay" class="lg-mini" aria-label="Det day"><option value="" selected>—</option>{days.map((d) => <option value={d}>{d}</option>)}</select>
+            <select id="detMonth" class="lg-mini" aria-label="Det month"><option value="" selected>—</option>{months.map((m, i) => <option value={i + 1}>{m}</option>)}</select>
+            <input type="text" id="detYear" class="lg-year" value="2024" inputmode="numeric" aria-label="Det year" />
+          </div>
+        </div>
+        <div class="lg-row">
+          <label for="sex">Sex</label>
+          <select id="sex">
+            <option value="" selected>—</option>
+            <option value="♂">♂ male</option>
+            <option value="♀">♀ female</option>
+            <option value="♂♀">♂♀ pair</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="lg-fieldset">
+        <legend><label><input type="checkbox" id="includeCatalog" checked /> Catalog number label</label></legend>
+        <div class="lg-row">
+          <label for="collCode">Collection code</label>
+          <input type="text" id="collCode" value="IS" />
+        </div>
+        <div class="lg-row">
+          <label for="catNumber">Catalog number</label>
+          <input type="text" id="catNumber" value="0001" />
+        </div>
+      </fieldset>
+
+      <fieldset class="lg-fieldset">
+        <legend>Page &amp; print</legend>
+        <div class="lg-row lg-two">
+          <div>
+            <label for="pageSize">Page size</label>
+            <select id="pageSize">
+              <option value="a4" selected>A4 (210 × 297 mm)</option>
+              <option value="letter">Letter (215.9 × 279.4 mm)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cols">Columns</label>
+            <select id="cols">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+        </div>
+        <div class="lg-row lg-two">
+          <div>
+            <label for="margin">Margin (mm)</label>
+            <input type="number" id="margin" value="10" min="2" max="30" step="0.5" />
+          </div>
+          <div>
+            <label for="gap">Label gap (mm)</label>
+            <input type="number" id="gap" value="4" min="0" max="20" step="0.5" />
+          </div>
+        </div>
+        <div class="lg-row lg-two">
+          <div>
+            <label for="fontSize">Font size</label>
+            <select id="fontSize">
+              {fontLadder.map((s) => <option value={s} selected={s === 5}>{s} pt</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="copies">Copies of each label</label>
+            <input type="number" id="copies" value="1" min="1" max="50" step="1" />
+          </div>
+        </div>
+        <div class="lg-row lg-two">
+          <div>
+            <label for="coordFormat">Coordinates on label</label>
+            <select id="coordFormat">
+              <option value="dms" selected>DMS (24°57'04.3"N)</option>
+              <option value="dec">Decimal (24.9512°N)</option>
+            </select>
+          </div>
+          <div>
+            <label for="romanMonth">Roman month</label>
+            <select id="romanMonth">
+              <option value="1" selected>Yes (12.vii.2024)</option>
+              <option value="0">No (12 Jul 2024)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="lg-actions">
+        <button type="button" class="btn btn-primary" id="btnPdf">Download PDF</button>
+        <button type="button" class="btn btn-outline" id="btnPrint">Print</button>
+      </div>
+      <p class="lg-status" id="lg-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="lg-preview-panel" aria-label="Label preview">
+      <div class="lg-toolbar">
+        <h2 class="lg-panel-title">Preview</h2>
+        <div class="lg-toolbar-right">
+          <span class="lg-pagecount" id="lg-pagecount">0 pages</span>
+          <label class="lg-zoom-label" for="zoom">Zoom</label>
+          <select id="zoom" class="lg-mini">
+            <option value="fit" selected>Fit</option>
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="1">100%</option>
+          </select>
+        </div>
+      </div>
+      <div class="lg-pages-scroll">
+        <div class="lg-pages" id="lg-pages"></div>
+      </div>
+      <p class="lg-notes">
+        Labels print at true size — set your printer to 100% / “actual size”, not “fit to page”. The PDF export is
+        vector text (Times), so it stays sharp at any zoom.
+      </p>
+    </section>
+  </div>
+
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script is:inline>
+    (function () {
+      'use strict';
+
+      var MM_PER_PT = 25.4 / 72;
+      var PAGE_SIZES = {
+        a4: { w: 210, h: 297 },
+        letter: { w: 215.9, h: 279.4 },
+      };
+      var ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+      var MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      // ---- rough Times metrics (em fractions) so preview and PDF wrap identically ----
+      var NARROW = "ijljtfI1.,:;'|!()[] ";
+      function charEm(ch) {
+        if (ch === ' ') return 0.25;
+        if (ch === 'm' || ch === 'w') return 0.78;
+        if (ch === 'M' || ch === 'W') return 0.85;
+        if (NARROW.indexOf(ch) !== -1) return 0.28;
+        if (ch >= 'A' && ch <= 'Z') return 0.66;
+        if (ch >= '0' && ch <= '9') return 0.5;
+        if (ch === '°' || ch === '♂' || ch === '♀') return 0.5;
+        return 0.5;
+      }
+      function measureMm(text, sizePt) {
+        var em = 0;
+        for (var i = 0; i < text.length; i++) em += charEm(text.charAt(i));
+        return em * sizePt * MM_PER_PT;
+      }
+      function wrapText(text, sizePt, maxWidthMm) {
+        var words = String(text).split(/\s+/).filter(function (w) { return w.length; });
+        if (!words.length) return [];
+        if (maxWidthMm <= 0) return [words.join(' ')];
+        var lines = [];
+        var cur = '';
+        for (var i = 0; i < words.length; i++) {
+          var candidate = cur ? cur + ' ' + words[i] : words[i];
+          if (measureMm(candidate, sizePt) <= maxWidthMm || !cur) {
+            cur = candidate;
+          } else {
+            lines.push(cur);
+            cur = words[i];
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      // ---- coordinate helpers ----
+      function parseCoord(input) {
+        if (input === null || input === undefined) return null;
+        var s = String(input).trim();
+        if (!s) return null;
+        s = s.replace(/[º˚]/g, '°').replace(/[′’‘]/g, "'").replace(/[″”“]/g, '"');
+        var hemi = null;
+        var tail = s.match(/([NSEWnsew])\s*$/);
+        if (tail) { hemi = tail[1].toUpperCase(); s = s.slice(0, tail.index); }
+        var lead = s.match(/^([NSEWnsew])[\s,]+/);
+        if (lead) { hemi = hemi || lead[1].toUpperCase(); s = s.slice(lead[0].length); }
+        var sign = 1;
+        if (/^\s*-/.test(s)) { sign = -1; s = s.replace(/^\s*-+/, ''); }
+        else { s = s.replace(/^\s*\+/, ''); }
+
+        var parts;
+        if (/[°'"]/.test(s)) {
+          parts = s.replace(/"/g, '').split(/[°']/).map(function (t) { return t.trim(); })
+            .filter(function (t) { return t !== ''; });
+        } else {
+          parts = s.split(/[\s,]+/).filter(function (t) { return t !== ''; });
+        }
+        if (!parts.length) return null;
+        var nums = parts.map(function (t) { return parseFloat(t); });
+        if (nums.some(function (n) { return !isFinite(n); })) return null;
+        var dec = (nums[0] || 0) + (nums[1] || 0) / 60 + (nums[2] || 0) / 3600;
+        dec *= sign;
+        if (hemi === 'S' || hemi === 'W') dec = -Math.abs(dec);
+        if (hemi === 'N' || hemi === 'E') dec = Math.abs(dec);
+        return dec;
+      }
+
+      function pad2(n, decimals) {
+        var str = decimals ? Number(n).toFixed(decimals) : String(Math.floor(Number(n)));
+        while (str.split('.')[0].length < 2) str = '0' + str;
+        return str;
+      }
+
+      function toDms(dec, isLat) {
+        if (dec === null || !isFinite(dec)) return '';
+        var hemi = isLat ? (dec < 0 ? 'S' : 'N') : (dec < 0 ? 'W' : 'E');
+        var a = Math.abs(dec);
+        var d = Math.floor(a);
+        var mFull = (a - d) * 60;
+        var m = Math.floor(mFull);
+        var sec = (mFull - m) * 60;
+        if (sec >= 59.95) { sec = 0; m += 1; }
+        if (m >= 60) { m = 0; d += 1; }
+        return d + '°' + pad2(m) + "'" + pad2(sec, 1) + '"' + hemi;
+      }
+
+      function toDecimalLabel(dec, isLat) {
+        if (dec === null || !isFinite(dec)) return '';
+        var hemi = isLat ? (dec < 0 ? 'S' : 'N') : (dec < 0 ? 'W' : 'E');
+        return Math.abs(dec).toFixed(4) + '°' + hemi;
+      }
+
+      // ---- date helper ----
+      function formatDate(day, month, year, roman) {
+        var d = day === '' || day === null || day === undefined ? '' : String(day).trim();
+        var m = month === '' || month === null || month === undefined ? '' : parseInt(month, 10);
+        var y = year === '' || year === null || year === undefined ? '' : String(year).trim();
+        var mPart = '';
+        if (m && m >= 1 && m <= 12) mPart = roman ? ROMAN[m - 1] : MONTH_ABBR[m - 1];
+        // roman style keeps the dot separator (12.vii.2024); plain style reads like prose (12 Jul 2024)
+        var sep = roman ? '.' : ' ';
+        var parts = [];
+        if (d) parts.push(d);
+        if (mPart) parts.push(mPart);
+        if (y) parts.push(y);
+        return parts.join(sep);
+      }
+
+      // ---- form reading ----
+      function el(id) { return document.getElementById(id); }
+      function val(id) { var e = el(id); return e ? String(e.value).trim() : ''; }
+      function num(id, fallback, min, max) {
+        var n = parseFloat(val(id));
+        if (!isFinite(n)) n = fallback;
+        if (min !== undefined && n < min) n = min;
+        if (max !== undefined && n > max) n = max;
+        return n;
+      }
+      function checked(id) { var e = el(id); return !!(e && e.checked); }
+
+      function readForm() {
+        var latDec = parseCoord(val('lat'));
+        var lonDec = parseCoord(val('lon'));
+        var coordFormat = val('coordFormat');
+        var latLabel = '';
+        var lonLabel = '';
+        if (latDec !== null) latLabel = coordFormat === 'dms' ? toDms(latDec, true) : toDecimalLabel(latDec, true);
+        if (lonDec !== null) lonLabel = coordFormat === 'dms' ? toDms(lonDec, false) : toDecimalLabel(lonDec, false);
+
+        return {
+          includeLocality: checked('includeLocality'),
+          includeDet: checked('includeDet'),
+          includeCatalog: checked('includeCatalog'),
+          country: val('country'),
+          region: val('region'),
+          locality: val('locality'),
+          elevation: val('elevation'),
+          latDec: latDec,
+          lonDec: lonDec,
+          latLabel: latLabel,
+          lonLabel: lonLabel,
+          colDay: val('colDay'),
+          colMonth: val('colMonth'),
+          colYear: val('colYear'),
+          collector: val('collector'),
+          method: val('method'),
+          genus: val('genus'),
+          species: val('species'),
+          author: val('author'),
+          detBy: val('detBy'),
+          detDay: val('detDay'),
+          detMonth: val('detMonth'),
+          detYear: val('detYear'),
+          sex: val('sex'),
+          collCode: val('collCode'),
+          catNumber: val('catNumber'),
+          pageSize: PAGE_SIZES[val('pageSize')] ? val('pageSize') : 'a4',
+          cols: num('cols', 2, 1, 4),
+          margin: num('margin', 10, 2, 40),
+          gap: num('gap', 4, 0, 25),
+          fontSize: num('fontSize', 5, 4, 14),
+          copies: num('copies', 1, 1, 50),
+          romanMonth: val('romanMonth') !== '0',
+          coordFormat: coordFormat,
+        };
+      }
+
+      // ---- label composition ----
+      function buildLabelSpecs(v) {
+        var base = v.fontSize;
+        var sub = Math.max(4, base - 0.5);
+        var tiny = Math.max(4, base - 1);
+        var specs = [];
+
+        if (v.includeLocality) {
+          var lines = [];
+          var head = [];
+          if (v.country) head.push(v.country.toUpperCase());
+          if (v.region) head.push(v.region);
+          if (head.length) lines.push({ text: head.join(': '), size: base, style: 'bold' });
+          if (v.locality) lines.push({ text: v.locality, size: base, style: 'normal' });
+
+          var coords = [];
+          if (v.latLabel) coords.push(v.latLabel);
+          if (v.lonLabel) coords.push(v.lonLabel);
+          if (v.elevation) coords.push(v.elevation + ' m');
+          if (coords.length) lines.push({ text: coords.join(' '), size: sub, style: 'normal' });
+
+          var dateStr = formatDate(v.colDay, v.colMonth, v.colYear, v.romanMonth);
+          if (dateStr) lines.push({ text: dateStr, size: sub, style: 'normal' });
+
+          var leg = v.collector ? 'leg. ' + v.collector : '';
+          if (v.method) leg += (leg ? ' ' : '') + '(' + v.method + ')';
+          if (leg) lines.push({ text: leg, size: sub, style: 'normal' });
+
+          if (lines.length) specs.push({ kind: 'locality', lines: lines });
+        }
+
+        if (v.includeDet) {
+          var dlines = [];
+          var taxon = [v.genus, v.species].filter(Boolean).join(' ');
+          if (taxon) {
+            dlines.push({ text: taxon + (v.sex ? '  ' + v.sex : ''), size: base, style: 'italic' });
+          }
+          if (v.author) dlines.push({ text: v.author, size: sub, style: 'normal' });
+          var detDate = formatDate(v.detDay, v.detMonth, v.detYear, v.romanMonth);
+          var detLine = [];
+          if (v.detBy) detLine.push('det. ' + v.detBy);
+          if (detDate) detLine.push(detDate);
+          if (detLine.length) dlines.push({ text: detLine.join(' '), size: sub, style: 'normal' });
+          if (dlines.length) specs.push({ kind: 'det', lines: dlines });
+        }
+
+        if (v.includeCatalog) {
+          var code = [v.collCode, v.catNumber].filter(Boolean).join(' ');
+          if (code) specs.push({ kind: 'catalog', lines: [{ text: code, size: tiny, style: 'normal' }] });
+        }
+
+        return specs;
+      }
+
+      // ---- layout engine (shared by preview and PDF) ----
+      var PAD_MM = 0.8;
+      var LINE_HEIGHT = 1.28;
+
+      function layoutLabels(specs, o) {
+        var page = PAGE_SIZES[o.pageSize];
+        var usableW = page.w - 2 * o.margin;
+        var usableH = page.h - 2 * o.margin;
+        var cols = Math.max(1, o.cols);
+        var gap = o.gap;
+        var colW = (usableW - gap * (cols - 1)) / cols;
+        if (colW <= 1) colW = usableW;
+
+        var blocks = specs.map(function (spec) {
+          var wrapped = [];
+          spec.lines.forEach(function (line) {
+            var parts = wrapText(line.text, line.size, colW - 2 * PAD_MM);
+            parts.forEach(function (p) {
+              wrapped.push({ text: p, size: line.size, style: line.style });
+            });
+          });
+          var h = 2 * PAD_MM;
+          wrapped.forEach(function (l) { h += l.size * MM_PER_PT * LINE_HEIGHT; });
+          return { kind: spec.kind, lines: wrapped, height: h };
+        });
+
+        var pages = [];
+        var col = 0;
+        var y = o.margin;
+
+        function newPage() {
+          pages.push({ w: page.w, h: page.h, items: [] });
+          col = 0;
+          y = o.margin;
+        }
+        newPage();
+
+        blocks.forEach(function (b) {
+          if (b.height > usableH) {
+            // taller than a whole page — place it anyway rather than dropping it
+            pages[pages.length - 1].items.push({
+              x: o.margin + col * (colW + gap), y: o.margin, w: colW, h: b.height,
+              kind: b.kind, lines: b.lines,
+            });
+            y = o.margin + b.height + gap;
+            return;
+          }
+          var guard = 0;
+          while (guard++ < 200) {
+            if (y + b.height > o.margin + usableH + 0.0001) {
+              col += 1;
+              if (col >= cols) newPage();
+              else y = o.margin;
+              continue;
+            }
+            pages[pages.length - 1].items.push({
+              x: o.margin + col * (colW + gap), y: y, w: colW, h: b.height,
+              kind: b.kind, lines: b.lines,
+            });
+            y += b.height + gap;
+            return;
+          }
+        });
+
+        // drop a trailing empty page (can happen when the last column rolled over)
+        if (pages.length > 1 && pages[pages.length - 1].items.length === 0) pages.pop();
+
+        return { pages: pages, page: page, opts: o };
+      }
+
+      // ---- preview rendering ----
+      var current = null;
+
+      function renderPreview() {
+        var v = readForm();
+        var specs = buildLabelSpecs(v);
+        var copies = Math.max(1, Math.round(v.copies));
+        var all = [];
+        for (var i = 0; i < copies; i++) all = all.concat(specs);
+
+        var res = layoutLabels(all, {
+          pageSize: v.pageSize,
+          margin: v.margin,
+          gap: v.gap,
+          cols: Math.round(v.cols),
+        });
+        current = res;
+
+        var host = el('lg-pages');
+        host.textContent = '';
+
+        res.pages.forEach(function (pg) {
+          var pageEl = document.createElement('div');
+          pageEl.className = 'lg-page';
+          pageEl.style.width = pg.w + 'mm';
+          pageEl.style.height = pg.h + 'mm';
+
+          pg.items.forEach(function (item) {
+            var labelEl = document.createElement('div');
+            labelEl.className = 'lg-label lg-label-' + item.kind;
+            labelEl.style.left = item.x + 'mm';
+            labelEl.style.top = item.y + 'mm';
+            labelEl.style.width = item.w + 'mm';
+            labelEl.style.height = item.h + 'mm';
+            labelEl.style.padding = PAD_MM + 'mm';
+
+            item.lines.forEach(function (line) {
+              var lineEl = document.createElement('div');
+              lineEl.className = 'lg-line';
+              lineEl.style.fontSize = line.size + 'pt';
+              lineEl.style.lineHeight = String(LINE_HEIGHT);
+              lineEl.style.fontStyle = line.style === 'italic' ? 'italic' : 'normal';
+              lineEl.style.fontWeight = line.style === 'bold' ? '700' : '400';
+              lineEl.textContent = line.text;
+              labelEl.appendChild(lineEl);
+            });
+
+            pageEl.appendChild(labelEl);
+          });
+
+          host.appendChild(pageEl);
+        });
+
+        el('lg-pagecount').textContent =
+          res.pages.length + (res.pages.length === 1 ? ' page' : ' pages') +
+          ' · ' + all.length + (all.length === 1 ? ' label' : ' labels');
+
+        applyPageRule(res.page);
+        applyZoom();
+
+        if (!all.length) {
+          setStatus('Nothing to render yet — tick at least one label type.', true);
+        } else {
+          setStatus('');
+        }
+      }
+
+      function applyPageRule(page) {
+        var styleEl = el('lg-page-rule');
+        if (!styleEl) {
+          styleEl = document.createElement('style');
+          styleEl.id = 'lg-page-rule';
+          document.head.appendChild(styleEl);
+        }
+        styleEl.textContent = '@page { size: ' + page.w + 'mm ' + page.h + 'mm; margin: 0; }';
+      }
+
+      function applyZoom() {
+        var host = el('lg-pages');
+        if (!host) return;
+        var scroll = host.parentElement;
+        var mode = val('zoom');
+        var zoom = 1;
+        if (mode === 'fit') {
+          var first = host.querySelector('.lg-page');
+          if (first && scroll) {
+            var pagePx = first.getBoundingClientRect().width / (currentZoom || 1);
+            var avail = scroll.clientWidth - 24;
+            zoom = pagePx > 0 ? Math.min(1, avail / pagePx) : 1;
+            if (!isFinite(zoom) || zoom <= 0) zoom = 1;
+          }
+        } else {
+          zoom = parseFloat(mode) || 1;
+        }
+        currentZoom = zoom;
+        host.style.transform = 'scale(' + zoom + ')';
+        var firstPage = host.querySelector('.lg-page');
+        if (firstPage) {
+          var h = host.scrollHeight;
+          host.style.width = (host.offsetWidth || 0) + 'px';
+          scroll.style.minHeight = Math.ceil(h * zoom) + 'px';
+        }
+      }
+      var currentZoom = 1;
+
+      function setStatus(msg, isError) {
+        var s = el('lg-status');
+        if (!s) return;
+        s.textContent = msg || '';
+        s.className = 'lg-status' + (isError ? ' lg-status-error' : '');
+      }
+
+      // ---- PDF export (vector text) ----
+      function downloadPdf() {
+        if (!current || !current.pages.length) {
+          setStatus('Nothing to export — add some label data first.', true);
+          return;
+        }
+        var jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPDFCtor) {
+          setStatus('The PDF library is still loading — try again in a moment.', true);
+          return;
+        }
+        var page = current.page;
+        var doc = new jsPDFCtor({ unit: 'mm', format: [page.w, page.h], orientation: 'portrait' });
+
+        current.pages.forEach(function (pg, pageIdx) {
+          if (pageIdx > 0) doc.addPage([page.w, page.h], 'portrait');
+          pg.items.forEach(function (item) {
+            var cursorY = item.y + PAD_MM;
+            item.lines.forEach(function (line) {
+              var lineH = line.size * MM_PER_PT * LINE_HEIGHT;
+              var baseline = cursorY + line.size * MM_PER_PT * 0.8;
+              doc.setFont('times', line.style === 'italic' ? 'italic' : (line.style === 'bold' ? 'bold' : 'normal'));
+              doc.setFontSize(line.size);
+              doc.text(line.text, item.x + PAD_MM, baseline);
+              cursorY += lineH;
+            });
+          });
+        });
+
+        var d = new Date();
+        var stamp = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        doc.save('insectspecimen-labels-' + stamp + '.pdf');
+        setStatus('PDF downloaded — ' + current.pages.length + ' page(s), vector text.');
+      }
+
+      // ---- DMS ↔ decimal two-way sync ----
+      function syncCoord(inputId, modeId) {
+        var input = el(inputId);
+        var mode = el(modeId);
+        if (!input || !mode) return;
+        var isLat = inputId === 'lat';
+        var dec = parseCoord(input.value);
+        if (dec === null) return;
+        if (mode.value === 'dms') input.value = toDms(dec, isLat);
+        else input.value = Math.abs(dec).toFixed(4) + '°' + (isLat ? (dec < 0 ? 'S' : 'N') : (dec < 0 ? 'W' : 'E'));
+      }
+
+      function onCoordModeChange(inputId, modeId) {
+        var input = el(inputId);
+        var mode = el(modeId);
+        if (!input || !mode) return;
+        var isLat = inputId === 'lat';
+        var dec = parseCoord(input.value);
+        if (dec === null) return;
+        input.value = mode.value === 'dms' ? toDms(dec, isLat) : dec.toFixed(4);
+      }
+
+      // ---- wiring ----
+      function init() {
+        var form = el('lg-form');
+        if (!form) return;
+
+        form.addEventListener('input', function (ev) {
+          var t = ev.target;
+          if (t && (t.id === 'lat' || t.id === 'lon')) return; // handled on change
+          renderPreview();
+        });
+        form.addEventListener('change', function (ev) {
+          var t = ev.target;
+          if (t && (t.id === 'latMode' || t.id === 'lonMode')) {
+            if (t.id === 'latMode') onCoordModeChange('lat', 'latMode');
+            else onCoordModeChange('lon', 'lonMode');
+          }
+          if (t && (t.id === 'lat' || t.id === 'lon')) {
+            syncCoord(t.id, t.id + 'Mode');
+          }
+          if (t && t.id === 'zoom') { applyZoom(); return; }
+          renderPreview();
+        });
+        el('lat').addEventListener('blur', function () { syncCoord('lat', 'latMode'); renderPreview(); });
+        el('lon').addEventListener('blur', function () { syncCoord('lon', 'lonMode'); renderPreview(); });
+
+        el('btnPdf').addEventListener('click', downloadPdf);
+        el('btnPrint').addEventListener('click', function () { window.print(); });
+
+        window.addEventListener('resize', function () { applyZoom(); });
+
+        renderPreview();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <style is:global>
+    .lg-wrap {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 24px 60px;
+      align-items: start;
+    }
+    .lg-panel-title { font-size: 1.05rem; margin-bottom: 14px; }
+    .lg-form-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .lg-fieldset {
+      border: 0;
+      border-top: 1px solid var(--line);
+      padding: 14px 0 4px;
+      margin: 0 0 6px;
+    }
+    .lg-fieldset legend {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--ink-soft);
+      font-weight: 700;
+      padding-right: 6px;
+    }
+    .lg-fieldset legend label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .lg-row { margin-bottom: 10px; }
+    .lg-row > label { display: block; font-size: .78rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+    .lg-row input[type="text"],
+    .lg-row input[type="number"],
+    .lg-row select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: .88rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .lg-row input:focus, .lg-row select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .lg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lg-coord-inputs, .lg-date-inputs { display: grid; grid-template-columns: 1fr 82px; gap: 6px; }
+    .lg-date-inputs { grid-template-columns: 62px 1fr 68px; }
+    .lg-row select.lg-mini { padding: 8px 6px; font-size: .8rem; }
+    .lg-hint { font-size: .74rem; color: var(--ink-soft); margin: -4px 0 10px; }
+    .lg-hint code { background: #f3f0e8; padding: 1px 4px; border-radius: 3px; }
+    .lg-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .lg-actions .btn { flex: 1; text-align: center; padding: 11px 12px; font-size: .9rem; }
+    .lg-status { font-size: .78rem; color: var(--primary); margin-top: 10px; min-height: 1.2em; }
+    .lg-status-error { color: #a3241c; }
+
+    .lg-preview-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .lg-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .lg-toolbar .lg-panel-title { margin: 0; }
+    .lg-toolbar-right { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--ink-soft); }
+    .lg-toolbar-right select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: .78rem; }
+    .lg-pagecount { font-variant-numeric: tabular-nums; }
+
+    .lg-pages-scroll {
+      background: #e9e6df;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      overflow: auto;
+      max-height: 78vh;
+    }
+    .lg-pages { transform-origin: top left; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .lg-page {
+      position: relative;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .lg-label { position: absolute; overflow: hidden; box-sizing: border-box; }
+    .lg-line {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .lg-label-locality { border: 0; }
+    .lg-label-det { border: 0; }
+    .lg-label-catalog { border: 0; }
+    .lg-notes { font-size: .78rem; color: var(--ink-soft); margin-top: 12px; }
+
+    @media (max-width: 940px) {
+      .lg-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .site-header, .site-footer, .lg-hero, .lg-form-panel, .lg-toolbar, .lg-notes, .lg-status { display: none !important; }
+      body { background: #fff !important; }
+      .lg-wrap { display: block; padding: 0; margin: 0; max-width: none; gap: 0; }
+      .lg-preview-panel { border: 0; border-radius: 0; padding: 0; background: #fff; }
+      .lg-pages-scroll { border: 0; border-radius: 0; padding: 0; background: #fff; overflow: visible; max-height: none; min-height: 0 !important; }
+      .lg-pages { transform: none !important; display: block; gap: 0; width: auto !important; }
+      .lg-page { box-shadow: none; margin: 0; page-break-after: always; break-after: page; }
+      .lg-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</Base>

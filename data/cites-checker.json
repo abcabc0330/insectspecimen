@@ -1,0 +1,67 @@
+{
+  "snapshotDate": "2026-11-01",
+  "sourceAuthority": "CITES Appendices (cites.org), as valid from 23 February 2025",
+  "sourceUrl": "https://cites.org/eng/app/appendices.php",
+  "generatedAt": "2026-11-02T09:15:00Z",
+  "notes": "Seed snapshot for the /tools/cites-checker/ tool. Covers only taxa relevant to the specimen catalogue; it is not a complete copy of the appendices.",
+  "entries": [
+    {
+      "id": "cites-ornithoptera",
+      "taxon": "Ornithoptera",
+      "rank": "genus",
+      "aliases": ["birdwing butterflies", "birdwings", "Ornithoptera spp.", "Troides"],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "All species of the genus Ornithoptera (birdwing butterflies), live and dead, including dried specimens and mounted displays.",
+      "summary": "Birdwings are Appendix II. International trade in dried specimens needs a CITES export permit from the country of origin and, in most importing countries, a prior import permit or import notification. Buying without paperwork is the single most common compliance failure for large butterfly displays.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "listingDate": "1975-07-01",
+      "permitsRequired": true,
+      "references": [
+        {
+          "label": "CITES Appendices",
+          "url": "https://cites.org/eng/app/appendices.php"
+        }
+      ]
+    },
+    {
+      "id": "cites-morpho-menelaus",
+      "taxon": "Morpho menelaus",
+      "rank": "species",
+      "aliases": ["Menelaus blue morpho", "blue morpho", "Morpho menelaus (Linnaeus, 1758)"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Morpho menelaus is not listed on CITES Appendix I, II or III. National export rules in the country of origin may still apply.",
+      "summary": "Not CITES listed, so no CITES permit is required for international trade. Source from licensed breeders and keep the invoice with the specimen — some countries still ask for proof of legal export.",
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        {
+          "label": "CITES Appendices",
+          "url": "https://cites.org/eng/app/appendices.php"
+        }
+      ]
+    },
+    {
+      "id": "cites-dynastes-hercules",
+      "taxon": "Dynastes hercules",
+      "rank": "species",
+      "aliases": ["Hercules beetle", "rhinoceros beetle", "Dynastes hercules (Linnaeus, 1758)"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Dynastes hercules is not listed on CITES Appendix I, II or III. Several range states restrict wild collection under national law.",
+      "summary": "Not CITES listed. Most commercial stock is captive-bred in East Asia; ask the supplier for a captive-bred declaration if you resell, since some buyers require it.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        {
+          "label": "CITES Appendices",
+          "url": "https://cites.org/eng/app/appendices.php"
+        }
+      ]
+    }
+  ]
+}

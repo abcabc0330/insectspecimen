@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://insectspecimen.com/schemas/specimen-archive.schema.json",
+  "title": "Specimen Archive",
+  "description": "Versioned snapshot of the specimen catalogue. Consumed by /specimens/ pages and the label generator.",
+  "type": "object",
+  "required": ["version", "generatedAt", "sourceManifest", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of this archive snapshot."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp the snapshot was produced."
+    },
+    "sourceManifest": {
+      "type": "object",
+      "required": ["sources"],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "retrievedAt"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "format": "uri" },
+              "retrievedAt": { "type": "string", "format": "date-time" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "generator": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/archiveItem" }
+    }
+  },
+  "$defs": {
+    "archiveItem": {
+      "type": "object",
+      "required": ["id", "slug", "scientificName", "taxonomy", "media"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^/[a-z0-9][a-z0-9/-]*/$"
+        },
+        "commonName": { "type": "string", "minLength": 1 },
+        "scientificName": { "type": "string", "minLength": 3 },
+        "summary": { "type": "string" },
+        "taxonomy": {
+          "type": "object",
+          "required": ["kingdom", "phylum", "class", "order", "family", "genus", "species"],
+          "additionalProperties": false,
+          "properties": {
+            "kingdom": { "type": "string", "minLength": 1 },
+            "phylum": { "type": "string", "minLength": 1 },
+            "class": { "type": "string", "minLength": 1 },
+            "order": { "type": "string", "minLength": 1 },
+            "family": { "type": "string", "minLength": 1 },
+            "genus": { "type": "string", "minLength": 1 },
+            "species": { "type": "string", "minLength": 1 },
+            "subspecies": { "type": "string", "minLength": 1 },
+            "rank": { "enum": ["species", "subspecies", "genus", "family"] },
+            "author": { "type": "string", "minLength": 1 },
+            "year": { "type": "integer", "minimum": 1700, "maximum": 2100 }
+          }
+        },
+        "morphology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wingspanMm": { "$ref": "#/$defs/mmRange" },
+            "bodyLengthMm": { "$ref": "#/$defs/mmRange" },
+            "diagnosticFeatures": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "notes": { "type": "string" }
+          }
+        },
+        "conservation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "citesAppendix": { "enum": ["I", "II", "III", "Not listed"] },
+            "iucnStatus": {
+              "enum": ["LC", "NT", "VU", "EN", "CR", "EW", "EX", "DD", "NE", "Not evaluated"]
+            },
+            "sourcingNote": { "type": "string" }
+          }
+        },
+        "citesRefId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Foreign key into data/cites-checker.json entries[].id. Omit when the taxon is not listed."
+        },
+        "media": { "$ref": "#/$defs/media" },
+        "curationNotes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "storage": { "type": "string" },
+            "handling": { "type": "string" },
+            "pestRisk": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "labelPreset": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "template": { "enum": ["locality", "determination", "catalog"] },
+            "fontSizePt": { "type": "number", "minimum": 4, "maximum": 14 },
+            "pageSize": { "enum": ["a4", "letter"] },
+            "columns": { "type": "integer", "minimum": 1, "maximum": 4 },
+            "marginMm": { "type": "number", "minimum": 2, "maximum": 40 },
+            "gapMm": { "type": "number", "minimum": 0, "maximum": 25 },
+            "romanMonth": { "type": "boolean" },
+            "coordFormat": { "enum": ["dms", "dec"] },
+            "collectionCode": { "type": "string" }
+          }
+        }
+      }
+    },
+    "mmRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["url", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri-reference", "minLength": 1 },
+        "thumbnailUrl": { "type": "string", "format": "uri-reference" },
+        "caption": { "type": "string" },
+        "alt": { "type": "string" },
+        "creator": {
+          "type": "string",
+          "description": "Required when requiresAttribution is true or the license is CC-BY*."
+        },
+        "creditLine": { "type": "string" },
+        "license": { "type": "string", "minLength": 2 },
+        "licenseUrl": { "type": "string", "format": "uri" },
+        "source": { "type": "string", "format": "uri" },
+        "requiresAttribution": { "type": "boolean", "default": true },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = 'Free entomology tools for insect collectors — specimen label generator, coordinates converter, pin size calculator and CITES checks. Field-tested, no sign-up.',
+  canonical,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+
+const navLinks = [
+  { href: '/tools/label-generator/', label: 'Label Generator' },
+  { href: '/specimens/', label: 'Specimens' },
+  { href: '/guides/locality-label-standards/', label: 'Guides' },
+  { href: '/framed', label: 'Framed' },
+  { href: '/wholesale', label: 'Wholesale' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
+    <script is:inline defer data-site="s_skiopd52" data-scroll-depth data-outbound-links src="https://a7s.ai/js/a7s.js"></script>
+  </head>
+  <body>
+    <div class="topbar">Free entomology tools · Specimen labels, coordinates, pin sizes · No sign-up</div>
+
+    <header class="site-header">
+      <div class="nav-row">
+        <a class="brand" href="/">Insect<span>Specimen</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+        <div class="nav-icons">
+          <a class="btn btn-primary" href="/tools/label-generator/">Label Generator</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>InsectSpecimen</strong>
+          <p>Entomology tools and specimen supplies. China-based, shipped worldwide.</p>
+          <p>sales@insectspecimen.com</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="/tools/label-generator/">Label Generator</a>
+          <a href="/specimens/">Specimens</a>
+          <a href="/guides/locality-label-standards/">Label Standards</a>
+          <a href="/framed">Framed</a>
+          <a href="/unmounted">Unmounted</a>
+          <a href="/wholesale">Wholesale</a>
+          <a href="/sourcing-compliance">Sourcing &amp; Compliance</a>
+          <a href="/legal/disclaimer/">Disclaimer</a>
+        </nav>
+        <p class="fine">© 2026 InsectSpecimen. Ethically sourced, non-CITES, farm-raised preserved specimens only.</p>
+      </div>
+    </footer>
+  </body>
+</html>

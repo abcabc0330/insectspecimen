@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-11-02T09:15:00Z",
+  "sourceManifest": {
+    "sources": [
+      {
+        "name": "InsectSpecimen internal catalogue",
+        "url": "https://insectspecimen.com/specimens/",
+        "retrievedAt": "2026-11-02T09:15:00Z",
+        "note": "Curated by the InsectSpecimen team; taxonomy checked against current published revisions."
+      }
+    ],
+    "generator": "scripts/validate-datasets.ts (seed sample)",
+    "notes": "Seed archive for Phase 1. Two featured species so the schema, foreign keys and attribution rules are exercised end to end."
+  },
+  "items": [
+    {
+      "id": "morpho-menelaus",
+      "slug": "/specimens/morpho-menelaus/",
+      "commonName": "Menelaus Blue Morpho",
+      "scientificName": "Morpho menelaus (Linnaeus, 1758)",
+      "summary": "A large Neotropical nymphalid whose dorsal wing surface is a structural blue and whose ventral surface is brown with eyespots. Common in butterfly houses and farmed for the display trade.",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Lepidoptera",
+        "family": "Nymphalidae",
+        "genus": "Morpho",
+        "species": "menelaus",
+        "rank": "species",
+        "author": "Linnaeus",
+        "year": 1758
+      },
+      "morphology": {
+        "wingspanMm": { "min": 120, "max": 150 },
+        "diagnosticFeatures": [
+          "Iridescent structural blue on the dorsal forewing and hindwing",
+          "Brown ventral surface with a row of subapical eyespots",
+          "Black apical patch on the dorsal forewing"
+        ],
+        "notes": "Structural colour fades with grease and handling — relax and set with minimal contact with the wing surface."
+      },
+      "conservation": {
+        "citesAppendix": "Not listed",
+        "iucnStatus": "LC",
+        "sourcingNote": "Farmed in Peru and Suriname; non-CITES. Keep the supplier invoice with the specimen."
+      },
+      "citesRefId": "cites-morpho-menelaus",
+      "media": {
+        "url": "/assets/img/products/butterflies/blue-morpho.jpg",
+        "caption": "Morpho menelaus, pinned and spread, dorsal view",
+        "alt": "Menelaus blue morpho butterfly, dorsal view",
+        "creator": "InsectSpecimen studio",
+        "creditLine": "InsectSpecimen studio / CC BY 4.0",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "requiresAttribution": true,
+        "width": 1200,
+        "height": 900
+      },
+      "curationNotes": {
+        "storage": "Cornell drawer, unit trays with a tight-fitting lid and a pest strip in the drawer corner.",
+        "handling": "Forceps on the wing base only; never on the dorsal scale field.",
+        "pestRisk": "Low. Watch for dermestids if stored with uncleaned Coleoptera.",
+        "notes": "Humidity above 60% will deform the wings; keep a silica pack in the drawer."
+      },
+      "labelPreset": {
+        "template": "locality",
+        "fontSizePt": 5,
+        "pageSize": "a4",
+        "columns": 2,
+        "marginMm": 10,
+        "gapMm": 4,
+        "romanMonth": true,
+        "coordFormat": "dms",
+        "collectionCode": "IS"
+      }
+    },
+    {
+      "id": "dynastes-hercules",
+      "slug": "/specimens/dynastes-hercules/",
+      "commonName": "Hercules Beetle",
+      "scientificName": "Dynastes hercules (Linnaeus, 1758)",
+      "summary": "One of the longest beetles in the world. Males carry a thoracic and a cephalic horn that together can exceed the body length; females are hornless and duller.",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Coleoptera",
+        "family": "Scarabaeidae",
+        "genus": "Dynastes",
+        "species": "hercules",
+        "rank": "species",
+        "author": "Linnaeus",
+        "year": 1758
+      },
+      "morphology": {
+        "bodyLengthMm": { "min": 50, "max": 170 },
+        "diagnosticFeatures": [
+          "Long thoracic horn with a forward-pointing underside tooth",
+          "Long cephalic horn lined with short setae",
+          "Elytra olive-yellow with irregular black spots; they darken at high humidity"
+        ],
+        "notes": "Measure length from the tip of the thoracic horn to the tip of the abdomen, excluding the cephalic horn."
+      },
+      "conservation": {
+        "citesAppendix": "Not listed",
+        "iucnStatus": "Not evaluated",
+        "sourcingNote": "Captive-bred stock from East Asia. Ask for a captive-bred declaration if you resell."
+      },
+      "citesRefId": "cites-dynastes-hercules",
+      "media": {
+        "url": "/assets/img/products/beetles/bb-dorcus-alcides-large.jpg",
+        "caption": "Large horned scarab, pinned, dorsal view",
+        "alt": "Large horned scarab beetle, dorsal view",
+        "creator": "InsectSpecimen studio",
+        "creditLine": "InsectSpecimen studio / CC0 1.0",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "requiresAttribution": false,
+        "width": 1200,
+        "height": 900
+      },
+      "curationNotes": {
+        "storage": "Cornell drawer with unit trays; brace large specimens with pins until fully dry.",
+        "handling": "Hold the body, never the horns — they snap at the base once dry.",
+        "pestRisk": "Medium. Dermestids target the abdomen; keep a pest strip nearby.",
+        "notes": "Elytra darken in humid conditions and lighten again when dry — not mould."
+      },
+      "labelPreset": {
+        "template": "determination",
+        "fontSizePt": 6,
+        "pageSize": "letter",
+        "columns": 2,
+        "marginMm": 12,
+        "gapMm": 4,
+        "romanMonth": true,
+        "coordFormat": "dec",
+        "collectionCode": "IS"
+      }
+    }
+  ]
+}

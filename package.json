@@ -1,0 +1,22 @@
+{
+  "name": "insectspecimen",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "insectspecimen.com — static Astro site + entomology tools",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "tsx scripts/validate-datasets.ts",
+    "seo": "tsx scripts/build-seo.ts",
+    "seo:sitemap": "tsx scripts/build-seo.ts --sitemap"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "astro": "^5.6.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

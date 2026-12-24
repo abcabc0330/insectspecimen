@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://insectspecimen.com/schemas/cites-checker.schema.json",
+  "title": "CITES Checker Snapshot",
+  "description": "Dated snapshot of CITES appendix listings for insect taxa, consumed by /tools/cites-checker/ and referenced by specimen records.",
+  "type": "object",
+  "required": ["snapshotDate", "sourceAuthority", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "snapshotDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the appendix listings were last confirmed against the source authority."
+    },
+    "sourceAuthority": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Where the listings came from, e.g. 'CITES Appendices (cites.org), valid from 23 February 2025'."
+    },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/citesEntry" }
+    }
+  },
+  "$defs": {
+    "citesEntry": {
+      "type": "object",
+      "required": ["id", "taxon", "rank", "appendix", "riskLevel", "scope", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Stable id; referenced by specimen.citesRefId."
+        },
+        "taxon": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Scientific name as written in the appendices."
+        },
+        "rank": {
+          "enum": ["species", "subspecies", "genus", "family", "order"],
+          "description": "Rank at which the listing applies."
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Common names, synonyms and misspellings that should resolve to this entry."
+        },
+        "appendix": {
+          "enum": ["I", "II", "III", "Not listed"],
+          "description": "CITES appendix the taxon is listed on."
+        },
+        "riskLevel": {
+          "enum": ["low", "medium", "high", "critical"],
+          "description": "Practical trade risk for a dealer or collector."
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Geographic or taxonomic scope of the listing, including exclusions."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Plain-language explanation of what the listing means in practice."
+        },
+        "family": { "type": "string" },
+        "order": { "type": "string" },
+        "listingDate": { "type": "string", "format": "date" },
+        "permitsRequired": { "type": "boolean" },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

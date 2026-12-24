@@ -1,0 +1,367 @@
+{
+  "site": {
+    "domain": "insectspecimen.com",
+    "baseUrl": "https://insectspecimen.com",
+    "defaultLocale": "en",
+    "brand": "InsectSpecimen"
+  },
+  "routes": [
+    {
+      "id": "home",
+      "slug": "/",
+      "type": "home",
+      "schemaType": "WebSite",
+      "status": "live",
+      "title": "Entomology Tools & Insect Specimens | InsectSpecimen",
+      "description": "Free entomology tools for collectors — a millimetre-accurate specimen label generator, coordinates converter, pin size calculator and CITES checker. No sign-up.",
+      "h1": "Entomology tools and specimen supplies",
+      "priority": 1.0,
+      "changefreq": "weekly",
+      "internalLinks": [
+        "/tools/label-generator/",
+        "/specimens/",
+        "/guides/locality-label-standards/",
+        "/resources/glossary/",
+        "/legal/disclaimer/"
+      ]
+    },
+    {
+      "id": "tool-label-generator",
+      "slug": "/tools/label-generator/",
+      "type": "tool",
+      "schemaType": "WebApplication",
+      "status": "live",
+      "title": "Insect Specimen Label Generator — Locality & Determination Labels",
+      "description": "Free specimen label generator: locality, determination and catalog number labels. A4 or Letter, millimetre-accurate sizing, DMS↔decimal coordinates, vector PDF export.",
+      "h1": "Insect Specimen Label Generator",
+      "priority": 0.95,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/locality-label-standards/",
+        "/guides/determination-labels/",
+        "/tools/coordinates-converter/",
+        "/resources/glossary/"
+      ]
+    },
+    {
+      "id": "tool-coordinates-converter",
+      "slug": "/tools/coordinates-converter/",
+      "type": "tool",
+      "schemaType": "WebApplication",
+      "status": "planned",
+      "title": "GPS Coordinates Converter — Decimal ↔ DMS for Specimen Labels",
+      "description": "Convert GPS coordinates between decimal degrees and degrees-minutes-seconds, and format them the way collection locality labels expect. Free, browser-based, nothing uploaded.",
+      "h1": "GPS Coordinates Converter",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/tools/label-generator/",
+        "/guides/locality-label-standards/",
+        "/resources/glossary/"
+      ]
+    },
+    {
+      "id": "tool-pin-size-calculator",
+      "slug": "/tools/pin-size-calculator/",
+      "type": "tool",
+      "schemaType": "WebApplication",
+      "status": "planned",
+      "title": "Insect Pin Size Calculator — Gauge & Length by Body Size",
+      "description": "Pick the right entomological pin gauge and length from body size, order and specimen thickness. Covers standard sizes 000 to 7 and stainless vs. black-enamel options.",
+      "h1": "Insect Pin Size Calculator",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/relaxing-and-pinning/",
+        "/guides/verdigris-and-pin-corrosion/",
+        "/specimens/coleoptera/"
+      ]
+    },
+    {
+      "id": "tool-cites-checker",
+      "slug": "/tools/cites-checker/",
+      "type": "tool",
+      "schemaType": "WebApplication",
+      "status": "planned",
+      "title": "CITES Checker — Insect Taxon Appendix Lookup",
+      "description": "Look up an insect taxon against CITES Appendix I, II and III before you buy, sell or ship. Includes scope, risk level and permit guidance.",
+      "h1": "CITES Checker",
+      "priority": 0.85,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/shipping-and-permits/",
+        "/specimens/",
+        "/specimens/morpho-menelaus/",
+        "/specimens/dynastes-hercules/",
+        "/legal/disclaimer/"
+      ]
+    },
+    {
+      "id": "guide-locality-label-standards",
+      "slug": "/guides/locality-label-standards/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Locality Label Standards — What Every Data Label Must Carry",
+      "description": "What a collection data label has to contain: country, province, precise locality, coordinates, elevation, date, collector and method. With worked examples and common mistakes.",
+      "h1": "Locality Label Standards",
+      "priority": 0.85,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/tools/label-generator/",
+        "/guides/determination-labels/",
+        "/tools/coordinates-converter/",
+        "/resources/glossary/"
+      ]
+    },
+    {
+      "id": "guide-relaxing-and-pinning",
+      "slug": "/guides/relaxing-and-pinning/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Relaxing and Pinning — Step by Step for Butterflies and Beetles",
+      "description": "How to relax dried specimens in a humid chamber, set wings and legs, and dry them without warping. Includes timing tables for Lepidoptera and Coleoptera.",
+      "h1": "Relaxing and Pinning",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/tools/pin-size-calculator/",
+        "/guides/riker-mount-vs-cornell-drawer/",
+        "/guides/verdigris-and-pin-corrosion/",
+        "/specimens/lepidoptera/"
+      ]
+    },
+    {
+      "id": "guide-pest-and-humidity-control",
+      "slug": "/guides/pest-and-humidity-control/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Pest and Humidity Control for Insect Collections",
+      "description": "Dermestid beetles, booklice and mould: how to keep a dry insect collection safe. Target humidity, freezer cycles, drawer seals and safe fumigant-free options.",
+      "h1": "Pest and Humidity Control",
+      "priority": 0.75,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/riker-mount-vs-cornell-drawer/",
+        "/guides/relaxing-and-pinning/",
+        "/specimens/coleoptera/"
+      ]
+    },
+    {
+      "id": "guide-shipping-and-permits",
+      "slug": "/guides/shipping-and-permits/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Shipping Specimens and Permits — What You Actually Need",
+      "description": "Packing, declaring and documenting dried insect specimens for international post. When permits apply, how CITES paperwork works, and what carriers accept.",
+      "h1": "Shipping and Permits",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/tools/cites-checker/",
+        "/legal/disclaimer/",
+        "/specimens/",
+        "/resources/glossary/"
+      ]
+    },
+    {
+      "id": "guide-determination-labels",
+      "slug": "/guides/determination-labels/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Determination Labels — How to Write a Det. Label Properly",
+      "description": "Format, abbreviations and conventions for determination labels: binomial and author, det. by, date, sex symbols and how to correct a previous identification.",
+      "h1": "Determination Labels",
+      "priority": 0.75,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/tools/label-generator/",
+        "/guides/iczn-nomenclature-basics/",
+        "/guides/locality-label-standards/",
+        "/resources/glossary/"
+      ]
+    },
+    {
+      "id": "guide-verdigris-and-pin-corrosion",
+      "slug": "/guides/verdigris-and-pin-corrosion/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Verdigris and Pin Corrosion — Why Green Crust Kills Specimens",
+      "description": "Why brass pins and fatty specimens produce verdigris, which pin materials to use instead, and how to slow corrosion in a humid collection.",
+      "h1": "Verdigris and Pin Corrosion",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/tools/pin-size-calculator/",
+        "/guides/pest-and-humidity-control/",
+        "/guides/relaxing-and-pinning/"
+      ]
+    },
+    {
+      "id": "guide-riker-mount-vs-cornell-drawer",
+      "slug": "/guides/riker-mount-vs-cornell-drawer/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "Riker Mount vs. Cornell Drawer — Choosing Storage for Your Collection",
+      "description": "Compare riker mounts, Schmitt boxes, Cornell drawers and unit trays on protection, cost, expandability and pest risk.",
+      "h1": "Riker Mount vs. Cornell Drawer",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/pest-and-humidity-control/",
+        "/guides/relaxing-and-pinning/",
+        "/specimens/"
+      ]
+    },
+    {
+      "id": "guide-iczn-nomenclature-basics",
+      "slug": "/guides/iczn-nomenclature-basics/",
+      "type": "guide",
+      "schemaType": "Article",
+      "status": "planned",
+      "title": "ICZN Nomenclature Basics — Names, Authors and Synonyms",
+      "description": "The parts of a scientific name, when to use parentheses around an author, synonyms and homonyms, and why the label must match the current name.",
+      "h1": "ICZN Nomenclature Basics",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/determination-labels/",
+        "/specimens/morpho-menelaus/",
+        "/specimens/dynastes-hercules/",
+        "/resources/glossary/"
+      ]
+    },
+    {
+      "id": "specimens-index",
+      "slug": "/specimens/",
+      "type": "collection",
+      "schemaType": "CollectionPage",
+      "status": "planned",
+      "title": "Specimen Catalogue — Orders, Families and Featured Species",
+      "description": "Browse the specimen catalogue by order, with morphology, conservation status, curation notes and label presets for each featured species.",
+      "h1": "Specimen Catalogue",
+      "priority": 0.85,
+      "changefreq": "weekly",
+      "internalLinks": [
+        "/specimens/lepidoptera/",
+        "/specimens/coleoptera/",
+        "/specimens/morpho-menelaus/",
+        "/specimens/dynastes-hercules/",
+        "/tools/cites-checker/"
+      ]
+    },
+    {
+      "id": "specimens-lepidoptera",
+      "slug": "/specimens/lepidoptera/",
+      "type": "collection",
+      "schemaType": "CollectionPage",
+      "status": "planned",
+      "title": "Lepidoptera — Butterflies and Moths in the Catalogue",
+      "description": "Butterfly and moth specimens in the catalogue: morphology, wingspan ranges, conservation status and curation notes for setting and storing Lepidoptera.",
+      "h1": "Lepidoptera",
+      "priority": 0.75,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/specimens/",
+        "/specimens/morpho-menelaus/",
+        "/guides/relaxing-and-pinning/",
+        "/tools/label-generator/"
+      ]
+    },
+    {
+      "id": "specimens-coleoptera",
+      "slug": "/specimens/coleoptera/",
+      "type": "collection",
+      "schemaType": "CollectionPage",
+      "status": "planned",
+      "title": "Coleoptera — Beetles in the Catalogue",
+      "description": "Beetle specimens in the catalogue: body length ranges, diagnostic features, conservation status and pinning notes for large Coleoptera.",
+      "h1": "Coleoptera",
+      "priority": 0.75,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/specimens/",
+        "/specimens/dynastes-hercules/",
+        "/tools/pin-size-calculator/",
+        "/guides/verdigris-and-pin-corrosion/"
+      ]
+    },
+    {
+      "id": "species-morpho-menelaus",
+      "slug": "/specimens/morpho-menelaus/",
+      "type": "species",
+      "schemaType": "Taxon",
+      "status": "planned",
+      "title": "Morpho menelaus — Menelaus Blue Morpho",
+      "description": "Morpho menelaus (Linnaeus, 1758): taxonomy, wingspan, diagnostic features, conservation status, media attribution and label preset for the Menelaus blue morpho.",
+      "h1": "Morpho menelaus",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/specimens/lepidoptera/",
+        "/guides/iczn-nomenclature-basics/",
+        "/tools/label-generator/",
+        "/tools/cites-checker/"
+      ]
+    },
+    {
+      "id": "species-dynastes-hercules",
+      "slug": "/specimens/dynastes-hercules/",
+      "type": "species",
+      "schemaType": "Taxon",
+      "status": "planned",
+      "title": "Dynastes hercules — Hercules Beetle",
+      "description": "Dynastes hercules (Linnaeus, 1758): taxonomy, body length, horn morphology, conservation status, media attribution and label preset for the Hercules beetle.",
+      "h1": "Dynastes hercules",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/specimens/coleoptera/",
+        "/guides/iczn-nomenclature-basics/",
+        "/tools/pin-size-calculator/",
+        "/tools/cites-checker/"
+      ]
+    },
+    {
+      "id": "resources-glossary",
+      "slug": "/resources/glossary/",
+      "type": "resource",
+      "schemaType": "DefinedTermSet",
+      "status": "planned",
+      "title": "Entomology Glossary — Label, Taxonomy and Curation Terms",
+      "description": "Definitions for the terms that appear on specimen labels and in curation guides: leg., det., data label, paratype, DMS, appendix, verdigris and more.",
+      "h1": "Entomology Glossary",
+      "priority": 0.6,
+      "changefreq": "monthly",
+      "internalLinks": [
+        "/guides/locality-label-standards/",
+        "/guides/iczn-nomenclature-basics/",
+        "/tools/label-generator/",
+        "/guides/shipping-and-permits/"
+      ]
+    },
+    {
+      "id": "legal-disclaimer",
+      "slug": "/legal/disclaimer/",
+      "type": "legal",
+      "schemaType": "WebPage",
+      "status": "planned",
+      "title": "Disclaimer — Tools, Guides and Sourcing Information",
+      "description": "InsectSpecimen's tools and guides are informational. They are not legal advice and do not replace the current CITES appendices or your national wildlife authority.",
+      "h1": "Disclaimer",
+      "priority": 0.3,
+      "changefreq": "yearly",
+      "internalLinks": [
+        "/guides/shipping-and-permits/",
+        "/tools/cites-checker/",
+        "/"
+      ]
+    }
+  ]
+}

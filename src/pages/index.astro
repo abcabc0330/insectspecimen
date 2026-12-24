@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { getRoute, site } from '../lib/routes';
+
+const route = getRoute('home');
+
+const tools = [
+  {
+    href: '/tools/label-generator/',
+    title: 'Specimen Label Generator',
+    desc: 'Data, determination and catalog-number labels. A4 / Letter, millimetre-accurate sizing, DMS↔decimal coordinates, roman-numeral dates, vector PDF export.',
+    cta: 'Open generator →',
+  },
+  {
+    href: '/tools/coordinates-converter/',
+    title: 'Coordinates Converter',
+    desc: 'Convert GPS degrees ↔ DMS and format locality coordinates the way collection labels expect.',
+    cta: 'Coming soon',
+  },
+  {
+    href: '/tools/pin-size-calculator/',
+    title: 'Pin Size Calculator',
+    desc: 'Pick the right insect pin gauge and length from body size and order.',
+    cta: 'Coming soon',
+  },
+  {
+    href: '/tools/cites-checker/',
+    title: 'CITES Checker',
+    desc: 'Look up a taxon against CITES appendices before you buy, sell or ship.',
+    cta: 'Coming soon',
+  },
+];
+
+const categories = [
+  { href: '/framed', title: 'Framed Displays', desc: 'Pinned, spread and framed specimens ready to retail.' },
+  { href: '/unmounted', title: 'Unmounted Specimens', desc: 'Papered and dried stock for your own mounting.' },
+  { href: '/bug-frames', title: 'Bug Frames & Glass Domes', desc: 'Frames, domes and display cases.' },
+  { href: '/framed-bugs', title: 'Single Framed Bugs', desc: 'One specimen, one frame — gift sized.' },
+  { href: '/beetles', title: 'Beetles & Scorpions', desc: 'Large and showy Coleoptera and arachnids.' },
+  { href: '/butterfly-company', title: 'Dried Specimens', desc: 'Butterflies and moths, dried and papered.' },
+  { href: '/wholesale', title: 'Wholesale', desc: 'No minimum order, sample-friendly pricing.' },
+  { href: '/sourcing-compliance', title: 'Sourcing & Compliance', desc: 'Ethics, paperwork and shipping rules.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.brand,
+  url: `${site.baseUrl}/`,
+  url: 'https://insectspecimen.com/',
+  description: 'Free entomology tools and specimen supplies — specimen label generator, guides and preserved insect wholesale.',
+};
+---
+
+<Base
+  title={route.title}
+  description={route.description}
+  description="Free tools for entomologists and collectors — a millimetre-accurate specimen label generator, coordinates converter, pin size calculator and CITES checker. Plus preserved insect specimens and framing supplies."
+  jsonLd={jsonLd}
+>
+  <section class="hero-compact">
+    <div class="container">
+      <h1>{route.h1}</h1>
+      <p>
+        Free, field-tested utilities for people who curate insect collections — starting with a specimen label
+        generator that prints museum-standard labels at true millimetre scale. No sign-up, no account, nothing
+        uploaded.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/tools/label-generator/">Open Label Generator</a>
+        <a class="btn btn-outline" href="#specimens">Browse Specimens</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="container">
+      <h2 class="section-title">Tools</h2>
+      <p class="section-sub">Everything runs in your browser. Nothing you type leaves the page.</p>
+      <div class="cards">
+        {
+          tools.map((tool) => (
+            <div class="card">
+              <h3>{tool.title}</h3>
+              <p>{tool.desc}</p>
+              <a class="card-link" href={tool.href}>{tool.cta}</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="specimens">
+    <div class="container">
+      <h2 class="section-title">Specimens &amp; Supplies</h2>
+      <p class="section-sub">Ethically sourced, non-CITES, farm-raised stock. No minimum order, worldwide shipping.</p>
+      <div class="cards">
+        {
+          categories.map((cat) => (
+            <div class="card">
+              <h3>{cat.title}</h3>
+              <p>{cat.desc}</p>
+              <a class="card-link" href={cat.href}>View →</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-row">
+    <div class="container" style="display:contents">
+      <div class="trust-item"><span class="ti-ico">&#127757;</span><h5>Worldwide Shipping</h5><p>5–10 day air to US/EU/UK/AU</p></div>
+      <div class="trust-item"><span class="ti-ico">&#127807;</span><h5>Ethically Sourced</h5><p>Farm-raised, non-CITES</p></div>
+      <div class="trust-item"><span class="ti-ico">&#127991;</span><h5>No Minimum Order</h5><p>Sample-friendly wholesale</p></div>
+      <div class="trust-item"><span class="ti-ico">&#128230;</span><h5>OEM Packaging</h5><p>Private label available</p></div>
+    </div>
+  </section>
+</Base>
