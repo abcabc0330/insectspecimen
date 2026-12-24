@@ -34,17 +34,6 @@ const tools = [
 const guideRoutes = routes.filter((r) => r.type === 'guide');
 const specimenRoutes = routes.filter((r) => r.type === 'collection' || r.type === 'species');
 
-const categories = [
-  { href: '/framed', title: 'Framed Displays', desc: 'Pinned, spread and framed specimens ready to retail.' },
-  { href: '/unmounted', title: 'Unmounted Specimens', desc: 'Papered and dried stock for your own mounting.' },
-  { href: '/bug-frames', title: 'Bug Frames & Glass Domes', desc: 'Frames, domes and display cases.' },
-  { href: '/framed-bugs', title: 'Single Framed Bugs', desc: 'One specimen, one frame — gift sized.' },
-  { href: '/beetles', title: 'Beetles & Scorpions', desc: 'Large and showy Coleoptera and arachnids.' },
-  { href: '/butterfly-company', title: 'Dried Specimens', desc: 'Butterflies and moths, dried and papered.' },
-  { href: '/wholesale', title: 'Wholesale', desc: 'No minimum order, sample-friendly pricing.' },
-  { href: '/sourcing-compliance', title: 'Sourcing & Compliance', desc: 'Ethics, paperwork and shipping rules.' },
-];
-
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -54,7 +43,7 @@ const jsonLd = {
       name: site.brand,
       url: `${site.baseUrl}/`,
       description:
-        'Free entomology tools and specimen supplies — specimen label generator, pin size calculator, coordinates converter, CITES checker, curation guides and a specimen reference catalogue.',
+        'Free entomology tools — specimen label generator, pin size calculator, coordinates converter, CITES checker, curation guides and a specimen reference catalogue.',
       inLanguage: 'en',
     },
     {
@@ -146,28 +135,6 @@ const jsonLd = {
           ))
         }
       </div>
-      <p class="section-sub" style="margin-top:22px">
-        Looking for preserved specimens rather than reference pages? See the
-        <a href="/unmounted">unmounted stock</a> and the <a href="/framed">framed displays</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="supplies">
-    <div class="container">
-      <h2 class="section-title">Specimens &amp; Supplies</h2>
-      <p class="section-sub">Ethically sourced, non-CITES, farm-raised stock. No minimum order, worldwide shipping.</p>
-      <div class="cards">
-        {
-          categories.map((cat) => (
-            <div class="card">
-              <h3>{cat.title}</h3>
-              <p>{cat.desc}</p>
-              <a class="card-link" href={cat.href}>View →</a>
-            </div>
-          ))
-        }
-      </div>
     </div>
   </section>
 
@@ -201,15 +168,6 @@ const jsonLd = {
           <a class="card-link" href="/legal/disclaimer/">Read the disclaimer →</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="trust-row">
-    <div class="container" style="display:contents">
-      <div class="trust-item"><span class="ti-ico">&#127757;</span><h5>Worldwide Shipping</h5><p>5–10 day air to US/EU/UK/AU</p></div>
-      <div class="trust-item"><span class="ti-ico">&#127807;</span><h5>Ethically Sourced</h5><p>Farm-raised, non-CITES</p></div>
-      <div class="trust-item"><span class="ti-ico">&#127991;</span><h5>No Minimum Order</h5><p>Sample-friendly wholesale</p></div>
-      <div class="trust-item"><span class="ti-ico">&#128230;</span><h5>OEM Packaging</h5><p>Private label available</p></div>
     </div>
   </section>
 </Base>

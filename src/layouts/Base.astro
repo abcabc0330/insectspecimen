@@ -48,11 +48,7 @@ const footerSite = [
   { href: '/resources/glossary/', label: 'Glossary' },
 ];
 
-const footerShop = [
-  { href: '/framed', label: 'Framed Displays' },
-  { href: '/unmounted', label: 'Unmounted Specimens' },
-  { href: '/wholesale', label: 'Wholesale' },
-  { href: '/sourcing-compliance', label: 'Sourcing & Compliance' },
+const footerLegal = [
   { href: '/legal/disclaimer/', label: 'Disclaimer' },
 ];
 ---
@@ -103,8 +99,7 @@ const footerShop = [
       <div class="container footer-inner cols3">
         <div>
           <strong>InsectSpecimen</strong>
-          <p>Entomology tools and specimen supplies. China-based, shipped worldwide.</p>
-          <p>sales@insectspecimen.com</p>
+          <p>Free entomology tools and curation guides for collectors. Everything runs in your browser — nothing is uploaded.</p>
         </div>
         <nav aria-label="Guides">
           <strong class="foot-head">Guides</strong>
@@ -114,11 +109,11 @@ const footerShop = [
           <strong class="foot-head">Tools &amp; specimens</strong>
           {footerSite.map((link) => <a href={link.href}>{link.label}</a>)}
         </nav>
-        <nav aria-label="Shop and legal">
-          <strong class="foot-head">Shop</strong>
-          {footerShop.map((link) => <a href={link.href}>{link.label}</a>)}
+        <nav aria-label="Legal">
+          <strong class="foot-head">Legal</strong>
+          {footerLegal.map((link) => <a href={link.href}>{link.label}</a>)}
         </nav>
-        <p class="fine">© 2026 InsectSpecimen. Ethically sourced, non-CITES, farm-raised preserved specimens only. Tools and guides are informational and are not legal advice.</p>
+        <p class="fine">© 2026 InsectSpecimen. Tools and guides are informational and are not legal advice.</p>
       </div>
     </footer>
   </body>
