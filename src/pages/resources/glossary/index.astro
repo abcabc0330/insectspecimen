@@ -1,0 +1,354 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { getRoute, site } from '../../../lib/routes';
+
+const route = getRoute('resources-glossary');
+
+interface Term {
+  term: string;
+  tag: string;
+  def: string;
+  link?: { href: string; label: string };
+}
+
+const terms: Term[] = [
+  {
+    term: 'Locality label',
+    tag: 'labelling',
+    def: 'Also called the data label. The label that records where, when and by whom a specimen was collected, with coordinates and elevation. It sits nearest the specimen on the pin and is the single most important label a specimen carries.',
+    link: { href: '/guides/locality-label-standards/', label: 'Locality label standards' },
+  },
+  {
+    term: 'Determination label',
+    tag: 'labelling',
+    def: 'The label recording the scientific name of the specimen, who identified it and when — the "det." line. It sits below the locality label and above the catalog number.',
+    link: { href: '/guides/determination-labels/', label: 'Determination labels' },
+  },
+  {
+    term: 'Data label',
+    tag: 'labelling',
+    def: 'A synonym for the locality label, preferred in some museum traditions because it makes clear the label carries data rather than a name.',
+  },
+  {
+    term: 'Voucher number',
+    tag: 'labelling',
+    def: 'A catalog or accession number that ties a specimen to a database record. Printed on the lowest label on the pin, it is what lets someone look the specimen up without handling it.',
+  },
+  {
+    term: 'leg.',
+    tag: 'abbreviation',
+    def: 'Abbreviation of the Latin legit, "he or she collected". Introduced on the locality label before the collector\u2019s name: leg. Li Wei.',
+  },
+  {
+    term: 'det.',
+    tag: 'abbreviation',
+    def: 'Abbreviation of determinavit, "he or she determined". Introduced on the determination label before the identifier\u2019s name: det. Li Wei, 2024.',
+  },
+  {
+    term: 'cf.',
+    tag: 'taxonomy',
+    def: 'From confer, "compare". Written in roman between genus and epithet when the specimen resembles the named species but the identification is not confirmed: Papilio cf. bianor.',
+    link: { href: '/guides/iczn-nomenclature-basics/', label: 'ICZN nomenclature basics' },
+  },
+  {
+    term: 'aff.',
+    tag: 'taxonomy',
+    def: 'From affinis, "related to". Written in roman between genus and epithet when the specimen is closely related to the named species but is probably something else, often undescribed.',
+  },
+  {
+    term: 'sp. / spp.',
+    tag: 'taxonomy',
+    def: 'Abbreviation for "species" (singular) and "species" (plural), written in roman and never italic. Papilio sp. means one unidentified species in the genus; Papilio spp. means several.',
+  },
+  {
+    term: 'Holotype',
+    tag: 'taxonomy',
+    def: 'The single specimen designated as the name-bearing type of a species. It is the physical reference for the name, held permanently by an institution and never traded.',
+  },
+  {
+    term: 'Paratype',
+    tag: 'taxonomy',
+    def: 'Any specimen from the original type series other than the holotype. Paratypes are institutional property; a specimen offered for sale as a paratype should be verified with the holding institution.',
+  },
+  {
+    term: 'Syntype',
+    tag: 'taxonomy',
+    def: 'One of a series of specimens on which a name was based when no single holotype was designated. A later author may designate one of them a lectotype.',
+  },
+  {
+    term: 'Lectotype',
+    tag: 'taxonomy',
+    def: 'A specimen later designated from a syntype series to serve as the single name-bearing type.',
+  },
+  {
+    term: 'Type locality',
+    tag: 'taxonomy',
+    def: 'The locality at which the name-bearing type specimen was collected. It anchors the name geographically, which matters when a species is later split.',
+  },
+  {
+    term: 'Original combination',
+    tag: 'taxonomy',
+    def: 'The genus and species combination under which a species was first described. When the species moves to another genus, the author and year go in parentheses to record the original combination.',
+  },
+  {
+    term: 'Synonym',
+    tag: 'taxonomy',
+    def: 'A name that refers to the same species as the currently valid name. Synonyms remain part of the record and often appear on older labels.',
+  },
+  {
+    term: 'Homonym',
+    tag: 'taxonomy',
+    def: 'The same name applied to two different species. Only one can be valid; the junior homonym must be replaced with a new name.',
+  },
+  {
+    term: 'Trinomen',
+    tag: 'taxonomy',
+    def: 'A three-word name for a subspecies: genus, species epithet and subspecies epithet, all italic with only the genus capitalised. The lowest rank governed by the ICZN.',
+  },
+  {
+    term: 'Subgenus',
+    tag: 'taxonomy',
+    def: 'A genus-group division written in parentheses between genus and species, capitalised and italic: Papilio (Achillides) chikae.',
+  },
+  {
+    term: 'ICZN',
+    tag: 'taxonomy',
+    def: 'The International Code of Zoological Nomenclature, maintained by the International Commission on Zoological Nomenclature. It governs how animal names are formed, published and prioritised.',
+  },
+  {
+    term: 'Pinning',
+    tag: 'curation',
+    def: 'Mounting a specimen on an insect pin through the body at a standard point — the thorax for Lepidoptera, the right elytron for Coleoptera — so that diagnostic characters stay visible.',
+    link: { href: '/guides/relaxing-and-pinning/', label: 'Relaxing and pinning' },
+  },
+  {
+    term: 'Relaxing',
+    tag: 'curation',
+    def: 'Rehydrating a dried specimen in a sealed humid chamber so that wings and legs can be repositioned without breaking. Typically 24–48 hours at about 75% relative humidity.',
+    link: { href: '/guides/relaxing-and-pinning/', label: 'Relaxing and pinning' },
+  },
+  {
+    term: 'Relaxing chamber',
+    tag: 'curation',
+    def: 'The sealed container used for relaxing: damp sand, plaster or paper towel in the base, a barrier layer, and a mould inhibitor such as thymol.',
+  },
+  {
+    term: 'Spreading board',
+    tag: 'curation',
+    def: 'A board with a central groove of adjustable width in which a relaxed specimen is pinned so that the wings can be set flat. The groove is about one tenth of the wingspan.',
+    link: { href: '/tools/pin-size-calculator/', label: 'Pin size calculator' },
+  },
+  {
+    term: 'Setting',
+    tag: 'curation',
+    def: 'Positioning wings, legs and antennae while the specimen is relaxed and holding them with paper strips until dry.',
+  },
+  {
+    term: 'Card point',
+    tag: 'curation',
+    def: 'A small triangle of acid-free card on which a micro-insect is glued, then mounted on a pin. Used for specimens under about 3 mm that would be destroyed by direct pinning.',
+  },
+  {
+    term: 'Minuten pin',
+    tag: 'curation',
+    def: 'A very fine stainless pin, about 0.10 mm in diameter, used to mount micro-insects on a block of plastazote or pith which is then carried on a main pin.',
+  },
+  {
+    term: 'Unit tray',
+    tag: 'storage',
+    def: 'A small removable tray with a foam or plastazote base that sits inside a drawer and holds one species or series. Standard sizes run from about 1 × 3 inches upward.',
+    link: { href: '/guides/riker-mount-vs-cornell-drawer/', label: 'Riker mount vs. Cornell drawer' },
+  },
+  {
+    term: 'Cornell drawer',
+    tag: 'storage',
+    def: 'A wooden museum drawer with a glass top and a foam or cork base, divided into unit trays and held in a cabinet. The standard research storage for pinned insects.',
+    link: { href: '/guides/riker-mount-vs-cornell-drawer/', label: 'Riker mount vs. Cornell drawer' },
+  },
+  {
+    term: 'Riker mount',
+    tag: 'storage',
+    def: 'A shallow glass-topped display case filled with cotton batting, in which specimens are pinned or glued for presentation. Good for display and shipping, less good for study.',
+    link: { href: '/guides/riker-mount-vs-cornell-drawer/', label: 'Riker mount vs. Cornell drawer' },
+  },
+  {
+    term: 'Schmitt box',
+    tag: 'storage',
+    def: 'A glass-topped box with a foam base and no batting, cheaper than a drawer and safer for specimens than a Riker mount. A common first storage box.',
+  },
+  {
+    term: 'Verdigris',
+    tag: 'corrosion',
+    def: 'The green basic copper carbonate crust that forms where a brass pin meets fatty acids from a specimen in humid air. Irreversible, and prevented by using stainless or black enamel pins.',
+    link: { href: '/guides/verdigris-and-pin-corrosion/', label: 'Verdigris and pin corrosion' },
+  },
+  {
+    term: 'Degreasing',
+    tag: 'corrosion',
+    def: 'Removing fat from a large beetle by soaking it in acetone or ethyl acetate for 24–48 hours before final pinning, to stop grease staining the label and to remove the fuel for verdigris.',
+    link: { href: '/guides/verdigris-and-pin-corrosion/', label: 'Verdigris and pin corrosion' },
+  },
+  {
+    term: 'Dermestid',
+    tag: 'pests',
+    def: 'A carpet or museum beetle of the family Dermestidae. The larvae eat dried animal tissue and will hollow out a specimen\u2019s abdomen. Controlled by freezing, sealing and quarantine.',
+    link: { href: '/guides/pest-and-humidity-control/', label: 'Pest and humidity control' },
+  },
+  {
+    term: 'Frass',
+    tag: 'pests',
+    def: 'The fine brown dust of droppings and chewed fibres left under a specimen by insect pests. The first visible sign of a dermestid infestation.',
+  },
+  {
+    term: 'Booklouse',
+    tag: 'pests',
+    def: 'A tiny wingless insect of the order Psocoptera that grazes on mould and starch. Not a direct threat to specimens, but a reliable indicator that humidity is too high.',
+  },
+  {
+    term: 'Relative humidity (RH)',
+    tag: 'pests',
+    def: 'The water content of the air as a percentage of saturation. Dry insect collections are kept at 40–50% RH: above 60% mould and corrosion start, below 35% labels curl and joints become brittle.',
+  },
+  {
+    term: 'Silica gel',
+    tag: 'pests',
+    def: 'A desiccant used to buffer drawer humidity. Conditioned to about 45% RH it holds a drawer steady; bone-dry silica will over-dry labels and pins.',
+  },
+  {
+    term: 'DMS',
+    tag: 'coordinates',
+    def: 'Degrees-minutes-seconds notation for a coordinate: 24°57\u203204.3\u2033N. One second of latitude is about 31 m, so a tenth of a second is about 3 m.',
+    link: { href: '/tools/coordinates-converter/', label: 'Coordinates converter' },
+  },
+  {
+    term: 'Decimal degrees',
+    tag: 'coordinates',
+    def: 'A coordinate written as a single signed number: 24.9512 or -33.8651. Four decimal places is about 11 m on the ground.',
+  },
+  {
+    term: 'Hemisphere letter',
+    tag: 'coordinates',
+    def: 'The trailing N, S, E or W that replaces the sign in a coordinate. Never combine it with a minus sign.',
+  },
+  {
+    term: 'CITES',
+    tag: 'legal',
+    def: 'The Convention on International Trade in Endangered Species of Wild Fauna and Flora. It regulates international trade in listed species, including dead specimens and parts.',
+    link: { href: '/guides/shipping-and-permits/', label: 'Shipping and permits' },
+  },
+  {
+    term: 'Appendix I',
+    tag: 'legal',
+    def: 'CITES Appendix I covers species threatened with extinction. Commercial international trade is prohibited; any movement needs both an export permit and a prior import permit.',
+    link: { href: '/tools/cites-checker/', label: 'CITES checker' },
+  },
+  {
+    term: 'Appendix II',
+    tag: 'legal',
+    def: 'CITES Appendix II covers species that could become threatened, plus lookalikes. Trade is permitted with an export permit from the country of origin, and usually an import permit as well.',
+  },
+  {
+    term: 'Appendix III',
+    tag: 'legal',
+    def: 'CITES Appendix III contains species listed unilaterally by one Party. Export from that country needs a permit; re-export elsewhere needs a certificate of origin.',
+  },
+  {
+    term: 'Export permit',
+    tag: 'legal',
+    def: 'The CITES document issued by the management authority of the exporting country authorising a shipment. The permit number must appear on the commercial invoice.',
+  },
+  {
+    term: 'Management authority',
+    tag: 'legal',
+    def: 'The national body that issues CITES permits in each Party. The scientific authority in the same country advises on whether a shipment is sustainable.',
+  },
+  {
+    term: 'HS code',
+    tag: 'legal',
+    def: 'The Harmonized System commodity code used on customs declarations. Dried natural history specimens are commonly declared under heading 9705, collections and collectors\u2019 pieces of zoological interest.',
+  },
+  {
+    term: 'Type specimen',
+    tag: 'taxonomy',
+    def: 'Any of the specimens on which a name is based — holotype, syntypes, lectotype, paratypes. Type specimens are never for sale or exchange.',
+  },
+];
+
+const sortedTerms = [...terms].sort((a, b) =>
+  a.term.toLowerCase().replace(/[^a-z0-9]/g, '').localeCompare(b.term.toLowerCase().replace(/[^a-z0-9]/g, '')),
+);
+
+const jsonLd = {
+  '@type': 'DefinedTermSet',
+  '@id': `${site.baseUrl}${route.slug}#main`,
+  name: 'Entomology Glossary',
+  description: route.description,
+  url: `${site.baseUrl}${route.slug}`,
+  hasDefinedTerm: terms.map((t) => ({
+    '@type': 'DefinedTerm',
+    name: t.term,
+    description: t.def,
+    inDefinedTermSet: `${site.baseUrl}${route.slug}`,
+  })),
+};
+
+const faq = [
+  {
+    q: 'What is the difference between a locality label and a determination label?',
+    a: 'The locality (or data) label records where, when and by whom the specimen was collected. The determination label records what species it is, who identified it and when. The locality label sits above the determination label on the pin, with the catalog number at the bottom.',
+  },
+  {
+    q: 'What does "leg." mean on a specimen label?',
+    a: 'leg. is short for legit, Latin for "he or she collected". It introduces the collector\u2019s name. det., by contrast, is short for determinavit and introduces the person who identified the specimen.',
+  },
+  {
+    q: 'What is verdigris?',
+    a: 'The green crust of basic copper carbonate that forms around a brass pin in contact with fatty acids from a specimen in humid air. It cannot be removed without damaging the specimen, so it is prevented rather than treated — use stainless steel or black enamel pins.',
+  },
+  {
+    q: 'What is a paratype?',
+    a: 'A specimen from the original type series of a species, other than the holotype. Paratypes are held permanently by an institution and are not traded; if someone offers you a paratype, ask the holding institution to confirm it.',
+  },
+];
+---
+
+<ContentPage
+  routeId="resources-glossary"
+  variant="wide"
+  jsonLd={jsonLd}
+  faq={faq}
+  updated="2026-12-24"
+  lead="Definitions for the terms that appear on specimen labels and in curation guides — locality and determination labels, type specimens, pinning and relaxing, storage, pests, coordinates and CITES."
+  lead2="Sorted alphabetically. Each term links back to the guide or tool where it is used in context."
+>
+  <div class="page-wrap" style="padding:0">
+    <p class="section-note" style="padding-top:26px;margin-bottom:0;color:#666;font-size:0.9rem">
+      {sortedTerms.length} terms, A–Z. Terms are tagged by the area they belong to — labelling, taxonomy, curation,
+      storage, corrosion, pests, coordinates or legal.
+    </p>
+  </div>
+
+  <div class="prose" style="max-width:82ch">
+    <dl class="glossary-list">
+      {
+        sortedTerms.map((t) => (
+          <div>
+            <dt>
+              {t.term}
+              <span class="tag">{t.tag}</span>
+            </dt>
+            <dd>
+              {t.def}
+              {t.link && (
+                <>
+                  {' '}
+                  <a class="more" href={t.link.href}>→ {t.link.label}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</ContentPage>

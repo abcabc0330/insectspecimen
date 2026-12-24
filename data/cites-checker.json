@@ -1,35 +1,369 @@
 {
-  "snapshotDate": "2026-11-01",
-  "sourceAuthority": "CITES Appendices (cites.org), as valid from 23 February 2025",
+  "snapshotDate": "2026-12-24",
+  "sourceAuthority": "CITES Appendices (cites.org). Listing status for every taxon below was cross-checked against the published Appendix I, II and III species lists on the snapshot date.",
   "sourceUrl": "https://cites.org/eng/app/appendices.php",
-  "generatedAt": "2026-11-02T09:15:00Z",
-  "notes": "Seed snapshot for the /tools/cites-checker/ tool. Covers only taxa relevant to the specimen catalogue; it is not a complete copy of the appendices.",
+  "generatedAt": "2026-12-24T12:00:00Z",
+  "notes": "Curated snapshot for /tools/cites-checker/. It covers the insects and arachnids that come up in the specimen trade plus the taxa featured in our catalogue; it is NOT a complete copy of the CITES appendices. Appendix I / II / III status changes at each Conference of the Parties — always confirm against the current official appendices and your national wildlife authority before you buy, sell or ship.",
   "entries": [
+    {
+      "id": "cites-ornithoptera-alexandrae",
+      "taxon": "Ornithoptera alexandrae",
+      "rank": "species",
+      "aliases": [
+        "Queen Alexandra's birdwing",
+        "Queen Alexandra birdwing",
+        "Ornithoptera alexandrae (Rothschild, 1907)",
+        "alexandrae birdwing"
+      ],
+      "appendix": "I",
+      "riskLevel": "critical",
+      "scope": "Ornithoptera alexandrae only (Papua New Guinea). Every other Ornithoptera species is Appendix II.",
+      "summary": "Appendix I. Commercial trade in wild-taken specimens is prohibited. Any international movement needs an export permit and a prior import permit, and dried specimens and set displays are covered exactly like live stock. Genuine paperwork for this species is rare — treat any unpapered specimen as unlawfully traded.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-papilio-chikae",
+      "taxon": "Papilio chikae",
+      "rank": "species",
+      "aliases": [
+        "Luzon peacock swallowtail",
+        "Achillides chikae",
+        "Achillides chikae chikae",
+        "Achillides chikae hermeli",
+        "Papilio chikae hermeli"
+      ],
+      "appendix": "I",
+      "riskLevel": "critical",
+      "scope": "Papilio chikae, including the taxa still printed in the appendices under their older names Achillides chikae chikae and Achillides chikae hermeli (Philippines, Luzon).",
+      "summary": "Appendix I. Commercial trade is prohibited; export and import permits are required for any movement. The Achillides names are the same animal — the appendices keep them as nomenclatural annotations, so a specimen labelled Achillides chikae hermeli carries the same Appendix I status.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-papilio-homerus",
+      "taxon": "Papilio homerus",
+      "rank": "species",
+      "aliases": [
+        "Homerus swallowtail",
+        "Jamaican swallowtail",
+        "Papilio homerus Fabricius, 1793"
+      ],
+      "appendix": "I",
+      "riskLevel": "critical",
+      "scope": "Papilio homerus (Jamaica) only.",
+      "summary": "Appendix I. The largest swallowtail in the Americas and one of the most heavily protected insects on paper: no commercial trade, export and import permits for any movement. Jamaican law also protects it domestically.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
     {
       "id": "cites-ornithoptera",
       "taxon": "Ornithoptera",
       "rank": "genus",
-      "aliases": ["birdwing butterflies", "birdwings", "Ornithoptera spp.", "Troides"],
+      "aliases": [
+        "Ornithoptera spp.",
+        "birdwing",
+        "birdwings",
+        "birdwing butterflies",
+        "Ornithoptera priamus",
+        "Ornithoptera goliath",
+        "Ornithoptera victoriae",
+        "Ornithoptera paradisea"
+      ],
       "appendix": "II",
       "riskLevel": "high",
-      "scope": "All species of the genus Ornithoptera (birdwing butterflies), live and dead, including dried specimens and mounted displays.",
-      "summary": "Birdwings are Appendix II. International trade in dried specimens needs a CITES export permit from the country of origin and, in most importing countries, a prior import permit or import notification. Buying without paperwork is the single most common compliance failure for large butterfly displays.",
+      "scope": "All species of the genus Ornithoptera except the species in Appendix I (Ornithoptera alexandrae). Covers dried, papered and set specimens and mounted displays.",
+      "summary": "Appendix II. International trade in dried birdwings needs a CITES export permit from the country of origin and, in most importing countries, a prior import permit or an import notification. Hybrids and dead stock are not exempt. Unpapered birdwing displays are the single most common compliance failure in the butterfly trade.",
       "family": "Papilionidae",
       "order": "Lepidoptera",
-      "listingDate": "1975-07-01",
       "permitsRequired": true,
       "references": [
-        {
-          "label": "CITES Appendices",
-          "url": "https://cites.org/eng/app/appendices.php"
-        }
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-trogonoptera",
+      "taxon": "Trogonoptera",
+      "rank": "genus",
+      "aliases": [
+        "Trogonoptera spp.",
+        "Rajah Brooke's birdwing",
+        "Trogonoptera brookiana",
+        "Trogonoptera trojana"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "All species of the genus Trogonoptera (Malaysia, Indonesia, Philippines).",
+      "summary": "Appendix II. Rajah Brooke's birdwing is the classic example: farmed and widely sold, but still Appendix II, so every commercial shipment needs origin paperwork. Captive-breeding does not remove the listing.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-troides",
+      "taxon": "Troides",
+      "rank": "genus",
+      "aliases": [
+        "Troides spp.",
+        "common birdwing",
+        "Troides helena",
+        "Troides aeacus",
+        "Troides rhadamantus",
+        "Troides minos"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "All species of the genus Troides (South and Southeast Asia, Australasia).",
+      "summary": "Appendix II. The common birdwings sold in bulk for framing are Appendix II — an export permit from the country of origin is required for each shipment, and most destination countries require an import permit or notification. Ask for the permit number before you pay, not after.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-bhutanitis",
+      "taxon": "Bhutanitis",
+      "rank": "genus",
+      "aliases": [
+        "Bhutanitis spp.",
+        "Bhutan glory",
+        "three-tailed swallowtail",
+        "Bhutanitis lidderdalii",
+        "Bhutanitis thaidina"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "All species of the genus Bhutanitis (Himalaya, south-west China, Southeast Asia).",
+      "summary": "Appendix II. The whole genus is listed, so the spectacular Bhutan glory and its relatives all need origin permits for international trade, dead or alive.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-teinopalpus",
+      "taxon": "Teinopalpus",
+      "rank": "genus",
+      "aliases": [
+        "Teinopalpus spp.",
+        "Kaiser-i-Hind",
+        "Teinopalpus imperialis",
+        "Teinopalpus aureus",
+        "golden Kaiser-i-Hind"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "All species of the genus Teinopalpus, including Teinopalpus aureus and Teinopalpus imperialis (China, India, Vietnam, Laos).",
+      "summary": "Appendix II. Teinopalpus aureus is the famous 'golden Kaiser-i-Hind' that sells for high prices in the framing trade; the genus listing means export permits from the range state are mandatory and unpapered stock is unlawful to trade internationally.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-parnassius-apollo",
+      "taxon": "Parnassius apollo",
+      "rank": "species",
+      "aliases": [
+        "Parnassius apollo",
+        "Apollo butterfly",
+        "Apollo",
+        "red Apollo"
+      ],
+      "appendix": "II",
+      "riskLevel": "medium",
+      "scope": "Parnassius apollo only. Other Parnassius species are not CITES listed, though several are protected nationally.",
+      "summary": "Appendix II. A European butterfly that is listed even though it is not a commercial trade species; if you are shipping P. apollo across a border, treat it like any other Appendix II specimen. Most Parnassius sold in the trade are different, unlisted species.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-papilio-hospiton",
+      "taxon": "Papilio hospiton",
+      "rank": "species",
+      "aliases": [
+        "Corsican swallowtail",
+        "Papilio hospiton Gené, 1839"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "Papilio hospiton (Corsica and Sardinia) only.",
+      "summary": "Appendix II. A European endemic swallowtail: no commercial trade without an export permit and an import permit. It is also protected under EU and national law, so the CITES status is only one of the rules that applies.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-dynastes-satanas",
+      "taxon": "Dynastes satanas",
+      "rank": "species",
+      "aliases": [
+        "Dynastes satanas",
+        "Satana's rhinoceros beetle",
+        "Satana hercules beetle"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "Dynastes satanas (Bolivia) only. Dynastes hercules, Dynastes tityus and the other Dynastes species are not CITES listed.",
+      "summary": "Appendix II. The one listed species in the genus — and the reason a genus-level search for 'Dynastes' must be read carefully: D. satanas needs permits, D. hercules does not. Bolivian export paperwork is required for commercial shipments.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-brachypelma",
+      "taxon": "Brachypelma",
+      "rank": "genus",
+      "aliases": [
+        "Brachypelma spp.",
+        "Mexican redknee tarantula",
+        "redknee tarantula",
+        "Brachypelma smithi",
+        "Brachypelma hamorii",
+        "Brachypelma albiceps",
+        "Aphonopelma albiceps",
+        "Aphonopelma pallidum"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "All species of the genus Brachypelma (Mexico and Central America), including taxa printed under the older names Aphonopelma albiceps and Aphonopelma pallidum. Arachnida: Araneae, not Insecta.",
+      "summary": "Appendix II. Listed here because the catalogue trades in arachnids as well as insects. All Brachypelma tarantulas need export permits from Mexico and import paperwork in most destination countries; the older Aphonopelma names in the appendices refer to the same animals.",
+      "family": "Theraphosidae",
+      "order": "Araneae",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-pandinus-imperator",
+      "taxon": "Pandinus imperator",
+      "rank": "species",
+      "aliases": [
+        "Pandinus imperator",
+        "emperor scorpion",
+        "Emperor scorpion",
+        "imperial scorpion"
+      ],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "Pandinus imperator (West and Central Africa). Arachnida: Scorpiones, not Insecta.",
+      "summary": "Appendix II. The emperor scorpion is the most traded scorpion in the world and it is Appendix II: dried specimens, mounted displays and live stock all need export permits from the range state. Included here because scorpions are sold alongside insects and the same paperwork rules apply.",
+      "family": "Scorpionidae",
+      "order": "Scorpiones",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-pandinus-dictator",
+      "taxon": "Pandinus dictator",
+      "rank": "species",
+      "aliases": ["Pandinus dictator"],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "Pandinus dictator (West Africa). Arachnida: Scorpiones.",
+      "summary": "Appendix II. One of four Pandinus species on Appendix II; the same export and import permit rules apply as for the emperor scorpion.",
+      "family": "Scorpionidae",
+      "order": "Scorpiones",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-pandinus-gambiensis",
+      "taxon": "Pandinus gambiensis",
+      "rank": "species",
+      "aliases": ["Pandinus gambiensis"],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "Pandinus gambiensis (West Africa). Arachnida: Scorpiones.",
+      "summary": "Appendix II. Listed alongside P. imperator; range-state export permits and destination-country import paperwork are required for trade.",
+      "family": "Scorpionidae",
+      "order": "Scorpiones",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-pandinus-roeseli",
+      "taxon": "Pandinus roeseli",
+      "rank": "species",
+      "aliases": ["Pandinus roeseli", "Pandinus roeseli roeseli"],
+      "appendix": "II",
+      "riskLevel": "high",
+      "scope": "Pandinus roeseli (West and Central Africa). Arachnida: Scorpiones.",
+      "summary": "Appendix II. Fourth of the four listed Pandinus species; same permit requirements as P. imperator.",
+      "family": "Scorpionidae",
+      "order": "Scorpiones",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-colophon",
+      "taxon": "Colophon",
+      "rank": "genus",
+      "aliases": [
+        "Colophon spp.",
+        "Colophon stag beetle",
+        "Cape stag beetle"
+      ],
+      "appendix": "III",
+      "riskLevel": "medium",
+      "scope": "All species of the genus Colophon (South Africa), listed in Appendix III by South Africa.",
+      "summary": "Appendix III. Appendix III is a unilateral listing by one Party: export from South Africa needs a South African export permit, and re-exporting from elsewhere needs a certificate of origin. It is the only insect genus currently on Appendix III, which is why it is the standard example.",
+      "family": "Lucanidae",
+      "order": "Coleoptera",
+      "permitsRequired": true,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
       ]
     },
     {
       "id": "cites-morpho-menelaus",
       "taxon": "Morpho menelaus",
       "rank": "species",
-      "aliases": ["Menelaus blue morpho", "blue morpho", "Morpho menelaus (Linnaeus, 1758)"],
+      "aliases": [
+        "Menelaus blue morpho",
+        "blue morpho",
+        "Morpho menelaus (Linnaeus, 1758)"
+      ],
       "appendix": "Not listed",
       "riskLevel": "low",
       "scope": "Morpho menelaus is not listed on CITES Appendix I, II or III. National export rules in the country of origin may still apply.",
@@ -38,29 +372,440 @@
       "order": "Lepidoptera",
       "permitsRequired": false,
       "references": [
-        {
-          "label": "CITES Appendices",
-          "url": "https://cites.org/eng/app/appendices.php"
-        }
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-morpho-peleides",
+      "taxon": "Morpho peleides",
+      "rank": "species",
+      "aliases": [
+        "Peleides blue morpho",
+        "Morpho peleides",
+        "Morpho helenor peleides"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Morpho peleides is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. It is the species most often farmed for butterfly houses and bulk framing; paperwork-free trade in CITES terms, but still subject to export rules in Costa Rica, Colombia and Ecuador.",
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-danaus-plexippus",
+      "taxon": "Danaus plexippus",
+      "rank": "species",
+      "aliases": [
+        "monarch",
+        "monarch butterfly",
+        "Danaus plexippus (Linnaeus, 1758)"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Danaus plexippus is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. The monarch is protected or monitored under national and state law in North America (and its wintering sites are protected in Mexico), so CITES status is not the whole story — but there is no CITES permit requirement.",
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-attacus-atlas",
+      "taxon": "Attacus atlas",
+      "rank": "species",
+      "aliases": [
+        "Atlas moth",
+        "Atlas silkmoth",
+        "Attacus atlas (Linnaeus, 1758)"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Attacus atlas is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. The Atlas moth is farmed in South and Southeast Asia for the framing trade; no CITES permit is required, but some range states restrict wild collection under national law.",
+      "family": "Saturniidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-actias-luna",
+      "taxon": "Actias luna",
+      "rank": "species",
+      "aliases": [
+        "Luna moth",
+        "Actias luna (Linnaeus, 1758)"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Actias luna is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. A North American saturniid, widely bred; no CITES paperwork needed.",
+      "family": "Saturniidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-actias-maenas",
+      "taxon": "Actias maenas",
+      "rank": "species",
+      "aliases": [
+        "Malaysian moon moth",
+        "Actias maenas",
+        "Actias maenas (Doubleday, 1847)"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Actias maenas is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Farmed stock from Southeast Asia is traded freely in CITES terms; keep the breeder invoice for your own records.",
+      "family": "Saturniidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-acherontia-styx",
+      "taxon": "Acherontia styx",
+      "rank": "species",
+      "aliases": [
+        "lesser death's-head hawkmoth",
+        "death's-head hawkmoth",
+        "Acherontia styx"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Acherontia styx is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Death's-head hawkmoths are popular in the framing trade and are not CITES controlled — the 'protected species' reputation they carry comes from national law and folklore, not the appendices.",
+      "family": "Sphingidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-acherontia-atropos",
+      "taxon": "Acherontia atropos",
+      "rank": "species",
+      "aliases": [
+        "African death's-head hawkmoth",
+        "Acherontia atropos"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Acherontia atropos is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. A migratory Palaearctic species; no CITES permit needed for trade.",
+      "family": "Sphingidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-papilio-machaon",
+      "taxon": "Papilio machaon",
+      "rank": "species",
+      "aliases": [
+        "Old World swallowtail",
+        "Papilio machaon (Linnaeus, 1758)"
+      ],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Papilio machaon is not listed on CITES Appendix I, II or III. The British subspecies is protected under UK law.",
+      "summary": "Not CITES listed — unlike three of its congeners (P. chikae and P. homerus on Appendix I, P. hospiton on Appendix II). A useful reminder that the genus is not listed: only the named species are.",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
       ]
     },
     {
       "id": "cites-dynastes-hercules",
       "taxon": "Dynastes hercules",
       "rank": "species",
-      "aliases": ["Hercules beetle", "rhinoceros beetle", "Dynastes hercules (Linnaeus, 1758)"],
+      "aliases": [
+        "Hercules beetle",
+        "rhinoceros beetle",
+        "Dynastes hercules (Linnaeus, 1758)"
+      ],
       "appendix": "Not listed",
       "riskLevel": "low",
       "scope": "Dynastes hercules is not listed on CITES Appendix I, II or III. Several range states restrict wild collection under national law.",
-      "summary": "Not CITES listed. Most commercial stock is captive-bred in East Asia; ask the supplier for a captive-bred declaration if you resell, since some buyers require it.",
+      "summary": "Not CITES listed. Most commercial stock is captive-bred in East Asia; ask the supplier for a captive-bred declaration if you resell, since some buyers require it. Note that its congener Dynastes satanas is Appendix II.",
       "family": "Scarabaeidae",
       "order": "Coleoptera",
       "permitsRequired": false,
       "references": [
-        {
-          "label": "CITES Appendices",
-          "url": "https://cites.org/eng/app/appendices.php"
-        }
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-dynastes-tityus",
+      "taxon": "Dynastes tityus",
+      "rank": "species",
+      "aliases": ["Eastern Hercules beetle", "Dynastes tityus"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Dynastes tityus is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. A North American species, bred in captivity; no CITES paperwork.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-megasoma-elephas",
+      "taxon": "Megasoma elephas",
+      "rank": "species",
+      "aliases": ["Elephant beetle", "Megasoma elephas"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Megasoma elephas is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Big, heavy-bodied and dense — plan for a thick pin and a braced mount rather than permits.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-chalcosoma-atlas",
+      "taxon": "Chalcosoma atlas",
+      "rank": "species",
+      "aliases": ["Atlas beetle", "Chalcosoma atlas", "three-horned rhinoceros beetle"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Chalcosoma atlas is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Widely captive-bred in Southeast Asia; no CITES permit requirement.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-xylotrupes-gideon",
+      "taxon": "Xylotrupes gideon",
+      "rank": "species",
+      "aliases": ["Siamese rhinoceros beetle", "fighting beetle", "Xylotrupes gideon"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Xylotrupes gideon is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Common in the framing trade across Asia; no CITES paperwork.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-dorcus-titanus",
+      "taxon": "Dorcus titanus",
+      "rank": "species",
+      "aliases": ["giant stag beetle", "Dorcus titanus", "Serrognathus titanus"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Dorcus titanus is not listed on CITES Appendix I, II or III. Some range states restrict live exports under national law.",
+      "summary": "Not CITES listed. The lucanid most often sold dried and framed; live exports from some countries are restricted by national rules, which is a separate question from CITES.",
+      "family": "Lucanidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-prosopocoilus-giraffa",
+      "taxon": "Prosopocoilus giraffa",
+      "rank": "species",
+      "aliases": ["giraffe stag beetle", "Prosopocoilus giraffa"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Prosopocoilus giraffa is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. One of the longest stag beetles; no CITES permit requirement for dried specimens.",
+      "family": "Lucanidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-lucanus-cervus",
+      "taxon": "Lucanus cervus",
+      "rank": "species",
+      "aliases": ["stag beetle", "European stag beetle", "Lucanus cervus"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Lucanus cervus is not listed on CITES Appendix I, II or III. It is protected under the EU Habitats Directive and by national law in several European countries.",
+      "summary": "Not CITES listed, but heavily protected regionally: collection and sale are restricted across much of Europe under the Habitats Directive and national legislation. The CITES answer is 'no permit', the real answer is 'check national law'.",
+      "family": "Lucanidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-neocerambyx-raddei",
+      "taxon": "Neocerambyx raddei",
+      "rank": "species",
+      "aliases": ["Neocerambyx raddei", "Massicus raddei"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Neocerambyx raddei is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. A large East Asian cerambycid, farmed for the framing trade; no CITES permit requirement.",
+      "family": "Cerambycidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-acrocinus-longimanus",
+      "taxon": "Acrocinus longimanus",
+      "rank": "species",
+      "aliases": ["harlequin beetle", "Acrocinus longimanus"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Acrocinus longimanus is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Neotropical longhorn with exaggerated forelegs; no CITES permit requirement, but export rules in range states still apply.",
+      "family": "Cerambycidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-phyllium-bioculatum",
+      "taxon": "Phyllium bioculatum",
+      "rank": "species",
+      "aliases": ["leaf insect", "walking leaf", "Phyllium bioculatum", "Phyllium pulchrifolium"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Phyllium bioculatum is not listed on CITES Appendix I, II or III.",
+      "summary": "Not CITES listed. Leaf insects are traded dried and framed without CITES paperwork; live exports may need plant-health or national permits depending on the country.",
+      "family": "Phylliidae",
+      "order": "Phasmatodea",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-theraphosa-blondi",
+      "taxon": "Theraphosa blondi",
+      "rank": "species",
+      "aliases": ["Goliath birdeater", "Goliath tarantula", "Theraphosa blondi"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "Theraphosa blondi is not listed on CITES Appendix I, II or III. Arachnida: Araneae.",
+      "summary": "Not CITES listed — the biggest spider in the world is not on the appendices, while several much smaller Brachypelma species are. Range states such as Brazil and Guyana restrict wild export under national law.",
+      "family": "Theraphosidae",
+      "order": "Araneae",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-morpho",
+      "taxon": "Morpho",
+      "rank": "genus",
+      "aliases": ["Morpho spp.", "blue morpho", "morpho butterflies"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "No species of the genus Morpho appears on CITES Appendix I, II or III in this snapshot.",
+      "summary": "Genus-level answer: Morpho is not a CITES-listed genus. Individual species are still subject to national export rules in the Neotropics, so keep breeder paperwork.",
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-danaus",
+      "taxon": "Danaus",
+      "rank": "genus",
+      "aliases": ["Danaus spp.", "monarchs", "tigers"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "No species of the genus Danaus appears on CITES Appendix I, II or III in this snapshot.",
+      "summary": "Genus-level answer: Danaus is not a CITES-listed genus. National and state protection for monarchs exists outside CITES.",
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-attacus",
+      "taxon": "Attacus",
+      "rank": "genus",
+      "aliases": ["Attacus spp.", "atlas moths"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "No species of the genus Attacus appears on CITES Appendix I, II or III in this snapshot.",
+      "summary": "Genus-level answer: Attacus is not a CITES-listed genus; the Atlas moth and its relatives trade without CITES permits.",
+      "family": "Saturniidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-actias",
+      "taxon": "Actias",
+      "rank": "genus",
+      "aliases": ["Actias spp.", "moon moths"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "No species of the genus Actias appears on CITES Appendix I, II or III in this snapshot.",
+      "summary": "Genus-level answer: Actias is not a CITES-listed genus. Moon moths are farmed and traded without CITES paperwork.",
+      "family": "Saturniidae",
+      "order": "Lepidoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
+      ]
+    },
+    {
+      "id": "cites-megasoma",
+      "taxon": "Megasoma",
+      "rank": "genus",
+      "aliases": ["Megasoma spp.", "elephant beetles"],
+      "appendix": "Not listed",
+      "riskLevel": "low",
+      "scope": "No species of the genus Megasoma appears on CITES Appendix I, II or III in this snapshot.",
+      "summary": "Genus-level answer: Megasoma is not a CITES-listed genus. Range-state export rules still apply to wild-collected stock.",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "permitsRequired": false,
+      "references": [
+        { "label": "CITES Appendices", "url": "https://cites.org/eng/app/appendices.php" }
       ]
     }
   ]

@@ -1,0 +1,137 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'Is the CITES checker legal advice?',
+    a: 'No. It is an informational lookup over a curated snapshot of about forty insect and arachnid taxa. It does not cover the full CITES appendices, it is not maintained by a CITES authority, and it cannot tell you what your own country requires. Always verify against the official CITES appendices and your national customs or wildlife authority before you buy, sell, import or export.',
+  },
+  {
+    q: 'Are the guides professional advice?',
+    a: 'They are general husbandry and curation information written for collectors and small collections. They are not a substitute for a conservator, a customs broker, a lawyer or your national wildlife authority, and they cannot account for the conditions in your collection or the rules in your country.',
+  },
+  {
+    q: 'Do you use affiliate links?',
+    a: 'Yes. Some links to Amazon are affiliate links: if you buy through them we may earn a commission at no extra cost to you. They are marked as sponsored, they carry rel="sponsored nofollow", and they never change the technical recommendation on the page.',
+  },
+  {
+    q: 'Where do the images on this site come from?',
+    a: 'Product photographs on the shop pages are our own studio images. The reference pages in the specimen catalogue use CSS illustrations drawn for this site rather than photographs, because we have not verified a public-domain or CC0 photograph of each species that we could attribute correctly. We do not hotlink images from other websites.',
+  },
+  {
+    q: 'Can I rely on the pin size and label tools?',
+    a: 'The pin size calculator implements published pin-gauge practice and standard box dimensions; the label generator prints at true millimetre scale from the sizes you enter. Both are tools, not guarantees — check a test print against a ruler before you print a sheet of labels, and use your judgement on the specimen in front of you.',
+  },
+  {
+    q: 'How do I contact you about a correction?',
+    a: 'Email sales@insectspecimen.com with the page and what is wrong. Corrections to the CITES snapshot and the reference pages are taken seriously and are usually fixed within a few days.',
+  },
+];
+---
+
+<ContentPage
+  routeId="legal-disclaimer"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Our tools and guides are informational. They are not legal, veterinary or professional advice, and they do not replace the current CITES appendices or your national wildlife authority."
+>
+  <div class="callout is-stop">
+    <p>
+      <strong>Short version:</strong> everything on insectspecimen.com is provided for general information. It is
+      not legal advice, it is not a permit, and it is not a guarantee that a shipment is lawful. Verify anything that
+      matters against the official sources.
+    </p>
+  </div>
+
+  <h2>1. Information only — not professional advice</h2>
+  <p>
+    The tools, guides, glossary and specimen reference pages on this site are published for general information for
+    entomologists, collectors and curators. They are not legal advice, customs advice, veterinary advice or
+    professional conservation advice, and no relationship of adviser and client is created by using them.
+  </p>
+  <p>
+    Where a guide describes a technique — relaxing a specimen, degreasing a beetle, freezing a drawer, packing a
+    parcel — it describes what is common practice. It cannot account for the condition of your specimen, the
+    materials you have, or the climate you live in. Use judgement, and test anything new on a specimen you can
+    afford to lose.
+  </p>
+
+  <h2>2. CITES results must be independently verified</h2>
+  <p>
+    The <a href="/tools/cites-checker/">CITES checker</a> returns results from a curated snapshot of the taxa that
+    come up in the specimen trade. It is not the official checklist, it is not exhaustive, and it is not maintained
+    by a CITES authority or by any government. The snapshot date is printed on the tool page and on every result
+    card.
+  </p>
+  <p>
+    CITES changes its appendices at each Conference of the Parties. National implementing rules — the EU wildlife
+    trade regulations, the US Fish and Wildlife Service import and export requirements, and the equivalent rules in
+    most other countries — go further than the convention itself and change more often. Before you buy, sell,
+    import, export or re-export anything, verify the status of the taxon against:
+  </p>
+  <ul>
+    <li>the official CITES appendices at cites.org;</li>
+    <li>the official CITES species checklist at checklist.cites.org;</li>
+    <li>the management authority of the exporting country; and</li>
+    <li>the management authority and customs service of the importing country.</li>
+  </ul>
+  <p>
+    A green result from the checker means "no CITES permit was required for this taxon on the snapshot date". It
+    does not mean the shipment is lawful, and it does not address national export restrictions, EU directives,
+    biosecurity rules or carrier restrictions. Our <a href="/guides/shipping-and-permits/">shipping and permits
+    guide</a> explains the practical sequence.
+  </p>
+
+  <h2>3. Affiliate disclosure</h2>
+  <p>
+    insectspecimen.com participates in the Amazon Associates programme and may participate in other affiliate
+    programmes. Some outbound links — clearly labelled "Check prices on Amazon →" or marked as sponsored — are
+    affiliate links. If you click one and buy something, we may receive a commission. This costs you nothing extra.
+  </p>
+  <p>
+    Affiliate links carry <code>rel="sponsored nofollow"</code>. They are placed next to the relevant tool, never
+    inside the technical recommendation, and the recommendation itself is derived from published practice rather
+    than from what pays a commission. Where a product is not the right choice for the job, the page says so.
+  </p>
+
+  <h2>4. Image licensing</h2>
+  <p>
+    Product photographs on the shop pages are our own studio images. The reference pages in the
+    <a href="/specimens/">specimen catalogue</a> use illustrations drawn in CSS for this site instead of
+    photographs, because we have not verified a public-domain or CC0 photograph of each species that we could
+    attribute correctly. We do not hotlink images from other websites, and we do not publish photographs whose
+    licence we cannot evidence.
+  </p>
+  <p>
+    If you hold a photograph of one of the species we cover that is released under CC0 or public domain and you
+    would like it used with attribution, write to sales@insectspecimen.com with the licence details and the source.
+  </p>
+
+  <h2>5. Accuracy, availability and liability</h2>
+  <p>
+    We try to keep the content accurate and the tools working, but the site is provided "as is", without warranties
+    of any kind. Pages may be out of date, a tool may have a bug, and a snapshot may lag behind a change in the
+    appendices. To the extent permitted by law, we are not liable for any loss or damage arising from reliance on
+    the site — including a refused shipment, a damaged specimen, a permit that was not issued or a customs
+    penalty.
+  </p>
+  <p>
+    The tools run entirely in your browser and we do not receive the data you enter. That also means we cannot
+    recover it for you: keep your own copy of anything you type into the label generator or the coordinates
+    converter.
+  </p>
+
+  <h2>6. Third-party links</h2>
+  <p>
+    Links to external sites — cites.org, checklist.cites.org, Amazon, carrier websites — are provided for
+    convenience. We do not control those sites and are not responsible for their content, their terms or their
+    privacy practices.
+  </p>
+
+  <h2>7. Corrections</h2>
+  <p>
+    If you find an error — a wrong CITES appendix, a wrong pin gauge, a broken link — email
+    sales@insectspecimen.com with the page and what is wrong. Corrections to the CITES snapshot and the specimen
+    reference pages take priority.
+  </p>
+</ContentPage>

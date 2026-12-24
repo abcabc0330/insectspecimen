@@ -1,0 +1,160 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'Why is the author in parentheses on some labels and not others?',
+    a: 'Parentheses mean the species was originally described in a different genus from the one it is in now. Morpho menelaus was described by Linnaeus as Papilio menelaus, so it is written Morpho menelaus (Linnaeus, 1758). A species that is still in the genus it was described in keeps the author without parentheses.',
+  },
+  {
+    q: 'What do cf. and aff. mean?',
+    a: 'cf. (from confer, "compare") means the specimen resembles the named species but you are not confident it is that species. aff. (from affinis, "related to") means it is closely related to the named species, probably an undescribed or different one. Both are written in roman, not italic, between the genus and the epithet: Papilio cf. bianor.',
+  },
+  {
+    q: 'How do I write a subgenus?',
+    a: 'In parentheses between the genus and the species epithet, capitalised and italic: Genus (Subgenus) species. The subgenus name counts as part of the name for italics, but the parentheses themselves are roman.',
+  },
+  {
+    q: 'Is the family name italic?',
+    a: 'No. Family-group names such as Papilionidae, Nymphalidae and Scarabaeidae are roman and capitalised. They end in -idae for a family, -inae for a subfamily and -ini for a tribe. Only names at the genus level and below are italicised.',
+  },
+  {
+    q: 'What is the difference between a holotype and a paratype?',
+    a: 'A holotype is the single specimen designated as the name-bearing type of a species. Paratypes are other specimens from the original type series. Both are the property of the institution that holds them and are not for sale or exchange; a specimen labelled paratype in a dealer list should be treated with suspicion unless the institution confirms it.',
+  },
+  {
+    q: 'Should I update an old label when the name changes?',
+    a: 'Add a new determination label and keep the old one. The old label is a record of what the specimen was called at the time and by whom; removing it destroys the specimen\u2019s documentation. The current name goes on the newest determination label, not on a rewritten data label.',
+  },
+];
+
+const formats = [
+  ['Binomial', '<em>Morpho menelaus</em>', 'Genus capitalised + species lower case, both italic'],
+  ['With author, original genus', '<em>Papilio bianor</em> Cramer, 1777', 'No parentheses — still in the genus it was described in'],
+  ['With author, moved genus', '<em>Morpho menelaus</em> (Linnaeus, 1758)', 'Parentheses — described as <em>Papilio menelaus</em>'],
+  ['Subgenus', '<em>Papilio</em> (<em>Achillides</em>) <em>chikae</em>', 'Subgenus in parentheses, capitalised, italic'],
+  ['Subspecies', '<em>Papilio bianor dehaanii</em>', 'Third name lower case, italic; four names if the author is added'],
+  ['Genus only, one specimen', '<em>Papilio</em> sp.', 'sp. roman, not italic'],
+  ['Genus only, several specimens', '<em>Papilio</em> spp.', 'spp. roman, not italic'],
+  ['Provisional identification', '<em>Papilio</em> cf. <em>bianor</em>', 'cf. roman, between genus and epithet'],
+  ['Related, probably different', '<em>Papilio</em> aff. <em>bianor</em>', 'aff. roman, between genus and epithet'],
+  ['Family', 'Papilionidae', 'Roman, capitalised, ends in -idae'],
+];
+---
+
+<ContentPage
+  routeId="guide-iczn-nomenclature-basics"
+  faq={faq}
+  updated="2026-12-24"
+  lead="The parts of a scientific name, when to use parentheses around an author, how to write subgenera, cf. and aff., and why the label has to match the current name."
+>
+  <p>
+    Insect names are governed by the International Code of Zoological Nomenclature, maintained by the ICZN. The Code
+    is long, but the part that appears on a specimen label is short: a genus, a species epithet, an author and a
+    year, with a handful of conventions about italics, capitals and parentheses. Getting them right is what makes a
+    label readable by a stranger decades later.
+  </p>
+
+  <h2>The parts of a name</h2>
+  <p>
+    A species name is a binomial: the genus, capitalised, followed by the species epithet, lower case. Both are
+    italic. <em>Morpho menelaus</em>, <em>Dynastes hercules</em>, <em>Danaus plexippus</em>. The epithet is never
+    capitalised, even when it is derived from a person or a place — <em>menelaus</em> and <em>hercules</em> are
+    lower case because they are epithets, not proper nouns in their own right.
+  </p>
+  <p>
+    Above the genus, names are roman and capitalised: the family Papilionidae, the subfamily Papilioninae, the
+    order Lepidoptera. Below the species, the subspecies epithet is a third italic word: <em>Papilio bianor
+    dehaanii</em>. That is a trinomen, and it is the lowest rank the Code governs — anything below subspecies (a
+    form, a variety, an aberration) has no standing under the Code and should not appear on a scientific label.
+  </p>
+
+  <h2>Author and year, and the parenthesis rule</h2>
+  <p>
+    The author and year are the person and the year of the original description. They are written in roman, after
+    the name: <em>Papilio bianor</em> Cramer, 1777. Whether they are wrapped in parentheses depends on one thing
+    only: whether the species was described in the same genus it is in now.
+  </p>
+  <ul>
+    <li><em>Papilio bianor</em> Cramer, 1777 — described as <em>Papilio bianor</em>, still in <em>Papilio</em>, so no parentheses.</li>
+    <li><em>Morpho menelaus</em> (Linnaeus, 1758) — described as <em>Papilio menelaus</em>, now in <em>Morpho</em>, so parentheses.</li>
+    <li><em>Dynastes hercules</em> (Linnaeus, 1758) — described as <em>Scarabaeus hercules</em>, so parentheses.</li>
+  </ul>
+  <p>
+    The parentheses are information, not decoration: they tell a reader that the original combination was different,
+    which is exactly what you need to find the original description.
+  </p>
+
+  <h2>Subgenera</h2>
+  <p>
+    When a genus is divided into subgenera, the subgenus goes in parentheses between the genus and the species, and
+    it is part of the italicised name: <em>Papilio</em> (<em>Achillides</em>) <em>chikae</em>. The subgenus is
+    capitalised because it is a genus-group name. If the subgenus is uncertain, it is omitted rather than guessed.
+  </p>
+
+  <h2>cf., aff., sp. and spp.</h2>
+  <p>
+    These four abbreviations are roman, never italic, and they sit between the genus and the epithet.
+    <code>cf.</code> means "compare" — the specimen looks like the named species but the identification is not
+    confirmed. <code>aff.</code> means "related to" — it is close to the named species and probably something else,
+    often undescribed. <code>sp.</code> means an unidentified species in the genus (one specimen) and
+    <code>spp.</code> means several. A label that says <em>Papilio</em> sp. is honest and useful; a label that
+    guesses a species name is neither.
+  </p>
+
+  <h2>Reference table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Form</th><th>Example</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        {
+          formats.map((row) => (
+            <tr>
+              <td>{row[0]}</td>
+              <td set:html={row[1]} />
+              <td>{row[2]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Synonyms, homonyms and the rule of priority</h2>
+  <p>
+    A species often has more than one name in the literature. The valid name is normally the oldest one that was
+    published in accordance with the Code — the principle of priority — unless the Commission has ruled otherwise or
+    the older name has not been used for decades. Names that are no longer valid are synonyms, and they stay in the
+    record: a specimen labelled with an old synonym is not mislabelled, it is historically documented.
+  </p>
+  <p>
+    A homonym is a different problem: the same name given to two different species. Only one of them can be valid,
+    and the junior one has to be replaced. When you see a name change with no obvious taxonomic reason, a homonymy
+    is often the cause.
+  </p>
+
+  <h2>Type specimens</h2>
+  <p>
+    Every species name is anchored to a type specimen — the holotype, or a syntype series from which a lectotype may
+    later be designated. Paratypes are the rest of the original type series. Type specimens are held in perpetuity by
+    the institution that owns them and are never for sale; a dealer offering a "paratype" should be asked for the
+    institution's confirmation. The <a href="/resources/glossary/">glossary</a> defines all of these terms.
+  </p>
+
+  <h2>Why the label must match the current name</h2>
+  <p>
+    Collections are cited by name, so a specimen whose label carries a superseded name will not be found in a search
+    of the current literature. The fix is not to rewrite the old label — it is to add a new determination label with
+    the current name and keep the old one underneath. That way the specimen is findable under the current name and
+    its history is preserved.
+  </p>
+  <p>
+    The <a href="/tools/label-generator/">specimen label generator</a> sets the italic and roman parts correctly, and
+    the <a href="/guides/determination-labels/">determination labels</a> guide covers the rest of the det. line.
+    Worked examples of both name forms appear on the
+    <a href="/specimens/morpho-menelaus/">Morpho menelaus</a> and
+    <a href="/specimens/dynastes-hercules/">Dynastes hercules</a> reference pages.
+  </p>
+</ContentPage>

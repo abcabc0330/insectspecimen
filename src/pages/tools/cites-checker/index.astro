@@ -1,0 +1,502 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { getRoute, site } from '../../../lib/routes';
+import citesData from '../../../../data/cites-checker.json';
+
+const route = getRoute('tool-cites-checker');
+
+const entries = citesData.entries;
+const snapshotDate = citesData.snapshotDate;
+const sourceAuthority = citesData.sourceAuthority;
+const sourceUrl = citesData.sourceUrl;
+
+const appendixOrder: Record<string, number> = { I: 0, II: 1, III: 2, 'Not listed': 3 };
+const sortedEntries = [...entries].sort((a, b) => {
+  const d = (appendixOrder[a.appendix] ?? 9) - (appendixOrder[b.appendix] ?? 9);
+  return d !== 0 ? d : a.taxon.localeCompare(b.taxon);
+});
+
+const counts = {
+  I: entries.filter((e) => e.appendix === 'I').length,
+  II: entries.filter((e) => e.appendix === 'II').length,
+  III: entries.filter((e) => e.appendix === 'III').length,
+  none: entries.filter((e) => e.appendix === 'Not listed').length,
+};
+
+const jsonLd = {
+  '@type': 'WebApplication',
+  '@id': `${site.baseUrl}${route.slug}#main`,
+  name: 'CITES Checker',
+  url: `${site.baseUrl}${route.slug}`,
+  applicationCategory: 'ReferenceApplication',
+  operatingSystem: 'Any (browser)',
+  browserRequirements: 'Requires JavaScript',
+  description:
+    'Search a curated snapshot of CITES Appendix I, II and III listings for insects and arachnids commonly traded as dried specimens, with appendix, scope and permit guidance. Informational only — not legal advice.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isPartOf: { '@type': 'WebSite', name: site.brand, url: `${site.baseUrl}/` },
+};
+
+const faq = [
+  {
+    q: 'Is this CITES checker authoritative?',
+    a: 'No. It is a curated snapshot of the taxa that come up in the specimen trade — about forty of them — checked against the published CITES appendices on the snapshot date printed above. It is not the official checklist and it is not legal advice. Before you buy, sell, import or export anything, look the taxon up on the official CITES checklist and confirm the requirement with your national wildlife authority.',
+  },
+  {
+    q: 'Do dried insect specimens count as "trade"?',
+    a: 'Yes. The convention covers dead specimens, parts and derivatives as well as live animals, so a dried birdwing in a frame is treated the same way as a live one for permitting purposes. Captive-breeding does not remove the listing either; in most cases it only changes the paperwork.',
+  },
+  {
+    q: 'Are birdwings really Appendix II?',
+    a: 'Ornithoptera, Trogonoptera and Troides are Appendix II as genera, with Ornithoptera alexandrae moved to Appendix I. That means commercial shipments of dried birdwings need an export permit from the country of origin, and most importing countries require an import permit or an import notification as well. Unpapered birdwing displays are the most common compliance problem in the framing trade.',
+  },
+  {
+    q: 'Why does a genus search show several species?',
+    a: 'Listings happen at different ranks. Searching a genus such as Papilio returns the listed species in that genus (P. chikae and P. homerus on Appendix I, P. hospiton on Appendix II) rather than a single answer, because the genus itself is not listed. Results are tagged with the rank the listing applies to so you can tell a species listing from a genus listing.',
+  },
+  {
+    q: 'What does "Not listed" mean for my shipment?',
+    a: 'It means no CITES permit is required for that taxon on the snapshot date. It does not mean the shipment is unrestricted: range states have their own export rules, the EU and many countries have additional protections for species such as Lucanus cervus, and your carrier may refuse anyway. "Not listed" is a CITES answer only.',
+  },
+  {
+    q: 'How often is the snapshot updated?',
+    a: 'The snapshot date is shown on this page and the listings are re-checked when we update it. CITES changes appendices at each Conference of the Parties, so if the snapshot date is more than a year old, treat the answer as a starting point and verify against the current appendices.',
+  },
+];
+---
+
+<ContentPage
+  routeId="tool-cites-checker"
+  variant="wide"
+  jsonLd={jsonLd}
+  faq={faq}
+  updated={snapshotDate}
+  lead="Look up an insect or arachnid taxon against a curated snapshot of the CITES appendices before you buy, sell or ship — with the appendix, the scope of the listing and a plain-language note on permits."
+  lead2="Informational only. Always confirm against the official CITES appendices and your national customs or wildlife authority before you move anything across a border."
+>
+  <div class="tool-layout wide-left">
+    <div class="tool-card">
+      <h2>Look up a taxon</h2>
+
+      <div class="callout is-stop">
+        <p>
+          <strong>Informational only — NOT legal advice.</strong> Always verify against the official CITES appendices
+          and your national customs/quarantine rules before transporting or trading. This tool covers a curated
+          subset of taxa, not the full appendices, and it cannot tell you what your own country will require.
+        </p>
+      </div>
+
+      <div class="field-row">
+        <label for="cc-query">Scientific name, genus or common name</label>
+        <input
+          type="text"
+          id="cc-query"
+          value="Ornithoptera priamus"
+          placeholder="e.g. Morpho menelaus, Troides, atlas moth"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="hint">
+          Case, accents and punctuation are ignored. Genus-only searches fall back to genus-rank listings.
+        </span>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-quiet" id="cc-run">Check</button>
+        <button type="button" class="btn-quiet" id="cc-reset">Clear</button>
+      </div>
+
+      <div id="cc-results" aria-live="polite" style="margin-top:18px"></div>
+
+      <p class="tool-note">
+        Snapshot: <strong>{snapshotDate}</strong> · {sourceAuthority}
+        <a href={sourceUrl} rel="nofollow noopener" target="_blank">cites.org →</a> · Full official checklist:
+        <a href="https://checklist.cites.org/" rel="nofollow noopener" target="_blank">checklist.cites.org →</a>
+      </p>
+
+      <div class="callout">
+        <p>
+          Permits, packing and declarations are covered in
+          <a href="/guides/shipping-and-permits/">shipping and permits</a>. The limits of what this tool can tell you
+          are set out in our <a href="/legal/disclaimer/">disclaimer</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h2>What is in this snapshot</h2>
+      <ul class="result-list">
+        <li><span>Appendix I taxa</span><span>{counts.I}</span></li>
+        <li><span>Appendix II taxa</span><span>{counts.II}</span></li>
+        <li><span>Appendix III taxa</span><span>{counts.III}</span></li>
+        <li><span>Not listed (reference taxa)</span><span>{counts.none}</span></li>
+        <li><span>Total entries</span><span>{entries.length}</span></li>
+      </ul>
+      <p class="tool-note">
+        The snapshot deliberately includes both listed and unlisted taxa, because "not listed" is the answer most
+        collectors actually need — and because a genus-level listing (Ornithoptera) and a species-level listing
+        (Ornithoptera alexandrae) mean different things.
+      </p>
+      <div class="callout is-warn">
+        <p>
+          <strong>Reminder:</strong> a green result here means “no CITES permit on the snapshot date”, not “legal to
+          ship everywhere”. National rules, EU directives and carrier restrictions apply on top.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-card" style="margin-top:24px">
+    <h2>All taxa in this snapshot</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Taxon</th>
+            <th>Rank</th>
+            <th>Appendix</th>
+            <th class="col-extra">Order</th>
+            <th class="col-extra">Family</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            sortedEntries.map((entry) => (
+              <tr>
+                <td><em>{entry.taxon}</em></td>
+                <td>{entry.rank}</td>
+                <td>
+                  <span
+                    class={
+                      entry.appendix === 'I'
+                        ? 'pill pill-stop'
+                        : entry.appendix === 'Not listed'
+                          ? 'pill pill-ok'
+                          : 'pill pill-warn'
+                    }
+                  >
+                    {entry.appendix}
+                  </span>
+                </td>
+                <td class="col-extra">{entry.order ?? '—'}</td>
+                <td class="col-extra">{entry.family ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="tool-note">
+      Sorted by appendix, then taxon. Appendix III currently contains a single insect genus (Colophon, listed by
+      South Africa); it is included because it is the standard example of how Appendix III works.
+    </p>
+  </div>
+
+  <article class="prose">
+    <h2>How the three appendices differ in practice</h2>
+    <p>
+      <strong>Appendix I</strong> covers species threatened with extinction. Commercial international trade is
+      prohibited, and any movement needs both an export permit and a prior import permit. For insects this is a
+      short list: <em>Ornithoptera alexandrae</em>, <em>Papilio chikae</em> and <em>Papilio homerus</em>.
+    </p>
+    <p>
+      <strong>Appendix II</strong> covers species that are not necessarily threatened now but could become so, plus
+      species that look like protected ones. Trade is allowed but regulated: an export permit from the country of
+      origin is required, and most importing countries add an import permit or an import notification. Every
+      birdwing in the genera <em>Ornithoptera</em>, <em>Trogonoptera</em> and <em>Troides</em> is Appendix II, as are
+      <em>Bhutanitis</em>, <em>Teinopalpus</em>, <em>Parnassius apollo</em>, <em>Papilio hospiton</em> and the one
+      listed rhinoceros beetle, <em>Dynastes satanas</em>.
+    </p>
+    <p>
+      <strong>Appendix III</strong> is a unilateral listing by a single Party that wants cooperation controlling
+      trade in a species. Export from the listing country needs a permit, and re-export from anywhere else needs a
+      certificate of origin. <em>Colophon</em>, the Cape stag beetles, is the insect example.
+    </p>
+
+    <h2>Why "the genus is listed" is the sentence that matters</h2>
+    <p>
+      Most CITES listings that affect insect collectors are written at genus level: <em>Ornithoptera</em> spp.
+      (except the species in Appendix I), <em>Trogonoptera</em> spp., <em>Troides</em> spp., <em>Bhutanitis</em> spp.,
+      <em>Teinopalpus</em> spp. A search for a single species therefore has to look up the genus and check for an
+      exception. This tool does that: searching <em>Ornithoptera priamus</em> resolves to the genus listing, and
+      searching <em>Ornithoptera alexandrae</em> resolves to the Appendix I species listing that overrides it.
+    </p>
+    <p>
+      The reverse trap is equally common. <em>Dynastes hercules</em> is not listed, but <em>Dynastes satanas</em> is,
+      so "Dynastes" alone cannot be answered with a yes or no — you need the species. Searching the genus here
+      returns the listed species rather than pretending the whole genus is clear.
+    </p>
+
+    <h2>What the status card does not tell you</h2>
+    <p>
+      A CITES answer is one input to a shipment, not the decision. Range states restrict exports of species that
+      CITES does not cover; the EU Habitats Directive protects <em>Lucanus cervus</em>; Australia, the United States
+      and the EU all apply additional rules to dried biological material and to anything that could carry pests. Our
+      <a href="/guides/shipping-and-permits/">shipping and permits guide</a> sets out how the paperwork actually
+      works, and the <a href="/legal/disclaimer/">disclaimer</a> states the limits of this tool in full.
+    </p>
+  </article>
+</ContentPage>
+
+<script type="application/json" id="cites-data" is:inline set:html={JSON.stringify({ snapshotDate, sourceAuthority, sourceUrl, entries })}></script>
+
+<script is:inline>
+  (function () {
+    var DATA = JSON.parse(document.getElementById('cites-data').textContent);
+    var ENTRIES = DATA.entries;
+
+    function norm(s) {
+      return String(s || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    // Build a searchable index: every key maps to the entries it identifies.
+    var index = [];
+    ENTRIES.forEach(function (entry) {
+      var keys = [];
+      keys.push(norm(entry.taxon));
+      // taxon without a trailing author/year: "morpho menelaus linnaeus 1758" -> "morpho menelaus"
+      var bare = String(entry.taxon).replace(/\(.*?\)/g, '').trim();
+      keys.push(norm(bare));
+      (entry.aliases || []).forEach(function (alias) {
+        keys.push(norm(alias));
+      });
+      keys = keys.filter(function (k, i) {
+        return k && keys.indexOf(k) === i;
+      });
+      index.push({ entry: entry, keys: keys });
+    });
+
+    function find(query) {
+      var q = norm(query);
+      if (!q) return [];
+
+      var exact = [];
+      var partial = [];
+      var genus = [];
+      var qParts = q.split(' ');
+      var firstWord = qParts[0];
+
+      index.forEach(function (item) {
+        var best = null;
+        item.keys.forEach(function (key) {
+          if (key === q) best = 'exact';
+          else if (best !== 'exact' && key.indexOf(q) !== -1) best = 'partial';
+        });
+
+        if (best === 'exact') {
+          exact.push({ entry: item.entry, match: 'exact' });
+          return;
+        }
+        if (best === 'partial') {
+          partial.push({ entry: item.entry, match: 'partial' });
+          return;
+        }
+        // genus-level fallback: query is the first word of the taxon, or the taxon's first word matches
+        var entryGenus = norm(item.entry.taxon).split(' ')[0];
+        if (qParts.length === 1 && entryGenus === firstWord) {
+          genus.push({ entry: item.entry, match: 'genus' });
+        }
+      });
+
+      // Species-rank exact matches win over genus-rank matches for the same name.
+      exact.sort(function (a, b) {
+        var rankOrder = { species: 0, subspecies: 1, genus: 2, family: 3, order: 4 };
+        return (rankOrder[a.entry.rank] ?? 9) - (rankOrder[b.entry.rank] ?? 9);
+      });
+
+      var out = exact.slice();
+      if (!out.length) out = out.concat(partial);
+      else out = out.concat(partial.slice(0, 3));
+      if (!out.length) out = genus;
+
+      // de-duplicate by id
+      var seen = {};
+      return out.filter(function (m) {
+        if (seen[m.entry.id]) return false;
+        seen[m.entry.id] = true;
+        return true;
+      });
+    }
+
+    function pillClass(appendix) {
+      if (appendix === 'I') return 'pill pill-stop';
+      if (appendix === 'Not listed') return 'pill pill-ok';
+      return 'pill pill-warn';
+    }
+
+    function riskLabel(risk) {
+      if (risk === 'critical') return 'Critical risk';
+      if (risk === 'high') return 'High practical risk';
+      if (risk === 'medium') return 'Medium practical risk';
+      return 'Low practical risk';
+    }
+
+    function appendixHeadline(entry) {
+      if (entry.appendix === 'I') return 'Appendix I — commercial trade prohibited';
+      if (entry.appendix === 'II') return 'Appendix II — permits required for trade';
+      if (entry.appendix === 'III') return 'Appendix III — export permit from the listing Party';
+      return 'Not listed — no CITES permit required';
+    }
+
+    function card(entry, match) {
+      var wrap = document.createElement('div');
+      wrap.className = 'result-box';
+      wrap.style.borderColor = entry.appendix === 'I' ? '#a51c1c' : entry.appendix === 'Not listed' ? '#1f7a3d' : '#8a6100';
+      wrap.style.background = entry.appendix === 'I' ? '#fdeeee' : entry.appendix === 'Not listed' ? '#eef7f0' : '#fdf6e3';
+
+      var head = document.createElement('div');
+      head.className = 'result-head';
+      var em = document.createElement('em');
+      em.textContent = entry.taxon;
+      head.appendChild(em);
+      wrap.appendChild(head);
+
+      var sub = document.createElement('div');
+      sub.className = 'result-sub';
+      var pills = document.createElement('span');
+      pills.innerHTML =
+        '<span class="' +
+        pillClass(entry.appendix) +
+        '">' +
+        (entry.appendix === 'Not listed' ? 'Not listed' : 'Appendix ' + entry.appendix) +
+        '</span> ' +
+        '<span class="pill pill-neutral">' +
+        entry.rank +
+        ' rank</span> ' +
+        '<span class="pill pill-neutral">' +
+        riskLabel(entry.riskLevel) +
+        '</span>';
+      sub.appendChild(pills);
+      wrap.appendChild(sub);
+
+      var headline = document.createElement('p');
+      headline.style.marginTop = '10px';
+      headline.style.fontWeight = '700';
+      headline.style.fontSize = '0.92rem';
+      headline.textContent = appendixHeadline(entry);
+      wrap.appendChild(headline);
+
+      if (match === 'genus' && entry.rank !== 'genus') {
+        var note = document.createElement('p');
+        note.className = 'tool-note';
+        note.textContent =
+          'Genus-rank match: "' + entry.taxon.split(' ')[0] + '" is not listed on its own, but this species in the genus is.';
+        wrap.appendChild(note);
+      }
+      if (match === 'genus' && entry.rank === 'genus') {
+        var note2 = document.createElement('p');
+        note2.className = 'tool-note';
+        note2.textContent = 'Genus-rank listing: the answer applies to every species in the genus unless an exception is printed.';
+        wrap.appendChild(note2);
+      }
+
+      var list = document.createElement('ul');
+      list.className = 'result-list';
+      function row(label, value) {
+        var li = document.createElement('li');
+        var a = document.createElement('span');
+        a.textContent = label;
+        var b = document.createElement('span');
+        b.textContent = value;
+        li.appendChild(a);
+        li.appendChild(b);
+        list.appendChild(li);
+      }
+      if (entry.family || entry.order) {
+        row('Classification', [entry.order, entry.family].filter(Boolean).join(' / '));
+      }
+      row('Permits required', entry.permitsRequired ? 'Yes' : 'No CITES permit');
+      wrap.appendChild(list);
+
+      var scope = document.createElement('p');
+      scope.style.marginTop = '12px';
+      scope.style.fontSize = '0.88rem';
+      scope.innerHTML = '<strong>Scope of the listing:</strong> ';
+      scope.appendChild(document.createTextNode(entry.scope));
+      wrap.appendChild(scope);
+
+      var summary = document.createElement('p');
+      summary.style.marginTop = '8px';
+      summary.style.fontSize = '0.9rem';
+      summary.textContent = entry.summary;
+      wrap.appendChild(summary);
+
+      var disc = document.createElement('p');
+      disc.className = 'tool-note';
+      disc.innerHTML =
+        'Informational only — not legal advice. Snapshot ' +
+        DATA.snapshotDate +
+        '. Verify against the official CITES appendices before trading. <a href="/legal/disclaimer/">Disclaimer</a>.';
+      wrap.appendChild(disc);
+
+      return wrap;
+    }
+
+    function render(query) {
+      var host = document.getElementById('cc-results');
+      host.innerHTML = '';
+      var q = String(query || '').trim();
+      if (!q) {
+        var hint = document.createElement('p');
+        hint.className = 'tool-note';
+        hint.textContent = 'Type a scientific name, a genus or a common name.';
+        host.appendChild(hint);
+        return;
+      }
+
+      var matches = find(q);
+      if (!matches.length) {
+        var box = document.createElement('div');
+        box.className = 'callout is-warn';
+        box.innerHTML =
+          '<p><strong>No entry for “' +
+          q.replace(/[<>&]/g, '') +
+          '” in this snapshot.</strong> That does not mean the taxon is unlisted — this snapshot covers about ' +
+          ENTRIES.length +
+          ' taxa, not the full appendices.</p>' +
+          '<p>Try the genus name on its own, check the spelling, then verify on the official ' +
+          '<a href="https://checklist.cites.org/" rel="nofollow noopener" target="_blank">CITES checklist</a> ' +
+          'and with your national wildlife authority before you trade.</p>';
+        host.appendChild(box);
+        return;
+      }
+
+      var lead = document.createElement('p');
+      lead.className = 'tool-note';
+      lead.textContent =
+        matches.length === 1
+          ? '1 match for “' + q + '”.'
+          : matches.length + ' matches for “' + q + '” — the most specific is shown first.';
+      host.appendChild(lead);
+
+      matches.forEach(function (m) {
+        host.appendChild(card(m.entry, m.match));
+      });
+    }
+
+    var input = document.getElementById('cc-query');
+    var timer = null;
+    input.addEventListener('input', function () {
+      if (timer) window.clearTimeout(timer);
+      var value = input.value;
+      timer = window.setTimeout(function () {
+        render(value);
+      }, 140);
+    });
+    document.getElementById('cc-run').addEventListener('click', function () {
+      render(input.value);
+    });
+    document.getElementById('cc-reset').addEventListener('click', function () {
+      input.value = '';
+      render('');
+      input.focus();
+    });
+
+    render(input.value);
+  })();
+</script>

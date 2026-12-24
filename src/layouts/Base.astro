@@ -5,6 +5,7 @@ export interface Props {
   canonical?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  ogType?: string;
 }
 
 const {
@@ -13,16 +14,46 @@ const {
   canonical,
   noindex = false,
   jsonLd,
+  ogType = 'website',
 } = Astro.props;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 
 const navLinks = [
-  { href: '/tools/label-generator/', label: 'Label Generator' },
-  { href: '/specimens/', label: 'Specimens' },
+  { href: '/tools/pin-size-calculator/', label: 'Pin Sizes' },
+  { href: '/tools/coordinates-converter/', label: 'Coordinates' },
+  { href: '/tools/cites-checker/', label: 'CITES Checker' },
   { href: '/guides/locality-label-standards/', label: 'Guides' },
-  { href: '/framed', label: 'Framed' },
+  { href: '/specimens/', label: 'Specimens' },
+  { href: '/resources/glossary/', label: 'Glossary' },
+];
+
+const footerGuides = [
+  { href: '/guides/locality-label-standards/', label: 'Locality Label Standards' },
+  { href: '/guides/relaxing-and-pinning/', label: 'Relaxing and Pinning' },
+  { href: '/guides/pest-and-humidity-control/', label: 'Pest and Humidity Control' },
+  { href: '/guides/shipping-and-permits/', label: 'Shipping and Permits' },
+  { href: '/guides/determination-labels/', label: 'Determination Labels' },
+  { href: '/guides/verdigris-and-pin-corrosion/', label: 'Verdigris and Pin Corrosion' },
+  { href: '/guides/riker-mount-vs-cornell-drawer/', label: 'Riker Mount vs. Cornell Drawer' },
+  { href: '/guides/iczn-nomenclature-basics/', label: 'ICZN Nomenclature Basics' },
+];
+
+const footerSite = [
+  { href: '/tools/label-generator/', label: 'Label Generator' },
+  { href: '/tools/pin-size-calculator/', label: 'Pin Size Calculator' },
+  { href: '/tools/coordinates-converter/', label: 'Coordinates Converter' },
+  { href: '/tools/cites-checker/', label: 'CITES Checker' },
+  { href: '/specimens/', label: 'Specimen Catalogue' },
+  { href: '/resources/glossary/', label: 'Glossary' },
+];
+
+const footerShop = [
+  { href: '/framed', label: 'Framed Displays' },
+  { href: '/unmounted', label: 'Unmounted Specimens' },
   { href: '/wholesale', label: 'Wholesale' },
+  { href: '/sourcing-compliance', label: 'Sourcing & Compliance' },
+  { href: '/legal/disclaimer/', label: 'Disclaimer' },
 ];
 ---
 
@@ -35,12 +66,16 @@ const navLinks = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="InsectSpecimen" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/content.css" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
     <script is:inline defer data-site="s_skiopd52" data-scroll-depth data-outbound-links src="https://a7s.ai/js/a7s.js"></script>
@@ -65,23 +100,25 @@ const navLinks = [
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container footer-inner cols3">
         <div>
           <strong>InsectSpecimen</strong>
           <p>Entomology tools and specimen supplies. China-based, shipped worldwide.</p>
           <p>sales@insectspecimen.com</p>
         </div>
-        <nav aria-label="Footer">
-          <a href="/tools/label-generator/">Label Generator</a>
-          <a href="/specimens/">Specimens</a>
-          <a href="/guides/locality-label-standards/">Label Standards</a>
-          <a href="/framed">Framed</a>
-          <a href="/unmounted">Unmounted</a>
-          <a href="/wholesale">Wholesale</a>
-          <a href="/sourcing-compliance">Sourcing &amp; Compliance</a>
-          <a href="/legal/disclaimer/">Disclaimer</a>
+        <nav aria-label="Guides">
+          <strong class="foot-head">Guides</strong>
+          {footerGuides.map((link) => <a href={link.href}>{link.label}</a>)}
         </nav>
-        <p class="fine">© 2026 InsectSpecimen. Ethically sourced, non-CITES, farm-raised preserved specimens only.</p>
+        <nav aria-label="Tools and specimens">
+          <strong class="foot-head">Tools &amp; specimens</strong>
+          {footerSite.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+        <nav aria-label="Shop and legal">
+          <strong class="foot-head">Shop</strong>
+          {footerShop.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+        <p class="fine">© 2026 InsectSpecimen. Ethically sourced, non-CITES, farm-raised preserved specimens only. Tools and guides are informational and are not legal advice.</p>
       </div>
     </footer>
   </body>

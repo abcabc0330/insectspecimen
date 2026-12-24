@@ -1,0 +1,157 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import FigureDynastes from '../../../components/FigureDynastes.astro';
+
+const faq = [
+  {
+    q: 'Where do you pin a beetle?',
+    a: 'Through the right elytron, in the anterior third, so that the pin exits under the body between the middle and hind legs. The left elytron and the midline stay intact, which is what you need to see the suture and the pronotal structure. Never pin a beetle through the middle of the elytra or through the pronotum.',
+  },
+  {
+    q: 'What pin gauge for a large beetle?',
+    a: 'For a stout scarab the pin size calculator returns a #3 (0.45 mm) at 22 mm, a #4 (0.55 mm) at 40 mm and a #5 (0.60 mm) at 60 mm and above, and never anything thicker than #5. Heavy scarabs need the thicker shaft because a thin pin lets the specimen rotate as it dries — and a rotated specimen cannot be corrected afterwards.',
+  },
+  {
+    q: 'How do I measure body length on a horned beetle?',
+    a: 'From the front of the head (or the tip of the cephalic horn, if you are measuring the whole animal) to the tip of the abdomen, excluding the thoracic horn. Published lengths are inconsistent about horns, so state which measurement you used on the record. For <em>Dynastes hercules</em> the commonly quoted range of 50–170 mm includes the thoracic horn.',
+  },
+  {
+    q: 'Why does my beetle look greasy?',
+    a: 'Large scarabs and longhorns carry fat that bleeds out over months, staining the card and the label and fuelling verdigris on brass pins. Soak the specimen in acetone or ethyl acetate for 24–48 hours before final pinning, then dry it thoroughly.',
+  },
+  {
+    q: 'Do beetles need bracing while drying?',
+    a: 'Yes, above about 30 mm. Cross two spare pins over the legs or beside the abdomen so the specimen cannot rotate. Large horned beetles also need the legs set on a card, because the legs of a dried scarab will otherwise splay or fold under the body.',
+  },
+];
+
+const families = [
+  ['Scarabaeidae', 'Rhinoceros, hercules and goliath beetles', '8–170 mm', 'Not listed, except <em>Dynastes satanas</em> (Appendix II)'],
+  ['Lucanidae', 'Stag beetles', '10–80 mm', 'Not listed, except <em>Colophon</em> spp. (Appendix III, South Africa)'],
+  ['Cerambycidae', 'Longhorn beetles', '5–170 mm', 'Not listed; range states may restrict wild export'],
+  ['Carabidae', 'Ground beetles', '5–60 mm', 'Not listed'],
+  ['Buprestidae', 'Jewel beetles', '5–70 mm', 'Not listed'],
+  ['Dynastinae (subfamily)', 'Horned scarabs within Scarabaeidae', '20–170 mm', 'Only <em>Dynastes satanas</em> is listed'],
+];
+---
+
+<ContentPage
+  routeId="specimens-coleoptera"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Body length ranges, elytra and horn morphology, pinning positions, and the two Coleoptera-specific risks: grease and verdigris."
+>
+  <div class="tool-layout">
+    <div>
+      <p>
+        Beetles are the other half of the specimen trade, and they fail differently from butterflies. There is no
+        wing surface to protect, but there is mass: a large scarab will rotate on a pin that is too thin, bleed fat
+        onto its own label, and corrode a brass pin from the inside out. All three are preventable at the moment of
+        pinning.
+      </p>
+
+      <h2>Morphology that matters on a specimen</h2>
+      <p>
+        The diagnostic structures are the elytra (the hardened forewings, and their suture), the pronotum, the head
+        and any horns, and the legs — particularly the tibial spurs and the tarsal formula. Horns are sexually
+        dimorphic in the scarabs: males of <em>Dynastes</em>, <em>Chalcosoma</em> and <em>Xylotrupes</em> carry
+        thoracic and cephalic horns, females are hornless or nearly so. A specimen with no horns is not necessarily
+        a different species.
+      </p>
+      <p>
+        Elytra colour can be structural or pigmentary, and in some scarabs it changes with humidity: the olive
+        elytra of <em>Dynastes hercules</em> darken in damp air and lighten again when dry. That is not mould and it
+        is not damage.
+      </p>
+    </div>
+    <div>
+      <FigureDynastes>
+        Drawn illustration, not a photograph — a horned scarab: thoracic and cephalic horns, pronotum, elytra
+        with the pin through the right elytron (viewer’s left), data label below.
+      </FigureDynastes>
+    </div>
+  </div>
+
+  <h2>Body length and scale</h2>
+  <p>
+    Beetle length is measured from the front of the head to the tip of the abdomen, excluding horns and antennae
+    unless the source says otherwise. The trade runs from a few millimetres in small carabids to 170 mm in
+    <em>Dynastes hercules</em> and <em>Titanus giganteus</em>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Family</th><th>Group</th><th class="num">Typical length</th><th>CITES status</th></tr>
+      </thead>
+      <tbody>
+        {
+          families.map((row) => (
+            <tr>
+              <td><strong>{row[0]}</strong></td>
+              <td>{row[1]}</td>
+              <td class="num">{row[2]}</td>
+              <td set:html={row[3]} />
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pinning and pin gauge</h2>
+  <p>
+    Pin through the right elytron in the anterior third. Gauge tracks body length and mass: for a stout scarab the
+    calculator returns #1 (0.30 mm) at 8 mm, #3 (0.45 mm) at 22 mm, #4 (0.55 mm) at 40 mm and #5 (0.60 mm) at
+    60 mm and above — one gauge thicker than a slender beetle of the same length, and never thicker than #5,
+    because a heavier shaft starts to split the elytra. Use
+    stainless or black enamel, never brass. The <a href="/tools/pin-size-calculator/">pin size calculator</a> gives
+    the gauge, length and storage capacity for a given body length and build.
+  </p>
+  <p>
+    Brace anything over 30 mm with crossed pins while it dries, and give a large scarab two to three weeks. The
+    full sequence is in <a href="/guides/relaxing-and-pinning/">relaxing and pinning</a>.
+  </p>
+
+  <h2>The two Coleoptera-specific risks</h2>
+  <h3>Grease</h3>
+  <p>
+    Large scarabs and longhorns carry enough fat that it bleeds out over months, staining the card and the label
+    and giving a brass pin the fuel it needs to corrode. Degrease before final pinning: 24–48 hours in a sealed
+    vial of acetone or ethyl acetate, a solvent change if it discolours, then a day of drying in moving air.
+  </p>
+  <h3>Verdigris</h3>
+  <p>
+    Copper from a brass pin plus fatty acids plus humid air gives green basic copper carbonate around the pin. It
+    spreads onto the cuticle, stains the label and cannot be removed without damaging the specimen. The fix is
+    material, not cleaning: stainless steel or black enamel pins, and humidity under 55%. The whole mechanism is set
+    out in <a href="/guides/verdigris-and-pin-corrosion/">verdigris and pin corrosion</a>.
+  </p>
+
+  <h2>Storage</h2>
+  <ul>
+    <li><strong>Humidity 40–50%.</strong> Same band as the rest of the collection.</li>
+    <li><strong>Pest risk is real.</strong> Dermestids target the abdomen of large beetles first. Freeze incoming material for 72 hours at −20 °C, and quarantine it before it joins the drawer.</li>
+    <li><strong>Unit trays, not batting.</strong> A <a href="/guides/riker-mount-vs-cornell-drawer/">Cornell drawer with unit trays</a> keeps the horns clear of anything that could press on them.</li>
+    <li><strong>Brace or lose it.</strong> A heavy beetle that was not braced while drying will be found rotated in its tray.</li>
+  </ul>
+
+  <h2>Labelling</h2>
+  <p>
+    Locality label above the determination label, catalog number at the bottom. Six point type is common for beetles
+    because the labels can be a little larger than on a butterfly — there are no wings to clear. Use acid-free
+    buffered paper: a greasy beetle will yellow a cheap label within a year. Conventions are in
+    <a href="/guides/locality-label-standards/">locality label standards</a> and
+    <a href="/guides/determination-labels/">determination labels</a>.
+  </p>
+
+  <h2>Featured species</h2>
+  <p>
+    <a href="/specimens/dynastes-hercules/">Dynastes hercules</a> — the Hercules beetle: 50–170 mm, high grease
+    risk, #5 pin for a 60 mm stout body, not CITES listed (but its congener <em>D. satanas</em> is Appendix II).
+  </p>
+  <p>
+    For butterflies and moths, see <a href="/specimens/lepidoptera/">Lepidoptera</a>, and for the catalogue index,
+    <a href="/specimens/">the specimen catalogue</a>.
+  </p>
+</ContentPage>

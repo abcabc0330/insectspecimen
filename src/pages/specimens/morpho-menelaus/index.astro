@@ -1,0 +1,222 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import archive from '../../../../data/specimen-archive.json';
+import FigureMorpho from '../../../components/FigureMorpho.astro';
+import { getRoute, site } from '../../../lib/routes';
+
+const route = getRoute('species-morpho-menelaus');
+
+interface ArchiveItem {
+  id: string;
+  slug: string;
+  commonName: string;
+  scientificName: string;
+  summary: string;
+  taxonomy: Record<string, string | number>;
+  morphology: {
+    wingspanMm?: { min: number; max: number };
+    diagnosticFeatures: string[];
+    notes?: string;
+  };
+  conservation: { citesAppendix: string; iucnStatus: string; sourcingNote: string };
+  citesRefId?: string;
+  curationNotes: { storage: string; handling: string; pestRisk: string; notes: string };
+  labelPreset: {
+    template: string;
+    fontSizePt: number;
+    pageSize: string;
+    columns: number;
+    marginMm: number;
+    gapMm: number;
+    romanMonth: boolean;
+    coordFormat: string;
+    collectionCode: string;
+  };
+}
+
+const item = (archive.items as unknown as ArchiveItem[]).find((i) => i.id === 'morpho-menelaus')!;
+
+const jsonLd = {
+  '@type': 'Taxon',
+  '@id': `${site.baseUrl}${route.slug}#main`,
+  name: 'Morpho menelaus',
+  scientificName: item.scientificName,
+  taxonRank: 'species',
+  description: route.description,
+  url: `${site.baseUrl}${route.slug}`,
+  parentTaxon: { '@type': 'Taxon', name: 'Morpho', taxonRank: 'genus' },
+  isPartOf: { '@type': 'WebSite', name: site.brand, url: `${site.baseUrl}/` },
+};
+
+const faq = [
+  {
+    q: 'What pin gauge does Morpho menelaus take?',
+    a: 'A #3, 0.45 mm, in stainless steel, 40 mm long, through the centre of the thorax just right of the midline. The body is 25–30 mm, which puts it at the top of the #2 band and firmly into #3; a #2 will let a specimen this heavy rotate on the pin while it dries.',
+  },
+  {
+    q: 'Is Morpho menelaus CITES listed?',
+    a: 'No. Morpho menelaus is not on CITES Appendix I, II or III, so no CITES permit is required for international trade. Range states such as Peru and Suriname still regulate collection and export under national law, and the EU and some other destinations ask for proof of legal export, so keep the breeder or supplier invoice with the specimen.',
+  },
+  {
+    q: 'How wide should the spreading-board groove be?',
+    a: 'About 12–15 mm for a 120–150 mm wingspan — one tenth of the wingspan, rounded. The wing bases must sit level with the board surface when the body is in the groove.',
+  },
+  {
+    q: 'Why is the blue dull on some specimens?',
+    a: 'The blue is structural, not pigment: it comes from microscopic ridges on the scales. Handling the dorsal surface, grease from fingers, and repeated relaxing all disturb the scales and the colour dulls. Handle by the pin or the wing base only, and never touch the dorsal surface.',
+  },
+  {
+    q: 'Is the species farmed?',
+    a: 'Yes. Morpho menelaus is farmed in Peru and Suriname for butterfly houses and the display trade, and commercial stock is normally captive-bred. Ask your supplier for a written captive-bred or legal-origin statement if you resell.',
+  },
+];
+---
+
+<ContentPage
+  routeId="species-morpho-menelaus"
+  variant="wide"
+  jsonLd={jsonLd}
+  faq={faq}
+  updated="2026-12-24"
+  lead="Taxonomy, size range, diagnostic features, conservation status, pin gauge, care notes and a label preset for the Menelaus blue morpho."
+>
+  <div class="tool-layout">
+    <div>
+      <p>{item.summary}</p>
+
+      <h2>Taxonomy</h2>
+      <p class="wrap-anywhere">
+        Animalia › Arthropoda › Insecta › Lepidoptera › Nymphalidae › <em>Morpho</em> ›
+        <em>Morpho menelaus</em> (Linnaeus, 1758)
+      </p>
+      <div class="kv">
+        <div><span>Scientific name</span><span><em>Morpho menelaus</em> (Linnaeus, 1758)</span></div>
+        <div><span>Common name</span><span>{item.commonName}</span></div>
+        <div><span>Order</span><span>Lepidoptera</span></div>
+        <div><span>Family</span><span>Nymphalidae</span></div>
+        <div><span>Genus</span><span><em>Morpho</em></span></div>
+        <div><span>Author</span><span>Linnaeus, 1758 (parentheses — originally described in <em>Papilio</em>)</span></div>
+      </div>
+      <p>
+        The parentheses around the author are not decoration: Linnaeus described the species as
+        <em>Papilio menelaus</em>, and it was later moved to <em>Morpho</em>. That is exactly the case the
+        parenthesis rule in <a href="/guides/iczn-nomenclature-basics/">ICZN nomenclature basics</a> covers.
+      </p>
+    </div>
+    <div>
+      <FigureMorpho>
+        Drawn illustration, not a photograph — spread <em>Morpho menelaus</em> in dorsal view: structural blue
+        forewings and hindwings, dark subapical eyespots on the hindwings, #3 pin through the thorax, data label
+        below. The ventral surface, which is brown, is not shown.
+      </FigureMorpho>
+      <div class="callout">
+        <p>
+          <strong>Image licensing.</strong> No photograph is published on this page. We have not verified a
+          public-domain or CC0 photograph of this species that we could attribute correctly, so the figure is a CSS
+          illustration drawn for the site rather than a borrowed image. See our
+          <a href="/legal/disclaimer/">disclaimer</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Size range</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Measurement</th><th class="num">Range</th><th>How it is measured</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Wingspan</td>
+          <td class="num">{item.morphology.wingspanMm!.min}–{item.morphology.wingspanMm!.max} mm</td>
+          <td>Apex of the left forewing to apex of the right forewing, specimen spread</td>
+        </tr>
+        <tr>
+          <td>Body length</td>
+          <td class="num">25–30 mm</td>
+          <td>Front of head to tip of abdomen, excluding antennae</td>
+        </tr>
+        <tr>
+          <td>Spreading-board slot</td>
+          <td class="num">12–15 mm</td>
+          <td>About one tenth of the wingspan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Diagnostic features</h2>
+  <ul>
+    {item.morphology.diagnosticFeatures.map((f) => <li>{f}</li>)}
+  </ul>
+  <p>{item.morphology.notes}</p>
+
+  <h2>Pin gauge and setting</h2>
+  <div class="kv">
+    <div><span>Recommended gauge</span><span>#3 — 0.45 mm shaft, 40 mm long</span></div>
+    <div><span>Material</span><span>Stainless steel</span></div>
+    <div><span>Pin position</span><span>Centre of the thorax, just right of the midline</span></div>
+    <div><span>Spreading-board slot</span><span>12–15 mm</span></div>
+    <div><span>Drying time</span><span>10–14 days, braced, in moving air</span></div>
+  </div>
+  <p>
+    Work the numbers yourself in the <a href="/tools/pin-size-calculator/">pin size calculator</a> — set body length
+    to 30 mm, wingspan to 130 mm and order group to Lepidoptera. The setting sequence is in
+    <a href="/guides/relaxing-and-pinning/">relaxing and pinning</a>.
+  </p>
+
+  <h2>Conservation and sourcing</h2>
+  <div class="kv">
+    <div><span>CITES appendix</span><span>{item.conservation.citesAppendix}</span></div>
+    <div><span>IUCN status</span><span>{item.conservation.iucnStatus} (least concern)</span></div>
+    <div><span>Sourcing note</span><span>{item.conservation.sourcingNote}</span></div>
+  </div>
+  <p>
+    Not being CITES listed does not mean the shipment is unrestricted: Peru and Suriname regulate collection and
+    export nationally, and some destinations ask for proof of legal export. Check the
+    <a href="/tools/cites-checker/">CITES checker</a> for the current snapshot entry, and read
+    <a href="/guides/shipping-and-permits/">shipping and permits</a> before you send specimens across a border.
+  </p>
+
+  <h2>Care</h2>
+  <div class="kv">
+    <div><span>Storage</span><span>{item.curationNotes.storage}</span></div>
+    <div><span>Handling</span><span>{item.curationNotes.handling}</span></div>
+    <div><span>Pest risk</span><span>{item.curationNotes.pestRisk}</span></div>
+    <div><span>Notes</span><span>{item.curationNotes.notes}</span></div>
+  </div>
+  <p>
+    The specific failure mode for this species is scale abrasion: the blue is structural, so any contact with the
+    dorsal surface dulls it permanently. Keep the drawer at 40–50% relative humidity — see
+    <a href="/guides/pest-and-humidity-control/">pest and humidity control</a> for the humidity and freezer
+    protocol.
+  </p>
+
+  <h2>Label preset</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Setting</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Label template</td><td>Locality (data) label, with determination label below</td></tr>
+        <tr><td>Type size</td><td class="num">{item.labelPreset.fontSizePt} pt</td></tr>
+        <tr><td>Page size</td><td>{item.labelPreset.pageSize.toUpperCase()}</td></tr>
+        <tr><td>Columns</td><td class="num">{item.labelPreset.columns}</td></tr>
+        <tr><td>Page margin</td><td class="num">{item.labelPreset.marginMm} mm</td></tr>
+        <tr><td>Label gap</td><td class="num">{item.labelPreset.gapMm} mm</td></tr>
+        <tr><td>Month format</td><td>{item.labelPreset.romanMonth ? 'Roman numerals (12.vii.2024)' : 'Spelled month'}</td></tr>
+        <tr><td>Coordinate format</td><td>{item.labelPreset.coordFormat === 'dms' ? 'Degrees-minutes-seconds' : 'Decimal degrees'}</td></tr>
+        <tr><td>Collection code</td><td>{item.labelPreset.collectionCode}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <p>
+      <strong>Prefill note:</strong> the <a href="/tools/label-generator/">label generator</a> does not yet read
+      these values from the URL, so copy them into the form manually for now. URL prefill from these presets is
+      planned; the preset values above are the ones to use.
+    </p>
+  </div>
+</ContentPage>

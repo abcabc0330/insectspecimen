@@ -1,0 +1,138 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'What exactly goes on a determination label?',
+    a: 'The scientific name in full — genus, species, author and year — on the first line, and a determination line underneath: det. followed by the name of the person who identified it and the year. Sex symbols, when known, go either at the end of the name line or on the det. line.',
+  },
+  {
+    q: 'Should the author and year be in italics?',
+    a: 'No. Genus and species are italic; the author and year are roman (upright). So it is Morpho menelaus (Linnaeus, 1758) with only the two name words italic. The same rule applies to cf., aff., sp. and spp. — roman, never italic.',
+  },
+  {
+    q: 'When do the author and year go in parentheses?',
+    a: 'When the species was originally described in a different genus from the one it is in now. Morpho menelaus was described by Linnaeus as Papilio menelaus, so the author is in parentheses: Morpho menelaus (Linnaeus, 1758). Dynastes hercules was described as Scarabaeus hercules, so it is Dynastes hercules (Linnaeus, 1758). A species described in its current genus has no parentheses.',
+  },
+  {
+    q: 'What do I do with an old determination label when I re-identify a specimen?',
+    a: 'Keep it. An old determination label is part of the specimen\u2019s history and shows who thought what and when. Add the new label below the data label and above the old determination label, or immediately beneath the data label — but never remove or overwrite the earlier one.',
+  },
+  {
+    q: 'Is a printed determination label acceptable?',
+    a: 'Yes, and it is generally better than handwriting. Use a laser printer on acid-free buffered paper, or a pigment-based archival pen if you must write by hand. Avoid ballpoint on small labels: the ink is stable but the pressure embosses the paper and the writing is often illegible at 4 pt.',
+  },
+  {
+    q: 'Where on the pin does the determination label go?',
+    a: 'Below the specimen and below the locality label, above the catalog or voucher number. The order down the pin is: specimen, locality (data) label, determination label, catalog number.',
+  },
+];
+
+const example = `Morpho menelaus (Linnaeus, 1758) ♂
+det. Li Wei, 2024`;
+---
+
+<ContentPage
+  routeId="guide-determination-labels"
+  faq={faq}
+  updated="2026-12-24"
+  lead="The format, abbreviations and conventions for a determination label — binomial and author, the det. line, sex symbols, and how to correct an earlier identification without destroying it."
+>
+  <p>
+    A locality label records where a specimen came from. A determination label records what somebody thought it was,
+    and who that somebody was. It is the label that makes a specimen citable in a revision or a checklist, and its
+    format is standardised enough that a stranger can read it in a hundred years.
+  </p>
+
+  <h2>The format</h2>
+  <figure>
+    <div class="callout">
+      <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.85rem;line-height:1.8">
+        <em>Morpho menelaus</em> (Linnaeus, 1758) ♂<br />
+        det. Li Wei, 2024
+      </p>
+    </div>
+    <figcaption>
+      Two lines, 4–6 pt, about 14 mm wide. Genus and species italic; author, year, sex symbol and the det. line roman.
+    </figcaption>
+  </figure>
+
+  <h2>Line one: the name</h2>
+  <p>
+    Genus capitalised and italic, species epithet lower case and italic, then the author and year in roman. The
+    author's name is the person who first described the species, and the year is the year of that description — not
+    the year of your determination, which goes on line two. If the species has been moved to a different genus since
+    it was described, the author and year are wrapped in parentheses; that is a fact about the nomenclature, not a
+    stylistic choice.
+  </p>
+  <p>
+    If the identification is only to genus, write the genus followed by <code>sp.</code> (one specimen) or
+    <code>spp.</code> (several). If it is provisional, <code>cf.</code> (compare) or <code>aff.</code> (related to)
+    go between the genus and the epithet, in roman: <em>Papilio</em> cf. <em>bianor</em>. The
+    <a href="/guides/iczn-nomenclature-basics/">ICZN nomenclature basics</a> guide covers the grammar of all of this
+    in more detail.
+  </p>
+  <p>
+    Sex symbols — ♂ and ♀ — are standard and compact. Some collections prefer the words "male" and "female" for
+    legibility at small type sizes, which is a reasonable choice for 4 pt labels.
+  </p>
+
+  <h2>Line two: the det. line</h2>
+  <p>
+    The determination line begins with <code>det.</code> (from <em>determinavit</em>, "determined by"), followed by
+    the full name of the person who made the identification and the year they made it. Write the name in a form that
+    identifies them unambiguously — if the collection is personal, a full name is enough; for anything that will go
+    to a museum, use the form that collection uses for its workers.
+  </p>
+  <p>
+    The year on the det. line is when the specimen was examined, which is usually different from the collection date
+    on the data label. That difference is valuable: it tells you the specimen sat in a drawer for twenty years before
+    someone looked at it.
+  </p>
+
+  <h2>Correcting an earlier identification</h2>
+  <p>
+    Specimens get re-identified constantly, and that is normal. The rule is simple: the new determination label is
+    added, and the old one is kept. Never remove, overwrite or deface an earlier determination label — it is part of
+    the specimen's documentation, and a collection where old labels have been removed is a collection whose history
+    has been falsified.
+  </p>
+  <p>
+    The conventional order down the pin is: specimen at the top, then the locality or data label, then the most
+    recent determination label, then any earlier determination labels, then the catalog or voucher number at the
+    bottom. Some collections put the newest determination immediately below the data label so that the current
+    identification is the first one a reader sees. Either order is defensible as long as it is consistent across the
+    collection.
+  </p>
+
+  <h2>Italics, roman and the mistakes people make</h2>
+  <ul>
+    <li><strong>Italic</strong>: genus, species, subspecies and subgenus names only.</li>
+    <li><strong>Roman</strong>: author, year, <code>det.</code>, <code>leg.</code>, <code>cf.</code>,
+      <code>aff.</code>, <code>sp.</code>, <code>spp.</code>, family and higher taxon names.</li>
+    <li><strong>Capitalisation</strong>: genus capitalised, species and subspecies epithets lower case even when they
+      are named after a person or a place. <em>Morpho menelaus</em>, never <em>Morpho Menelaus</em>.</li>
+    <li><strong>No abbreviation of the genus on a specimen label.</strong> <em>M. menelaus</em> belongs in running
+      text where the genus has already been spelled out; on a label it is ambiguous.</li>
+    <li><strong>No common names.</strong> A determination label carries the scientific name. Common names, if you
+      want them, go on a separate label.</li>
+  </ul>
+
+  <h2>Label stock and ink</h2>
+  <p>
+    Use acid-free buffered paper and either a laser printer (carbon-based toner, which is stable) or a pigment-based
+    archival pen. Ballpoint is stable but the writing is often unreadable at 4 pt and the pen pressure embosses the
+    paper. Whatever you use, keep the determination label the same size as the data label — 4 to 6 pt, 10 to 20 mm
+    wide — so the stack on the pin stays compact.
+  </p>
+
+  <h2>Printing them</h2>
+  <p>
+    The <a href="/tools/label-generator/">specimen label generator</a> prints determination labels alongside locality
+    and catalog number labels, with genus and species italicised, the author and year roman, a
+    <code>det.</code> line with a separate determination date, and an optional sex symbol. Everything is set at true
+    millimetre scale on A4 or Letter. For the label that goes above it, see
+    <a href="/guides/locality-label-standards/">locality label standards</a>; for the terms used here, see the
+    <a href="/resources/glossary/">glossary</a>.
+  </p>
+</ContentPage>

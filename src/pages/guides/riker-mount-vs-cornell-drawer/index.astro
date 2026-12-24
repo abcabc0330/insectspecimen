@@ -1,0 +1,169 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'What is the difference between a Riker mount and a Cornell drawer?',
+    a: 'A Riker mount is a shallow glass-topped case filled with cotton batting, in which specimens are pinned or glued in place for display. A Cornell drawer is a wooden drawer with a glass lid and a foam or cork base, divided into removable unit trays, in which specimens are pinned for study. Riker mounts are for showing; Cornell drawers are for using.',
+  },
+  {
+    q: 'Are Riker mounts bad for specimens?',
+    a: 'Not bad, but not ideal. The cotton batting presses on the specimen, which flattens antennae, legs and setae and can snap a fragile horn. Riker mounts are also hard to inspect without unclipping the glass, and you cannot reorganise them when taxonomy changes. For a specimen you intend to study, use a drawer.',
+  },
+  {
+    q: 'What is a unit tray?',
+    a: 'A small card or plastic tray with a foam or plastazote base that sits inside a Cornell drawer. Standard sizes run from about 1 × 3 inches up to 3 × 4 inches and larger. Each tray holds one species or one series, so a specimen can be lifted out, examined and returned without touching anything else — which is the whole point of the system.',
+  },
+  {
+    q: 'How many specimens fit in each?',
+    a: 'It depends entirely on specimen size and spacing. Our pin size calculator computes it for a 12 × 16 inch Riker mount, an 8 × 12 inch Riker mount and 9 × 13 and 12 × 16 inch drawers at whatever spacing you choose, using the specimen footprint.',
+  },
+  {
+    q: 'Which is better for shipping?',
+    a: 'A Riker mount, by a wide margin. It is rigid, glass-fronted, and the batting holds specimens in place; a drawer is heavy, has loose trays and is not built to travel. For sending specimens, individual glassine envelopes in a rigid foam-lined box beat both.',
+  },
+  {
+    q: 'Do I need a cabinet for Cornell drawers?',
+    a: 'Eventually. A drawer is not sealed against dust or pests on its own; it sits in a cabinet that holds it closed and dark. If you have only a few drawers, a simple wooden case works, but plan the cabinet before you buy the drawers or you will end up storing them on a shelf where they will collect dust and dermestids.',
+  },
+];
+
+const compare = [
+  ['Purpose', 'Display and gifting', 'Research and study'],
+  ['Specimen protection', 'Cotton batting presses on the specimen', 'Specimen free in a tray, nothing touching it'],
+  ['Access', 'Unclip the glass, handle carefully', 'Lift the unit tray out'],
+  ['Reorganisable', 'No — fixed layout', 'Yes — trays move freely'],
+  ['Pest inspection', 'Hard to see under the batting', 'Every tray visible at a glance'],
+  ['Sealed against pests', 'Reasonably, when the glass is clipped down', 'Only when the drawer is in a cabinet'],
+  ['Depth', 'Shallow — long horns and legs are compressed', 'Deep enough for large specimens'],
+  ['Typical cost', 'Low', 'High — drawer, trays and cabinet'],
+  ['Expandable', 'Buy another mount', 'Add another drawer to the cabinet'],
+  ['Best for', 'Framed displays, retail, gifts', 'A collection you will work on'],
+];
+
+const capacity = [
+  ['Riker mount 8 × 12 in', '20 × 30 cm', 'A few dozen medium butterflies'],
+  ['Riker mount 12 × 16 in', '30 × 41 cm', 'A few dozen large butterflies or 100+ small ones'],
+  ['Cornell-style drawer 9 × 13 in', '23 × 33 cm', 'Similar area, but in trays you can rearrange'],
+  ['Cornell-style drawer 12 × 16 in', '30 × 41 cm', 'The same area as the large Riker, study-ready'],
+];
+---
+
+<ContentPage
+  routeId="guide-riker-mount-vs-cornell-drawer"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Riker mounts, Schmitt boxes, Cornell drawers and unit trays compared on protection, cost, expandability and pest risk — and which one your collection actually needs."
+>
+  <p>
+    The question comes up as soon as someone has more than a dozen specimens: how do I store these? The two answers
+    that matter are the Riker mount, which is a display case, and the Cornell drawer with unit trays, which is a
+    research system. They are not competitors; they solve different problems, and most collections end up using
+    both.
+  </p>
+
+  <h2>What each one is</h2>
+  <p>
+    A <strong>Riker mount</strong> is a shallow cardboard or wooden box with a glass lid and a bed of cotton batting.
+    Specimens are pinned or glued onto the batting, a few crystals of desiccant or a mothball go in a corner, and the
+    lid is clipped down. It is light, cheap, sealed enough to survive shipping, and it looks good on a wall.
+  </p>
+  <p>
+    A <strong>Cornell drawer</strong> is a wooden drawer with a glass top and a foam or cork base, divided into
+    removable unit trays. Specimens are pinned into the tray foam, each tray holds one species or one series, and the
+    drawer slides into a cabinet that keeps it closed and dark. It is the standard research storage in North America
+    and it is what a museum means when it says "the collection".
+  </p>
+  <p>
+    Between them sits the <strong>Schmitt box</strong> — a glass-topped box with a foam base and no batting, which
+    protects specimens better than a Riker mount and costs far less than a drawer. It is the right first box for
+    someone who wants specimens safe while they decide whether they are building a collection or a display.
+  </p>
+
+  <h2>Head to head</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>&nbsp;</th><th>Riker mount</th><th>Cornell drawer + unit trays</th></tr>
+      </thead>
+      <tbody>
+        {
+          compare.map((row) => (
+            <tr>
+              <td><strong>{row[0]}</strong></td>
+              <td>{row[1]}</td>
+              <td>{row[2]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How much fits</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Container</th><th>Inside size</th><th>Rough capacity</th></tr>
+      </thead>
+      <tbody>
+        {
+          capacity.map((row) => (
+            <tr>
+              <td>{row[0]}</td>
+              <td class="num">{row[1]}</td>
+              <td>{row[2]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    "Rough" is doing real work in that table. The number depends on the footprint of the specimen and the spacing
+    you leave between them. The <a href="/tools/pin-size-calculator/">pin size calculator</a> does the arithmetic
+    properly: set the specimen size, choose a spacing, and it will tell you how many fit in each of the four
+    containers and draw the grid.
+  </p>
+
+  <h2>The case for a Riker mount</h2>
+  <p>
+    If the specimen is going on a wall, into a gift box, or out to a customer, a Riker mount is the right container.
+    It is rigid, it is sealed against casual pest entry, the batting stops specimens sliding, and it presents well.
+    It is also the only one of the two that survives being posted.
+  </p>
+  <p>
+    The costs are real but predictable: the batting compresses long antennae and legs, a horn can snap under it, and
+    you cannot inspect or rearrange what is inside without unclipping the glass. Treat a Riker mount as a
+    display-grade container, not as storage for specimens you intend to study.
+  </p>
+
+  <h2>The case for the drawer</h2>
+  <p>
+    If you are building a collection rather than a display, the drawer system wins on every axis that matters.
+    Specimens sit in their own trays with nothing touching them. You can lift one tray, work on it, and put it back.
+    When a species is split or a genus is revised, you rearrange trays instead of rebuilding a frame. And pest
+    inspection is trivial: every specimen is visible the moment you open the drawer.
+  </p>
+  <p>
+    What you pay for it is money and space. A drawer needs a cabinet, trays cost per unit, and the whole system is
+    heavier than a stack of mounts. That is why most people start with a Schmitt box, add a drawer when the box
+    fills, and only buy the cabinet when they have enough drawers to justify it.
+  </p>
+
+  <h2>Practical combination</h2>
+  <p>
+    The pattern that works for most collectors is: a Cornell drawer or two for the working collection, unit trays
+    inside, and Riker mounts for duplicates and for anything going on display or out the door. Keep both at 40–50%
+    relative humidity — the drawer needs a conditioned silica bag, and the Riker mount needs its desiccant renewed
+    when you open it. The humidity rules and the pest protocol are in
+    <a href="/guides/pest-and-humidity-control/">pest and humidity control</a>.
+  </p>
+  <p>
+    Whichever you choose, budget for pins and labels before you budget for furniture. A drawer of specimens on the
+    wrong gauge of brass pin is a smaller asset than a box of specimens on the right stainless pin. The
+    <a href="/tools/pin-size-calculator/">pin size calculator</a> will tell you which gauge you need, and
+    <a href="/guides/verdigris-and-pin-corrosion/">verdigris and pin corrosion</a> explains why the material
+    matters as much as the size.
+  </p>
+</ContentPage>

@@ -1,0 +1,188 @@
+---
+/**
+ * Shared shell for the content routes (guides, specimens, resources, legal).
+ *
+ * Everything that has to be right on every page lives here:
+ *   - title / description / canonical come from site/routes.json (single source of truth)
+ *   - breadcrumbs, and a "related" block built from the route's declared internalLinks
+ *   - JSON-LD: the route's schemaType + BreadcrumbList + FAQPage (only when the same
+ *     questions are rendered visibly on the page, which is what Google requires)
+ */
+import Base from './Base.astro';
+import { getInternalLinks, getRoute, routes, site } from '../lib/routes';
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  routeId: string;
+  /** Visible FAQ — also emitted as FAQPage structured data. */
+  faq?: FaqItem[];
+  /** Replaces the default JSON-LD node for the page (e.g. Taxon for species pages). */
+  jsonLd?: Record<string, unknown>;
+  /** Hero paragraph. Defaults to the route description. */
+  lead?: string;
+  /** Second hero paragraph, for extra context. */
+  lead2?: string;
+  updated?: string;
+  /** 'prose' = 74ch article column, 'wide' = full-width tool / index layout. */
+  variant?: 'prose' | 'wide';
+  /** Hide the auto-generated related block. */
+  hideRelated?: boolean;
+  /** Override the related cards (ids from site/routes.json). */
+  relatedIds?: string[];
+}
+
+const {
+  routeId,
+  faq = [],
+  jsonLd: jsonLdOverride,
+  lead,
+  lead2,
+  updated,
+  variant = 'prose',
+  hideRelated = false,
+  relatedIds,
+} = Astro.props;
+
+const route = getRoute(routeId);
+const baseUrl = site.baseUrl.replace(/\/$/, '');
+const pageUrl = `${baseUrl}${route.slug}`;
+
+/* ---------- breadcrumbs ---------- */
+const segments = route.slug.split('/').filter(Boolean);
+const sectionSlug = segments.length > 1 ? `/${segments[0]}/` : null;
+const sectionRoute = sectionSlug ? routes.find((r) => r.slug === sectionSlug) : undefined;
+const sectionLabels: Record<string, string> = {
+  tools: 'Tools',
+  guides: 'Guides',
+  specimens: 'Specimens',
+  resources: 'Resources',
+  legal: 'Legal',
+};
+
+const crumbs: Array<{ label: string; href?: string }> = [{ label: 'Home', href: '/' }];
+if (sectionSlug) {
+  crumbs.push({
+    label: sectionRoute ? sectionRoute.h1 : (sectionLabels[segments[0]] ?? segments[0]),
+    href: sectionRoute ? sectionRoute.slug : undefined,
+  });
+}
+if (segments.length > 1) crumbs.push({ label: route.h1 });
+
+/* ---------- related cards ---------- */
+const relatedRoutes = hideRelated
+  ? []
+  : relatedIds
+    ? relatedIds.map((id) => getRoute(id))
+    : getInternalLinks(routeId).filter((r) => r.slug !== route.slug);
+
+/* ---------- JSON-LD ---------- */
+const graph: Record<string, unknown>[] = [];
+
+if (jsonLdOverride) {
+  graph.push(jsonLdOverride);
+} else {
+  graph.push({
+    '@type': route.schemaType,
+    '@id': `${pageUrl}#main`,
+    name: route.h1,
+    headline: route.h1,
+    description: route.description,
+    url: pageUrl,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', name: site.brand, url: `${baseUrl}/` },
+    publisher: {
+      '@type': 'Organization',
+      name: site.brand,
+      url: `${baseUrl}/`,
+    },
+    ...(updated ? { dateModified: updated } : {}),
+  });
+}
+
+graph.push({
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((crumb, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: crumb.label,
+    item: crumb.href ? `${baseUrl}${crumb.href}` : pageUrl,
+  })),
+});
+
+if (faq.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+const ogType = route.type === 'guide' ? 'article' : 'website';
+---
+
+<Base title={route.title} description={route.description} canonical={pageUrl} ogType={ogType} jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="page-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {
+          crumbs.map((crumb, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+            </>
+          ))
+        }
+      </nav>
+      <h1>{route.h1}</h1>
+      <p class="lead">{lead ?? route.description}</p>
+      {lead2 && <p class="lead">{lead2}</p>}
+      {updated && <p class="hero-meta">Last reviewed {updated}</p>}
+    </div>
+  </section>
+
+  <div class="page-wrap">
+    {variant === 'prose' ? <article class="prose"><slot /></article> : <slot />}
+
+    {
+      faq.length > 0 && (
+        <section class={variant === 'prose' ? 'prose' : ''} aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq">
+            {faq.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <div class="faq-a">
+                  <p>{item.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      relatedRoutes.length > 0 && (
+        <section class="related" aria-labelledby="related-heading">
+          <h2 id="related-heading">Related</h2>
+          <div class="related-grid">
+            {relatedRoutes.map((rel) => (
+              <a class="related-card" href={rel.slug}>
+                <strong>{rel.h1}</strong>
+                <span>{rel.description}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

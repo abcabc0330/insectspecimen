@@ -1,0 +1,688 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { getRoute, site } from '../../../lib/routes';
+
+const route = getRoute('tool-pin-size-calculator');
+
+const jsonLd = {
+  '@type': 'WebApplication',
+  '@id': `${site.baseUrl}${route.slug}#main`,
+  name: 'Insect Pin Size Calculator',
+  url: `${site.baseUrl}${route.slug}`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (browser)',
+  browserRequirements: 'Requires JavaScript',
+  description:
+    'Pick an entomological pin gauge (#000 to #5) and length from body length, wingspan and build, get a spreading-board slot width and see how many specimens fit in a Riker mount or Cornell drawer at a chosen spacing.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isPartOf: { '@type': 'WebSite', name: site.brand, url: `${site.baseUrl}/` },
+};
+
+const faq = [
+  {
+    q: 'What pin gauge do I use for a butterfly?',
+    a: 'Most butterflies with a 60–100 mm wingspan take a #2 (0.40 mm) or #3 (0.45 mm) pin through the thorax. Small lycaenids and micro moths under about 20 mm wingspan take a #1 or #0, and a very large Morpho or birdwing above 100 mm wingspan takes a #3, occasionally a #4. The pin has to be strong enough to carry the wings while they dry without tearing the thorax, which is why the gauge tracks the body, not the wingspan alone.',
+  },
+  {
+    q: 'Why not just use a thick pin on everything?',
+    a: 'A pin that is too thick splits the thorax or elytra, leaves a hole that hides diagnostic structures, and on a small specimen can destroy the very characters you need to identify it. A pin that is too thin bends under the weight of a large beetle and lets the specimen rotate on the pin, which makes it impossible to set symmetrically.',
+  },
+  {
+    q: 'Should I use stainless steel or black enamel pins?',
+    a: 'Stainless steel is the safe default for anything going into long-term storage because it will not rust or form verdigris in a humid drawer. Black enamel pins are stiffer for the same diameter, which matters on large, heavy beetles, and the black shaft is easier to see against a pale specimen. Brass pins are cheap and are the usual cause of green corrosion around pinned beetles — see our guide on verdigris.',
+  },
+  {
+    q: 'How wide should the spreading-board groove be?',
+    a: 'Roughly one tenth of the wingspan, rounded to the nearest millimetre, with a floor of about 4 mm. A 100 mm butterfly wants a 10 mm slot; a 200 mm Atlas moth wants 20 mm. The test is that the wing bases sit level with the board surface when the body is pushed into the groove — if the body sinks, the slot is too wide; if the wing bases stay above the board, it is too narrow.',
+  },
+  {
+    q: 'Do small insects get pinned at all?',
+    a: 'Insects under about 3 mm body length are usually not pinned directly. They are glued to a card point cut from acid-free card, or mounted on a minuten pin (a very fine stainless pin about 0.10 mm in diameter) on a small block of pith or plastazote, and the data label goes on the main pin below.',
+  },
+];
+
+const gaugeTable = [
+  { gauge: '#000', dia: '0.10 mm', typical: 'Micro-insects on minuten pins, card points, genitalia vials' },
+  { gauge: '#00', dia: '0.18 mm', typical: 'Smallest pinned insects, 3–6 mm body' },
+  { gauge: '#0', dia: '0.25 mm', typical: 'Small beetles, micro moths, small flies, 6–10 mm' },
+  { gauge: '#1', dia: '0.30 mm', typical: 'Small butterflies, bees, wasps, 10–16 mm' },
+  { gauge: '#2', dia: '0.40 mm', typical: 'Standard pin: medium butterflies, dragonflies, 16–26 mm' },
+  { gauge: '#3', dia: '0.45 mm', typical: 'Large butterflies, cicadas, 26–40 mm' },
+  { gauge: '#4', dia: '0.55 mm', typical: 'Large scarabs, large moths, 40–60 mm' },
+  { gauge: '#5', dia: '0.60 mm', typical: 'Very heavy beetles, 60–85 mm body' },
+];
+---
+
+<ContentPage
+  routeId="tool-pin-size-calculator"
+  variant="wide"
+  jsonLd={jsonLd}
+  faq={faq}
+  updated="2026-12-24"
+  lead="Work out which entomological pin gauge and length a specimen needs from its body length, wingspan and build — then get the spreading-board slot width and the number of specimens that fit in a Riker mount or Cornell drawer at your spacing."
+  lead2="Everything is calculated in your browser. Nothing you type is sent anywhere."
+>
+  <div class="tool-layout wide-left">
+    <form class="tool-card" id="psc-form" autocomplete="off" onsubmit="return false">
+      <h2>Specimen</h2>
+
+      <div class="field-row">
+        <label for="preset">Insect type (quick pick)</label>
+        <select id="preset">
+          <option value="custom">Custom — enter sizes below</option>
+          <optgroup label="Lepidoptera">
+            <option value="lycaenid">Small butterfly — Lycaenidae / copper (body 12 mm, wingspan 30 mm)</option>
+            <option value="nymphalid">Medium butterfly — Nymphalidae / pierid (body 22 mm, wingspan 70 mm)</option>
+            <option value="morpho">Large butterfly — Morpho / Papilio (body 30 mm, wingspan 130 mm)</option>
+            <option value="atlas">Very large moth — Attacus atlas (body 40 mm, wingspan 220 mm)</option>
+            <option value="micromoth">Micro moth (body 8 mm, wingspan 18 mm)</option>
+          </optgroup>
+          <optgroup label="Coleoptera">
+            <option value="smallbeetle">Small beetle (body 8 mm)</option>
+            <option value="scarab">Medium scarab (body 22 mm)</option>
+            <option value="hercules">Large horned scarab — Dynastes (body 60 mm)</option>
+            <option value="goliath">Very large beetle — Goliathus (body 90 mm)</option>
+            <option value="longhorn">Longhorn beetle — Cerambycidae (body 40 mm)</option>
+          </optgroup>
+          <optgroup label="Other orders">
+            <option value="dragonfly">Dragonfly / damselfly (body 50 mm, wingspan 90 mm)</option>
+            <option value="bee">Bee or wasp (body 15 mm, wingspan 25 mm)</option>
+            <option value="cicada">Cicada (body 40 mm, wingspan 110 mm)</option>
+            <option value="mantid">Mantid (body 60 mm)</option>
+            <option value="grasshopper">Grasshopper (body 45 mm)</option>
+            <option value="truebug">True bug (body 15 mm)</option>
+            <option value="micro">Micro-insect (body 2.5 mm — probably no pin)</option>
+          </optgroup>
+        </select>
+        <span class="hint">Presets only fill the numbers below — edit them freely.</span>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-row">
+          <label for="bodyLen">Body length (mm)</label>
+          <input type="number" id="bodyLen" value="30" min="1" max="200" step="0.5" inputmode="decimal" />
+          <span class="hint">Head to abdomen tip, excluding horns and antennae.</span>
+        </div>
+        <div class="field-row">
+          <label for="wingspan">Wingspan (mm)</label>
+          <input type="number" id="wingspan" value="130" min="0" max="350" step="1" inputmode="decimal" />
+          <span class="hint">0 if the specimen has no spread wings.</span>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-row">
+          <label for="build">Build</label>
+          <select id="build">
+            <option value="slender">Slender (wasp, fly, dragonfly)</option>
+            <option value="average" selected>Average</option>
+            <option value="stout">Stout / heavy (beetle, cicada)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="group">Order group</label>
+          <select id="group">
+            <option value="lep" selected>Lepidoptera (butterfly / moth)</option>
+            <option value="other">Other order</option>
+          </select>
+          <span class="hint">Lepidoptera get a thorax-safe gauge cap and a spreading-board slot.</span>
+        </div>
+      </div>
+
+      <h3>Storage</h3>
+      <div class="field-grid">
+        <div class="field-row">
+          <label for="box">Box</label>
+          <select id="box">
+            <option value="riker-8x12">Riker mount 8 × 12 in</option>
+            <option value="riker-12x16" selected>Riker mount 12 × 16 in</option>
+            <option value="cornell-9x13">Cornell-style drawer 9 × 13 in</option>
+            <option value="cornell-12x16">Cornell-style drawer 12 × 16 in</option>
+            <option value="custom">Custom inside size (inches)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="gap">Spacing between specimens (mm)</label>
+          <input type="number" id="gap" value="8" min="0" max="60" step="1" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field-grid" id="customBoxRow" hidden>
+        <div class="field-row">
+          <label for="boxW">Custom width (in)</label>
+          <input type="number" id="boxW" value="16.5" min="2" max="48" step="0.1" inputmode="decimal" />
+        </div>
+        <div class="field-row">
+          <label for="boxH">Custom depth (in)</label>
+          <input type="number" id="boxH" value="19" min="2" max="48" step="0.1" inputmode="decimal" />
+        </div>
+      </div>
+    </form>
+
+    <div class="tool-card">
+      <h2>Recommendation</h2>
+      <div class="result-box" id="psc-result" aria-live="polite">
+        <div class="result-head" id="res-head">#3 pin</div>
+        <div class="result-sub" id="res-sub">Fill in the form to see a recommendation.</div>
+        <ul class="result-list" id="res-list"></ul>
+      </div>
+
+      <div class="preview-frame">
+        <canvas id="psc-canvas" width="640" height="440" role="img" aria-label="Grid preview of specimens laid out in the selected box"></canvas>
+      </div>
+      <p class="preview-caption" id="psc-caption"></p>
+    </div>
+  </div>
+
+  <div class="tool-layout">
+    <div class="tool-card">
+      <h2>Capacity by box</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Box</th><th>Inside size</th><th class="num">Specimens at this spacing</th></tr>
+          </thead>
+          <tbody id="cap-body">
+            <tr><td colspan="3">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tool-note">
+        Capacities assume a 12 mm foam border all round and rectangular cells of one specimen footprint plus your
+        spacing. Real drawers are usually divided into unit trays, which wastes a little space at the tray edges.
+        Full-size museum drawers (16.5 × 19 in and larger) hold proportionally more — switch the box selector to
+        “Custom inside size” to check one.
+      </p>
+    </div>
+
+    <div class="tool-card">
+      <h2>Pin gauge reference</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gauge</th><th>Shaft</th><th>Typical use</th></tr>
+          </thead>
+          <tbody>
+            {
+              gaugeTable.map((row) => (
+                <tr>
+                  <td class="num"><strong>{row.gauge}</strong></td>
+                  <td class="num">{row.dia}</td>
+                  <td>{row.typical}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="tool-note">
+        Diameters are the nominal figures published for standard continental (Elephant-style) insect pins; brands
+        vary by a few hundredths of a millimetre. Standard lengths are 38 mm and 40 mm; #6 and #7 (0.71–0.80 mm,
+        52 mm) exist for very large beetles.
+      </p>
+
+      <div class="sponsored-block">
+        <h3>Check prices on Amazon →</h3>
+        <ul>
+          <li>
+            <span>Insect pins (stainless, your gauge)</span>
+            <a
+              href="https://www.amazon.com/s?k=entomological+insect+pins+stainless+steel&tag=insectspecimen-20"
+              rel="sponsored nofollow noopener"
+              target="_blank">Amazon →</a
+            >
+          </li>
+          <li>
+            <span>Adjustable spreading board</span>
+            <a
+              href="https://www.amazon.com/s?k=insect+spreading+board+entomology&tag=insectspecimen-20"
+              rel="sponsored nofollow noopener"
+              target="_blank">Amazon →</a
+            >
+          </li>
+          <li>
+            <span>Riker mount 12 × 16 in</span>
+            <a
+              href="https://www.amazon.com/s?k=riker+mount+12x16+insect+display+case&tag=insectspecimen-20"
+              rel="sponsored nofollow noopener"
+              target="_blank">Amazon →</a
+            >
+          </li>
+          <li>
+            <span>Cornell-style insect drawer</span>
+            <a
+              href="https://www.amazon.com/s?k=cornell+insect+drawer+entomology+storage&tag=insectspecimen-20"
+              rel="sponsored nofollow noopener"
+              target="_blank">Amazon →</a
+            >
+          </li>
+        </ul>
+        <p class="sponsored-note">
+          Sponsored: these are Amazon search links with our associates tag. If you buy through them we may earn a
+          commission at no extra cost to you. It does not change the recommendation above, which is derived from
+          published pin-gauge practice. See our <a href="/legal/disclaimer/">disclaimer</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <article class="prose">
+    <h2>How the gauge is chosen</h2>
+    <p>
+      An insect pin does three jobs: it holds the specimen while it dries, it carries the labels, and it holds the
+      specimen in the drawer for the next century. All three depend on the shaft being the right thickness for the
+      body it passes through. The rule of thumb used here is to start from the body length, then adjust for mass
+      (a stout beetle needs a thicker shaft than a slender wasp of the same length) and for order.
+    </p>
+    <p>
+      Lepidoptera are treated separately on purpose. The pin goes through the thorax, and the thorax of even a very
+      large butterfly is a soft, narrow structure; a #4 or #5 shaft tears it. So the Lepidoptera table stops at #4
+      and the recommendation never goes above a #4 — that is what a very large saturniid gets.
+    </p>
+
+    <h2>Spreading-board slot width</h2>
+    <p>
+      The groove width is set by the wingspan, not the body: about one tenth of the wingspan, rounded to the
+      nearest millimetre, with a floor of 4 mm. A 70 mm nymphalid wants 7 mm, a 130 mm Morpho wants 13 mm, and a
+      220 mm Atlas moth wants 22 mm. What you are aiming for is that the wing bases sit exactly level with the
+      board surface when the body is pushed down into the groove. If the body sinks below the board, the slot is
+      too wide and the wing bases will end up below the wings; if the wing bases stay proud of the board, the slot
+      is too narrow and the wings will set at a downward angle.
+    </p>
+
+    <h2>Capacity maths</h2>
+    <p>
+      Capacity is simple geometry: each specimen occupies a rectangle equal to its footprint (wingspan across, or
+      body length plus leg room) plus the spacing you choose, and the box is reduced by a 12 mm foam border on
+      every side. Divide and round down. In practice a 12 × 16 inch Riker mount holds a few dozen large butterflies
+      or well over a hundred small ones, and the same area in a Cornell drawer with unit trays holds a similar
+      number but keeps each specimen in its own tray, which is what you want if the collection is going to be
+      worked on.
+    </p>
+    <p>
+      Two caveats the arithmetic does not capture. First, Riker mounts are shallow and the cotton batting presses
+      on the specimen, so a specimen with a long, fragile horn or a very bristly abdomen is better off in a drawer.
+      Second, if you want room to add specimens later, plan for about 70% fill — a full drawer leaves no space to
+      insert a specimen without lifting others.
+    </p>
+
+    <h2>What to do with micro-insects</h2>
+    <p>
+      Below about 3 mm body length, do not pin through the specimen. Glue it sideways to the tip of a card point cut
+      from acid-free card, or mount it on a minuten pin through a small block of plastazote, and put the data label
+      on the main pin underneath. The pin gauge then applies to the main pin that carries the point, which is
+      usually a #2 or #3 regardless of how small the insect is.
+    </p>
+  </article>
+</ContentPage>
+
+<script is:inline>
+  (function () {
+    var GAUGES = [
+      { g: '#000', d: 0.10, len: '38 mm' },
+      { g: '#00', d: 0.18, len: '38 mm' },
+      { g: '#0', d: 0.25, len: '38 mm' },
+      { g: '#1', d: 0.30, len: '38 mm' },
+      { g: '#2', d: 0.40, len: '38 mm' },
+      { g: '#3', d: 0.45, len: '40 mm' },
+      { g: '#4', d: 0.55, len: '40 mm' },
+      { g: '#5', d: 0.60, len: '40 mm' },
+      { g: '#6', d: 0.71, len: '52 mm' },
+    ];
+
+    var LEP_TABLE = [
+      { max: 9, idx: 2 },
+      { max: 15, idx: 3 },
+      { max: 24, idx: 4 },
+      { max: 34, idx: 5 },
+      { max: Infinity, idx: 6 },
+    ];
+    var OTHER_TABLE = [
+      { max: 6, idx: 1 },
+      { max: 10, idx: 2 },
+      { max: 16, idx: 3 },
+      { max: 26, idx: 4 },
+      { max: 40, idx: 5 },
+      { max: 60, idx: 6 },
+      { max: 85, idx: 7 },
+      { max: Infinity, idx: 8 },
+    ];
+
+    var PRESETS = {
+      lycaenid: { body: 12, wing: 30, build: 'slender', group: 'lep' },
+      nymphalid: { body: 22, wing: 70, build: 'average', group: 'lep' },
+      morpho: { body: 30, wing: 130, build: 'average', group: 'lep' },
+      atlas: { body: 40, wing: 220, build: 'stout', group: 'lep' },
+      micromoth: { body: 8, wing: 18, build: 'slender', group: 'lep' },
+      smallbeetle: { body: 8, wing: 0, build: 'average', group: 'other' },
+      scarab: { body: 22, wing: 0, build: 'stout', group: 'other' },
+      hercules: { body: 60, wing: 0, build: 'stout', group: 'other' },
+      goliath: { body: 90, wing: 0, build: 'stout', group: 'other' },
+      longhorn: { body: 40, wing: 0, build: 'average', group: 'other' },
+      dragonfly: { body: 50, wing: 90, build: 'slender', group: 'other' },
+      bee: { body: 15, wing: 25, build: 'slender', group: 'other' },
+      cicada: { body: 40, wing: 110, build: 'average', group: 'other' },
+      mantid: { body: 60, wing: 0, build: 'slender', group: 'other' },
+      grasshopper: { body: 45, wing: 0, build: 'average', group: 'other' },
+      truebug: { body: 15, wing: 0, build: 'average', group: 'other' },
+      micro: { body: 2.5, wing: 0, build: 'slender', group: 'other' },
+    };
+
+    var BOXES = {
+      'riker-8x12': { label: 'Riker mount 8 × 12 in', w: 203.2, h: 304.8, kind: 'riker' },
+      'riker-12x16': { label: 'Riker mount 12 × 16 in', w: 304.8, h: 406.4, kind: 'riker' },
+      'cornell-9x13': { label: 'Cornell-style drawer 9 × 13 in', w: 228.6, h: 330.2, kind: 'drawer' },
+      'cornell-12x16': { label: 'Cornell-style drawer 12 × 16 in', w: 304.8, h: 406.4, kind: 'drawer' },
+    };
+
+    var MARGIN = 12; // mm foam border
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+    function num(id, fallback, min, max) {
+      var v = parseFloat(el(id).value);
+      if (!isFinite(v)) v = fallback;
+      if (v < min) v = min;
+      if (v > max) v = max;
+      return v;
+    }
+
+    function pickGauge(bodyLen, build, group) {
+      var table = group === 'lep' ? LEP_TABLE : OTHER_TABLE;
+      var idx = table[table.length - 1].idx;
+      for (var i = 0; i < table.length; i++) {
+        if (bodyLen <= table[i].max) {
+          idx = table[i].idx;
+          break;
+        }
+      }
+      if (group !== 'lep') {
+        if (build === 'stout') idx = Math.min(7, idx + 1);
+        if (build === 'slender') idx = Math.max(1, idx - 1);
+      }
+      return idx;
+    }
+
+    function slotWidth(wingspan, bodyLen, group) {
+      if (group === 'lep') {
+        var w = wingspan > 0 ? wingspan * 0.1 : bodyLen * 0.25 + 4;
+        return Math.max(4, Math.min(25, Math.round(w)));
+      }
+      // Non-Lepidoptera: a leg-setting card gap, not a wing groove.
+      return Math.max(3, Math.min(20, Math.round(bodyLen * 0.18 + 2)));
+    }
+
+    function footprint(bodyLen, wingspan, group) {
+      var w, h;
+      if (group === 'lep' && wingspan > 0) {
+        w = wingspan;
+        h = Math.max(bodyLen + 10, wingspan * 0.68);
+      } else if (wingspan > 0) {
+        w = wingspan;
+        h = Math.max(bodyLen + 12, wingspan * 0.45);
+      } else {
+        w = bodyLen + 14;
+        h = bodyLen + 14;
+      }
+      return { w: Math.max(12, w), h: Math.max(12, h) };
+    }
+
+    function capacity(boxW, boxH, fp, gap) {
+      var usableW = boxW - 2 * MARGIN;
+      var usableH = boxH - 2 * MARGIN;
+      if (usableW < fp.w || usableH < fp.h) return { cols: 0, rows: 0, total: 0 };
+      var cols = Math.floor((usableW + gap) / (fp.w + gap));
+      var rows = Math.floor((usableH + gap) / (fp.h + gap));
+      return { cols: cols, rows: rows, total: cols * rows };
+    }
+
+    function activeBox() {
+      var key = el('box').value;
+      if (key === 'custom') {
+        return {
+          label: 'Custom box',
+          w: num('boxW', 16.5, 2, 48) * 25.4,
+          h: num('boxH', 19, 2, 48) * 25.4,
+          kind: 'drawer',
+        };
+      }
+      return BOXES[key];
+    }
+
+    function draw(box, fp, gap, grid) {
+      var canvas = el('psc-canvas');
+      var ctx = canvas.getContext('2d');
+      var W = canvas.width;
+      var H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      var pad = 18;
+      var scale = Math.min((W - pad * 2) / box.w, (H - pad * 2) / box.h);
+      var bw = box.w * scale;
+      var bh = box.h * scale;
+      var ox = (W - bw) / 2;
+      var oy = (H - bh) / 2;
+
+      // box body
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(ox, oy, bw, bh);
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(ox, oy, bw, bh);
+
+      // foam border
+      ctx.strokeStyle = '#dddddd';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(ox + MARGIN * scale, oy + MARGIN * scale, bw - 2 * MARGIN * scale, bh - 2 * MARGIN * scale);
+      ctx.setLineDash([]);
+
+      if (!grid || grid.total === 0) {
+        ctx.fillStyle = '#888888';
+        ctx.font = '13px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('No specimens fit at this size and spacing.', W / 2, H / 2);
+        return;
+      }
+
+      var cellW = (fp.w + gap) * scale;
+      var cellH = (fp.h + gap) * scale;
+      var fw = fp.w * scale;
+      var fh = fp.h * scale;
+      var startX = ox + MARGIN * scale;
+
+      for (var r = 0; r < grid.rows; r++) {
+        for (var c = 0; c < grid.cols; c++) {
+          var x = startX + c * cellW;
+          var y = oy + MARGIN * scale + r * cellH;
+
+          ctx.strokeStyle = '#e8e8e8';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x, y, fw, fh);
+
+          // simple specimen glyph: body + two wings
+          var cx = x + fw / 2;
+          var cy = y + fh / 2;
+          ctx.fillStyle = '#cfcfcf';
+          if (group === 'lep') {
+            ctx.beginPath();
+            ctx.ellipse(cx - fw * 0.22, cy - fh * 0.08, fw * 0.2, fh * 0.22, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(cx + fw * 0.22, cy - fh * 0.08, fw * 0.2, fh * 0.22, -0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(cx - fw * 0.16, cy + fh * 0.2, fw * 0.14, fh * 0.16, 0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(cx + fw * 0.16, cy + fh * 0.2, fw * 0.14, fh * 0.16, -0.4, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, fw * 0.3, fh * 0.36, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#111111';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, Math.max(1, fw * 0.05), Math.max(2, fh * 0.16), 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    var group = 'lep';
+
+    function update() {
+      var bodyLen = num('bodyLen', 30, 1, 200);
+      var wingspan = num('wingspan', 0, 0, 350);
+      var build = el('build').value;
+      group = el('group').value;
+      var gap = num('gap', 8, 0, 60);
+      var box = activeBox();
+      var fp = footprint(bodyLen, wingspan, group);
+
+      var head = el('res-head');
+      var sub = el('res-sub');
+      var list = el('res-list');
+      list.innerHTML = '';
+      var rows = [];
+
+      if (bodyLen < 3) {
+        head.textContent = 'Do not pin through the specimen';
+        sub.textContent =
+          'At ' +
+          bodyLen +
+          ' mm body length the specimen is too small to pin directly. Card-point it or use a minuten pin.';
+        rows.push(['Card point / minuten pin', 'Yes — point glue on acid-free card']);
+        rows.push(['Main pin carrying the point', '#2 (0.40 mm) stainless, 38 mm']);
+      } else {
+        var idx = pickGauge(bodyLen, build, group);
+        var gauge = GAUGES[idx];
+        var material = gauge.d > 0.5 ? 'black enamel or stainless' : 'stainless steel';
+        head.textContent = gauge.g + ' pin (' + gauge.d.toFixed(2) + ' mm)';
+        sub.textContent =
+          gauge.g +
+          ' · ' +
+          gauge.d.toFixed(2) +
+          ' mm shaft · ' +
+          gauge.len +
+          ' long · ' +
+          material;
+        rows.push(['Pin gauge', gauge.g + ' — ' + gauge.d.toFixed(2) + ' mm']);
+        rows.push(['Pin length', gauge.len]);
+        rows.push(['Pin material', material]);
+      }
+
+      var slot = slotWidth(wingspan, bodyLen, group);
+      if (group === 'lep') {
+        rows.push(['Spreading-board slot width', slot + ' mm']);
+        rows.push(['Setting board', 'Adjustable groove set to ' + slot + ' mm']);
+      } else {
+        rows.push(['Spreading board', 'Not required — brace legs on setting card']);
+        rows.push(['Suggested card gap', slot + ' mm']);
+      }
+
+      rows.push(['Specimen footprint', Math.round(fp.w) + ' × ' + Math.round(fp.h) + ' mm']);
+      rows.push(['Specimens in ' + box.label, '—']);
+
+      // capacity table
+      var capBody = el('cap-body');
+      capBody.innerHTML = '';
+      var selectedKey = el('box').value;
+      var keys = Object.keys(BOXES);
+      var selectedTotal = 0;
+      var selectedGrid = { cols: 0, rows: 0, total: 0 };
+      var selectedCap = null;
+
+      function addRow(label, sizeText, cap, key) {
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td');
+        td1.textContent = label + (key === selectedKey ? ' (selected)' : '');
+        if (key === selectedKey) td1.innerHTML = '<strong>' + label + '</strong> (selected)';
+        var td2 = document.createElement('td');
+        td2.textContent = sizeText;
+        var td3 = document.createElement('td');
+        td3.className = 'num';
+        td3.textContent = cap.total === 0 ? 'does not fit' : String(cap.total);
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        capBody.appendChild(tr);
+      }
+
+      for (var i = 0; i < keys.length; i++) {
+        var b = BOXES[keys[i]];
+        var cap = capacity(b.w, b.h, fp, gap);
+        addRow(b.label, (b.w / 25.4).toFixed(0) + ' × ' + (b.h / 25.4).toFixed(0) + ' in', cap, keys[i]);
+        if (keys[i] === selectedKey) {
+          selectedTotal = cap.total;
+          selectedGrid = cap;
+        }
+      }
+      if (selectedKey === 'custom') {
+        selectedCap = capacity(box.w, box.h, fp, gap);
+        addRow(
+          box.label,
+          (box.w / 25.4).toFixed(1) + ' × ' + (box.h / 25.4).toFixed(1) + ' in',
+          selectedCap,
+          'custom'
+        );
+        selectedTotal = selectedCap.total;
+        selectedGrid = selectedCap;
+      }
+
+      // fill in the capacity line
+      for (var j = 0; j < rows.length; j++) {
+        if (rows[j][0].indexOf('Specimens in ') === 0) {
+          rows[j][1] = selectedTotal === 0 ? 'does not fit' : selectedTotal + ' (' + selectedGrid.cols + ' × ' + selectedGrid.rows + ')';
+        }
+      }
+
+      for (var k = 0; k < rows.length; k++) {
+        var li = document.createElement('li');
+        var s1 = document.createElement('span');
+        s1.textContent = rows[k][0];
+        var s2 = document.createElement('span');
+        s2.textContent = rows[k][1];
+        li.appendChild(s1);
+        li.appendChild(s2);
+        list.appendChild(li);
+      }
+
+      el('psc-caption').textContent =
+        box.label +
+        ' at ' +
+        gap +
+        ' mm spacing: ' +
+        (selectedTotal === 0
+          ? 'no specimens fit.'
+          : selectedGrid.cols + ' columns × ' + selectedGrid.rows + ' rows = ' + selectedTotal + ' specimens.') +
+        ' Grey boxes are the footprint of one specimen; the dashed line is the 12 mm foam border.';
+
+      draw(box, fp, gap, selectedGrid);
+    }
+
+    el('preset').addEventListener('change', function () {
+      var p = PRESETS[this.value];
+      if (!p) return;
+      el('bodyLen').value = p.body;
+      el('wingspan').value = p.wing;
+      el('build').value = p.build;
+      el('group').value = p.group;
+      update();
+    });
+
+    el('box').addEventListener('change', function () {
+      el('customBoxRow').hidden = this.value !== 'custom';
+      update();
+    });
+
+    ['bodyLen', 'wingspan', 'build', 'group', 'gap', 'boxW', 'boxH'].forEach(function (id) {
+      el(id).addEventListener('input', update);
+      el(id).addEventListener('change', update);
+    });
+
+    update();
+  })();
+</script>

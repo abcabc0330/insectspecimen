@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getRoute, site } from '../lib/routes';
+import { getRoute, routes, site } from '../lib/routes';
 
 const route = getRoute('home');
 
@@ -8,28 +8,31 @@ const tools = [
   {
     href: '/tools/label-generator/',
     title: 'Specimen Label Generator',
-    desc: 'Data, determination and catalog-number labels. A4 / Letter, millimetre-accurate sizing, DMS↔decimal coordinates, roman-numeral dates, vector PDF export.',
+    desc: 'Data, determination and catalog-number labels. A4 or Letter, millimetre-accurate sizing, DMS↔decimal coordinates, roman-numeral dates, vector PDF export.',
     cta: 'Open generator →',
-  },
-  {
-    href: '/tools/coordinates-converter/',
-    title: 'Coordinates Converter',
-    desc: 'Convert GPS degrees ↔ DMS and format locality coordinates the way collection labels expect.',
-    cta: 'Coming soon',
   },
   {
     href: '/tools/pin-size-calculator/',
     title: 'Pin Size Calculator',
-    desc: 'Pick the right insect pin gauge and length from body size and order.',
-    cta: 'Coming soon',
+    desc: 'Pin gauge and length from body length, wingspan and build — plus the spreading-board slot width and how many specimens fit in a Riker mount or Cornell drawer.',
+    cta: 'Calculate pin size →',
+  },
+  {
+    href: '/tools/coordinates-converter/',
+    title: 'Coordinates Converter',
+    desc: 'Decimal ↔ degrees-minutes-seconds in both directions, hemisphere handling, copy buttons and a batch converter that outputs TSV.',
+    cta: 'Convert coordinates →',
   },
   {
     href: '/tools/cites-checker/',
     title: 'CITES Checker',
-    desc: 'Look up a taxon against CITES appendices before you buy, sell or ship.',
-    cta: 'Coming soon',
+    desc: 'Look a taxon up against a curated snapshot of CITES Appendix I, II and III listings before you buy, sell or ship. Informational only — not legal advice.',
+    cta: 'Check a taxon →',
   },
 ];
+
+const guideRoutes = routes.filter((r) => r.type === 'guide');
+const specimenRoutes = routes.filter((r) => r.type === 'collection' || r.type === 'species');
 
 const categories = [
   { href: '/framed', title: 'Framed Displays', desc: 'Pinned, spread and framed specimens ready to retail.' },
@@ -44,31 +47,42 @@ const categories = [
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: site.brand,
-  url: `${site.baseUrl}/`,
-  url: 'https://insectspecimen.com/',
-  description: 'Free entomology tools and specimen supplies — specimen label generator, guides and preserved insect wholesale.',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.baseUrl}/#website`,
+      name: site.brand,
+      url: `${site.baseUrl}/`,
+      description:
+        'Free entomology tools and specimen supplies — specimen label generator, pin size calculator, coordinates converter, CITES checker, curation guides and a specimen reference catalogue.',
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Free entomology tools',
+      itemListElement: tools.map((tool, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: tool.title,
+        url: `${site.baseUrl}${tool.href}`,
+      })),
+    },
+  ],
 };
 ---
 
-<Base
-  title={route.title}
-  description={route.description}
-  description="Free tools for entomologists and collectors — a millimetre-accurate specimen label generator, coordinates converter, pin size calculator and CITES checker. Plus preserved insect specimens and framing supplies."
-  jsonLd={jsonLd}
->
+<Base title={route.title} description={route.description} jsonLd={jsonLd}>
   <section class="hero-compact">
     <div class="container">
       <h1>{route.h1}</h1>
       <p>
-        Free, field-tested utilities for people who curate insect collections — starting with a specimen label
-        generator that prints museum-standard labels at true millimetre scale. No sign-up, no account, nothing
-        uploaded.
+        Free, field-tested utilities for people who curate insect collections — a millimetre-accurate specimen label
+        generator, a pin size calculator, a coordinates converter and a CITES checker. Plus curation guides, a
+        specimen reference catalogue and a glossary. No sign-up, no account, nothing uploaded.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="/tools/label-generator/">Open Label Generator</a>
-        <a class="btn btn-outline" href="#specimens">Browse Specimens</a>
+        <a class="btn btn-outline" href="/specimens/">Browse the Catalogue</a>
       </div>
     </div>
   </section>
@@ -91,7 +105,55 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section section-alt" id="specimens">
+  <section class="section section-alt" id="guides">
+    <div class="container">
+      <h2 class="section-title">Guides</h2>
+      <p class="section-sub">
+        Eight practical guides to labelling, relaxing, pinning, storing and shipping specimens — written for
+        collectors and small collections, with the conventions museum collections actually follow.
+      </p>
+      <div class="index-grid" style="padding-top:0">
+        {
+          guideRoutes.map((guide) => (
+            <article class="index-card">
+              <div class="meta">Guide</div>
+              <h3>{guide.h1}</h3>
+              <p>{guide.description}</p>
+              <a href={guide.slug}>Read the guide →</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specimens">
+    <div class="container">
+      <h2 class="section-title">Specimen Catalogue</h2>
+      <p class="section-sub">
+        Reference pages for the orders and species in the catalogue: taxonomy, size range, conservation status, pin
+        gauge, care notes and a label preset for each featured species.
+      </p>
+      <div class="index-grid" style="padding-top:0">
+        {
+          specimenRoutes.map((sp) => (
+            <article class="index-card">
+              <div class="meta">{sp.type === 'species' ? 'Species' : 'Order index'}</div>
+              <h3>{sp.h1}</h3>
+              <p>{sp.description}</p>
+              <a href={sp.slug}>Open the reference page →</a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="section-sub" style="margin-top:22px">
+        Looking for preserved specimens rather than reference pages? See the
+        <a href="/unmounted">unmounted stock</a> and the <a href="/framed">framed displays</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="supplies">
     <div class="container">
       <h2 class="section-title">Specimens &amp; Supplies</h2>
       <p class="section-sub">Ethically sourced, non-CITES, farm-raised stock. No minimum order, worldwide shipping.</p>
@@ -105,6 +167,39 @@ const jsonLd = {
             </div>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="container">
+      <h2 class="section-title">Resources</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Entomology Glossary</h3>
+          <p>
+            Definitions for the terms that appear on specimen labels and in curation guides: locality label,
+            determination label, paratype, holotype, spreading board, Riker mount, Cornell drawer, verdigris,
+            dermestid, cf. and aff., DMS and more.
+          </p>
+          <a class="card-link" href="/resources/glossary/">Open the glossary →</a>
+        </div>
+        <div class="card">
+          <h3>Shipping &amp; Permits</h3>
+          <p>
+            Packing, declaring and documenting dried specimens for international post, and when a CITES permit
+            actually applies. General information, not legal advice.
+          </p>
+          <a class="card-link" href="/guides/shipping-and-permits/">Read the guide →</a>
+        </div>
+        <div class="card">
+          <h3>Disclaimer</h3>
+          <p>
+            Our tools and guides are informational. They are not legal or professional advice, CITES results must be
+            independently verified, and here is how we handle affiliate links and image licensing.
+          </p>
+          <a class="card-link" href="/legal/disclaimer/">Read the disclaimer →</a>
+        </div>
       </div>
     </div>
   </section>

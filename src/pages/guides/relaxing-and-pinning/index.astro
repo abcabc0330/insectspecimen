@@ -1,0 +1,153 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'How long does a butterfly take to relax?',
+    a: 'A fresh, dried butterfly in a properly humid chamber is usually workable after 24 to 48 hours. Small species and thin-bodied moths need less; large saturniids and birdwings can take three days. The test is not the clock but the wing: if the forewing can be moved with a pin through the costal edge without cracking, it is ready.',
+  },
+  {
+    q: 'How do I stop mould growing in the relaxing chamber?',
+    a: 'Add a mould inhibitor to the chamber — a few crystals of thymol or a couple of drops of chlorocresol or Dettol on the paper towel. Without one, a sealed box at high humidity grows mould in two or three days and the mould stains the wings permanently.',
+  },
+  {
+    q: 'Where exactly does the pin go?',
+    a: 'Lepidoptera: through the centre of the thorax, just to the right of the midline. Beetles: through the right elytron in the anterior third, so the left elytron and the midline stay intact. True bugs: through the scutellum slightly right of centre. Dragonflies: through the synthorax, right of centre. The rule behind all of them is the same — pin slightly right of centre so that the characters on the midline and the left side stay visible.',
+  },
+  {
+    q: 'Why did my specimen rotate on the pin while drying?',
+    a: 'The pin was too thin for the mass of the specimen, or the specimen was not braced. Cross two spare pins over the body — over the legs or over the wings, never through the specimen — until it is dry. Our pin size calculator gives you the gauge for the body length and build.',
+  },
+  {
+    q: 'How long until a pinned specimen is safe to move?',
+    a: 'One to two weeks in a warm, dry, ventilated place for most specimens, and up to three weeks for a large horned beetle. Moving a specimen before the joints are fully dry cracks the thorax or shears a leg off, and neither can be repaired.',
+  },
+  {
+    q: 'Can I use a hair dryer to speed up drying?',
+    a: 'No. Heat drives the wings into an asymmetric warp within minutes and makes the antennal segments brittle. If you need speed, use airflow at room temperature, not heat.',
+  },
+];
+
+const timing = [
+  { group: 'Small butterfly or moth (wingspan under 40 mm)', relax: '12–24 h', dry: '5–7 days' },
+  { group: 'Medium butterfly (40–90 mm)', relax: '24–36 h', dry: '7–10 days' },
+  { group: 'Large butterfly or saturniid (over 90 mm)', relax: '36–72 h', dry: '10–14 days' },
+  { group: 'Small to medium beetle (under 25 mm)', relax: '12–24 h', dry: '7–10 days' },
+  { group: 'Large scarab or longhorn (25–80 mm)', relax: '2–5 days', dry: '14–21 days' },
+  { group: 'Dragonfly or damselfly', relax: '24–48 h', dry: '7–10 days' },
+];
+---
+
+<ContentPage
+  routeId="guide-relaxing-and-pinning"
+  faq={faq}
+  updated="2026-12-24"
+  lead="How to rehydrate a dried specimen in a relaxing chamber, set wings and legs on a spreading board, and dry it without warping — with timings for Lepidoptera and Coleoptera."
+>
+  <p>
+    A dried insect is stiff because its muscles and connective tissue have set. Relaxing reverses that with
+    humidity, so the specimen can be positioned; pinning fixes it; drying sets it again in the new position. Every
+    step is reversible except the last, which is why most damaged specimens are damaged during drying rather than
+    during relaxing.
+  </p>
+
+  <h2>1. Build a relaxing chamber</h2>
+  <p>
+    Any sealed container works: a plastic food box with a lid, a glass jar, a purpose-made relaxing box. Put 2–3 cm
+    of damp (not wet) sand, plaster of Paris or folded paper towel in the bottom, lay a sheet of blotting paper or
+    foam on top so the specimens never touch liquid water, and add a mould inhibitor — a few crystals of thymol, or
+    two or three drops of chlorocresol or Dettol on the towel. Close the lid and leave it an hour to equilibrate
+    before putting specimens in.
+  </p>
+  <p>
+    The humidity inside should sit around 70–80%. If condensation forms on the lid and drips, it is too wet: water
+    droplets on a wing leave a permanent tide mark, and a soaked specimen grows mould instead of relaxing.
+    Specimens go in papered, in glassine envelopes or on foam, never loose.
+  </p>
+
+  <h2>2. Know when it is ready</h2>
+  <p>
+    Take the specimen out and gently test the costal edge of the forewing with a fine pin. If the wing moves as a
+    unit and the thorax feels springy, it is ready. If it resists or creaks, put it back — forcing a wing that is
+    not relaxed tears the wing base, and the wing base is the only part of a butterfly that cannot be replaced.
+    Work quickly: a relaxed specimen starts to stiffen again within about ten minutes out of the chamber, so set
+    everything you need on the board before you start.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Specimen</th><th>Relaxing time</th><th>Drying time</th></tr>
+      </thead>
+      <tbody>
+        {
+          timing.map((row) => (
+            <tr>
+              <td>{row.group}</td>
+              <td class="num">{row.relax}</td>
+              <td class="num">{row.dry}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Timings assume a chamber at roughly 75% relative humidity and a dry, ventilated drying place at 20–24 °C.</p>
+
+  <h2>3. Choose the pin and the groove</h2>
+  <p>
+    Pin gauge tracks body length and mass, not wingspan. A 30 mm Morpho body takes a #3; a 12 mm lycaenid takes a
+    #1; a heavy 60 mm scarab takes a #4 in stainless or black enamel. Use the
+    <a href="/tools/pin-size-calculator/">pin size calculator</a> to get the gauge, the length and the
+    spreading-board slot width for the specimen in front of you. The groove is about one tenth of the wingspan —
+    7 mm for a 70 mm butterfly, 13 mm for a Morpho — so that the wing bases sit level with the board surface.
+  </p>
+  <p>
+    Use stainless steel for anything that will be stored long-term. Brass pins are cheap and are the usual cause of
+    the green corrosion described in <a href="/guides/verdigris-and-pin-corrosion/">verdigris and pin corrosion</a>.
+  </p>
+
+  <h2>4. Pin the specimen</h2>
+  <p>
+    Push the pin vertically through the body at the correct point: for Lepidoptera, the centre of the thorax just
+    right of the midline; for beetles, the right elytron in the anterior third; for true bugs, the scutellum; for
+    dragonflies, the synthorax. Push it in until the specimen sits about two thirds of the way up the pin, then
+    slide it onto the groove of the spreading board so the wing bases are level with the board surface.
+  </p>
+
+  <h2>5. Set the wings</h2>
+  <ol>
+    <li>Draw the forewing forward until its trailing edge is roughly perpendicular to the body axis.</li>
+    <li>Bring the hindwing forward so its leading edge tucks just under the forewing's anal margin — the natural overlap.</li>
+    <li>Hold both wings flat with a strip of tracing paper or glassine and pin the strip <em>around</em> the wings, never through them.</li>
+    <li>Set the antennae forward and symmetrical, and tuck the legs under the thorax.</li>
+    <li>Check symmetry by eye from directly above; correct it before the wings dry.</li>
+  </ol>
+  <p>
+    The single most common wing damage is caused by pinning through the membrane to hold it down. Pins go around the
+    wings, through the paper strips, into the board. If a wing has to be nudged, use a fine pin against the costal
+    vein or a strip of card, never a fingertip.
+  </p>
+
+  <h2>6. Dry and brace</h2>
+  <p>
+    Leave the specimen on the board in a dry, ventilated, dust-free place away from pests for the drying time in the
+    table. Large horned beetles and anything with long legs need bracing: cross two spare pins over the legs or
+    beside the abdomen so the specimen cannot rotate as the tissue shrinks. When it is dry, lift it off the board
+    and pin it into a tray — a Cornell drawer with unit trays if it is going into a collection, or a
+    <a href="/guides/riker-mount-vs-cornell-drawer/">Riker mount</a> if it is going on display.
+  </p>
+  <p>
+    Before it goes anywhere, add the data label. The conventions are in
+    <a href="/guides/locality-label-standards/">locality label standards</a>, and the
+    <a href="/tools/label-generator/">label generator</a> prints them at true millimetre scale.
+  </p>
+
+  <h2>What not to do</h2>
+  <ul>
+    <li>Do not relax a specimen twice. Each cycle loses setae, scales and sometimes a leg.</li>
+    <li>Do not put a relaxed specimen back in a sealed box with others to "finish later" — it will mould.</li>
+    <li>Do not handle Lepidoptera by the wings, even relaxed. Hold the pin or the thorax.</li>
+    <li>Do not dry on a radiator, under a lamp or with a hair dryer.</li>
+  </ul>
+</ContentPage>

@@ -1,0 +1,149 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'What causes verdigris on pinned beetles?',
+    a: 'A brass pin — an alloy of copper and zinc — in contact with fatty acids from the specimen, in air that holds more than about 55% relative humidity. The copper reacts to form green basic copper carbonate, the classic verdigris crust. Large scarabs and longhorns are the usual victims because they carry the most fat.',
+  },
+  {
+    q: 'Which pin material should I use instead?',
+    a: 'Stainless steel is the default: it does not contain copper, does not rust and is dimensionally stable for decades. Black enamel pins are also steel-cored, and their enamel coating adds another barrier; they are the better choice for very large, heavy beetles because the shaft is stiffer for the same diameter. Avoid brass and avoid plain (non-stainless) steel.',
+  },
+  {
+    q: 'Can I clean verdigris off a specimen?',
+    a: 'Mechanically, with a fine brush or a dampened cocktail stick, you can remove the crust from hard cuticle — but you will also remove the setae and often some cuticle with it, and the stain stays. On a hairy or scaled specimen the damage from cleaning is worse than the corrosion. Prevention is the only strategy that works.',
+  },
+  {
+    q: 'How do I degrease a beetle before pinning it?',
+    a: 'For a fresh or relaxed large beetle, soak it in acetone or ethyl acetate for 24 to 48 hours in a sealed vial, changing the solvent once if it discolours, then dry it thoroughly on absorbent paper before pinning. This pulls the fat out of the body, which removes the fuel for verdigris and stops the specimen staining its own label.',
+  },
+  {
+    q: 'Why is my label turning yellow or brown?',
+    a: 'Almost always grease wicking down the pin from the specimen. A degreased specimen plus an acid-free buffered label stops it. Once a label has yellowed, the writing is still legible but the paper is now brittle; add a second copy of the data rather than trying to clean it.',
+  },
+  {
+    q: 'Does low humidity stop corrosion completely?',
+    a: 'It slows it dramatically, but it is not a fix on its own. A brass pin in a greasy beetle at 45% relative humidity will still corrode over years. Combine stainless pins with humidity under 55% and you have a genuinely stable specimen.',
+  },
+];
+
+const materials = [
+  ['Brass', 'Copper + zinc alloy', 'Cheap, easy to find', 'Forms verdigris in contact with fats and humid air — do not use for long-term storage'],
+  ['Plain steel', 'Iron with a thin coating', 'Stiff, inexpensive', 'Rusts and leaves orange stains on labels and foam'],
+  ['Stainless steel', 'Steel with chromium', 'No copper, no rust, stable for decades', 'Slightly more expensive, marginally less stiff than enamel at the same gauge'],
+  ['Black enamel', 'Steel core, enamel coating', 'Stiff, easy to see against pale cuticle, extra barrier', 'Coating can chip if the pin is bent hard'],
+  ['Nylon / plastic', 'Polymer', 'No metal at all', 'Too flexible for anything but micro-insects and card points'],
+];
+---
+
+<ContentPage
+  routeId="guide-verdigris-and-pin-corrosion"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Why brass pins and fatty specimens produce green crust, which pin materials to use instead, and how to slow corrosion in a humid collection."
+>
+  <p>
+    Verdigris is the pale green crust that appears around the pin of an old beetle, spreading onto the elytra and
+    sometimes down onto the label. It is copper corrosion, it is irreversible, and in a typical collection it is
+    entirely preventable. The mechanism is worth understanding because every control follows from it.
+  </p>
+
+  <h2>The chemistry, briefly</h2>
+  <p>
+    Brass is an alloy of copper and zinc. Copper reacts with the free fatty acids present in dried insect tissue —
+    most abundantly in large scarabs, longhorns and cerambycids — to form copper soaps, which then react further
+    with carbon dioxide and water in the air to give basic copper carbonate: the green crust. The two fuels are
+    therefore the copper in the pin and the fat in the specimen; humidity is the catalyst that makes the reaction
+    run.
+  </p>
+  <p>
+    This is why the problem clusters. Old collections pinned on brass wire in the tropics are riddled with it; a
+    collection of small, lean Diptera pinned on brass is mostly fine; and a single large <em>Dynastes</em> pinned on
+    a brass pin in a damp drawer can go green within a decade.
+  </p>
+
+  <h2>Pin materials compared</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Material</th><th>What it is</th><th>Advantage</th><th>Drawback</th></tr>
+      </thead>
+      <tbody>
+        {
+          materials.map((row) => (
+            <tr>
+              <td><strong>{row[0]}</strong></td>
+              <td>{row[1]}</td>
+              <td>{row[2]}</td>
+              <td>{row[3]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    For anything intended to last, stainless steel is the answer, and black enamel is the answer for the heaviest
+    specimens, where stiffness matters more than the marginal cost. If you have a drawer of brass-pinned specimens
+    from before you knew this, the honest options are to re-pin the valuable ones onto stainless and accept that the
+    rest will slowly degrade.
+  </p>
+  <p>
+    Gauge matters too, and it is not the same question as material. Our
+    <a href="/tools/pin-size-calculator/">pin size calculator</a> gives the gauge and length for a given body length
+    and build, which is what stops a heavy beetle from rotating on a shaft that is too thin.
+  </p>
+
+  <h2>Degreasing before pinning</h2>
+  <p>
+    A large beetle carries enough fat that it will eventually bleed onto the card and the label, and that fat is the
+    fuel for verdigris. The standard treatment is a solvent soak before the specimen is finally pinned:
+  </p>
+  <ol>
+    <li>Relax the specimen first if it is already dry — see <a href="/guides/relaxing-and-pinning/">relaxing and pinning</a>.</li>
+    <li>Place it in a sealed vial of acetone or ethyl acetate for 24 to 48 hours.</li>
+    <li>Change the solvent once if it turns yellow, and top up so the specimen stays submerged.</li>
+    <li>Drain and blot on absorbent paper, then dry in moving air at room temperature for at least a day before pinning.</li>
+  </ol>
+  <p>
+    Do not do this with a specimen that has labels attached, and do not use it on anything with delicate scales or
+    setae — the solvent takes those too. For a butterfly, do not degrease at all; the fat load is low and the scales
+    are the specimen.
+  </p>
+
+  <h2>Humidity is the other half</h2>
+  <p>
+    Corrosion needs water. Keep the drawer between 40% and 50% relative humidity and the reaction slows to almost
+    nothing. That is the same band that stops mould and booklice, so the humidity control described in
+    <a href="/guides/pest-and-humidity-control/">pest and humidity control</a> does double duty here. A conditioned
+    silica bag in each drawer is cheap insurance, especially in coastal climates.
+  </p>
+
+  <h2>Other corrosion you will meet</h2>
+  <ul>
+    <li><strong>Rust</strong> from non-stainless steel pins shows as orange staining on the specimen and the label.
+      It is mechanical: replace the pin.</li>
+    <li><strong>White efflorescence</strong> on specimens stored in old wooden drawers is often acetic acid
+      off-gassing from the wood reacting with the specimen. Sealed drawers with painted interiors or glass-topped
+      Cornell drawers avoid it.</li>
+    <li><strong>Sticky or greasy patches</strong> on the card under a beetle are fat, not corrosion. Degrease the
+      specimen and replace the card.</li>
+    <li><strong>Green-stained foam</strong> in an old unit tray is verdigris that has wicked away from the pins —
+      the tray should be replaced, since it will keep transferring copper salts to new specimens.</li>
+  </ul>
+
+  <h2>A short checklist</h2>
+  <ol>
+    <li>Stainless or black enamel pins, never brass, for anything going into storage.</li>
+    <li>Degrease large beetles before final pinning.</li>
+    <li>Acid-free buffered labels, so a little grease does not make the paper brittle.</li>
+    <li>40–50% relative humidity, measured inside the drawer.</li>
+    <li>Replace, do not clean, a verdigris-stained unit tray.</li>
+  </ol>
+  <p>
+    If you are starting a collection from scratch, these choices cost almost nothing at the time and cannot be
+    retrofitted later. Pin gauge, material and drawer humidity are the three decisions that determine whether a
+    specimen is still usable in fifty years.
+  </p>
+</ContentPage>

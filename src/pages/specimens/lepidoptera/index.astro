@@ -1,0 +1,146 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import FigureMorpho from '../../../components/FigureMorpho.astro';
+
+const faq = [
+  {
+    q: 'How is wingspan measured?',
+    a: 'With the specimen set, from the apex of the left forewing to the apex of the right forewing, across the body. That is the standard for butterflies and moths and it is what a published range refers to. Measuring from wing base to apex, or with the wings folded, gives a different and not comparable number.',
+  },
+  {
+    q: 'What pin gauge does a butterfly take?',
+    a: 'A #0 for a body under about 9 mm, a #1 for 9–15 mm, a #2 for the typical medium butterfly at 15–24 mm, a #3 for large nymphalids, Morphos and papilionids at 24–34 mm, and a #4 for the very large saturniids above that — which is as thick as the calculator goes for Lepidoptera, because a heavier shaft tears the thorax. The pin goes through the centre of the thorax, just right of the midline.',
+  },
+  {
+    q: 'Why does the blue on a Morpho fade?',
+    a: 'It is structural colour — light interference from microscopic ridges on the scales, not a pigment. Handling the wing surface, grease from fingers, and repeated relaxing all disturb the scale layer and the colour dulls. Handle by the wing base with forceps, or by the pin, and never touch the dorsal surface.',
+  },
+  {
+    q: 'How should Lepidoptera be stored?',
+    a: 'In a Cornell drawer with unit trays, or a Schmitt box, at 40–50% relative humidity. Lepidoptera are low pest risk compared with beetles because there is little fat, but they are the first thing damaged by mould if the humidity rises, and their wings warp above about 60%.',
+  },
+  {
+    q: 'Do butterfly specimens need degreasing?',
+    a: 'No. The fat load is low and the solvents that remove it also remove the scales. Degreasing is a Coleoptera procedure.',
+  },
+];
+
+const groups = [
+  ['Papilionidae', 'Swallowtails and birdwings', '60–200 mm', 'Birdwings (Ornithoptera, Trogo­noptera, Troides) are CITES Appendix II; three Papilio species are Appendix I'],
+  ['Nymphalidae', 'Brush-footed butterflies, including Morpho', '30–150 mm', 'Not listed; the group most farmed for butterfly houses'],
+  ['Saturniidae', 'Giant silk moths', '60–250 mm', 'Not listed; Attacus atlas is the largest commonly traded species'],
+  ['Sphingidae', 'Hawk moths', '40–130 mm', 'Not listed; Acherontia (death\u2019s-head) is popular in framing'],
+  ['Lycaenidae', 'Blues, coppers, hairstreaks', '15–40 mm', 'Small bodies — #0 or #1 pins, or card points for the smallest'],
+  ['Pieridae', 'Whites and sulphurs', '35–70 mm', 'Not listed; common in bulk framing stock'],
+];
+---
+
+<ContentPage
+  routeId="specimens-lepidoptera"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Morphology, wingspan ranges, spreading and storage practice, and labelling for butterflies and moths — with the families that carry the trade and their CITES status."
+>
+  <div class="tool-layout">
+    <div>
+      <p>
+        Lepidoptera are the order most people mean when they say "insect collection". They are also the order where
+        the specimen's value is concentrated in the wing surface: get the setting right and the colour and pattern
+        are intact, get it wrong and the specimen is a torn silhouette.
+      </p>
+
+      <h2>Morphology that matters on a specimen</h2>
+      <p>
+        A pinned Lepidoptera is read from the dorsal surface, with the wings spread. The characters that identify a
+        species are the wing venation, the pattern of the dorsal and ventral surfaces, the shape of the forewing
+        apex and the presence or absence of tails on the hindwing. Body characters — the antennae (clubbed in
+        butterflies, feathery or thread-like in moths), the palps, the legs — are secondary but are often what
+        separates a specimen from a lookalike when the wing pattern is worn.
+      </p>
+      <p>
+        Colour in this order comes from two very different sources. Pigment colour (browns, blacks, yellows) is
+        chemical and stable. Structural colour — the blue of <em>Morpho</em>, the green of some swallowtails — is
+        produced by microscopic ridges on the scales and is destroyed by abrasion, grease and handling. That is why
+        a <em>Morpho</em> must be held by the wing base or the pin, and why its dorsal surface is never touched.
+      </p>
+    </div>
+    <div>
+      <FigureMorpho>
+        Drawn illustration, not a photograph — spread Lepidoptera on a pin: forewings set perpendicular to the
+        body axis, hindwings tucked beneath the forewing anal margin, pin through the thorax, data label below.
+      </FigureMorpho>
+    </div>
+  </div>
+
+  <h2>Wingspan and scale</h2>
+  <p>
+    Wingspan is measured with the specimen spread, from the apex of the left forewing to the apex of the right
+    forewing across the body. Published ranges assume that measurement. The order runs from about 15 mm in the
+    smallest lycaenids to 250 mm and more in <em>Attacus</em> and the largest saturniids, with the commercial trade
+    concentrated between 60 and 150 mm.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Family</th><th>Group</th><th class="num">Typical wingspan</th><th>CITES status of the trade</th></tr>
+      </thead>
+      <tbody>
+        {
+          groups.map((row) => (
+            <tr>
+              <td><strong>{row[0]}</strong></td>
+              <td>{row[1]}</td>
+              <td class="num">{row[2]}</td>
+              <td>{row[3]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Setting: the three numbers that matter</h2>
+  <p>
+    Pin gauge follows the body, not the wingspan. A 30 mm <em>Morpho</em> body takes a #3 (0.45 mm); a 22 mm
+    nymphalid body takes a #2 (0.40 mm); a 12 mm lycaenid takes a #1 (0.30 mm). The
+    <a href="/tools/pin-size-calculator/">pin size calculator</a> gives the gauge, length and spreading-board slot
+    for a given body length and wingspan.
+  </p>
+  <p>
+    The spreading-board groove is about one tenth of the wingspan, rounded to the nearest millimetre: 7 mm for a
+    70 mm butterfly, 13 mm for a <em>Morpho</em>, 22 mm for an <em>Attacus</em>. The wing bases must sit level with
+    the board surface. Wings are held with tracing paper strips pinned <em>around</em> them, never through them, and
+    the full procedure is in <a href="/guides/relaxing-and-pinning/">relaxing and pinning</a>.
+  </p>
+
+  <h2>Storage and care</h2>
+  <ul>
+    <li><strong>Humidity 40–50%.</strong> Above 60% mould and warping; below 35% the wings become brittle.</li>
+    <li><strong>Low pest risk, high handling risk.</strong> Dermestids prefer fat, so a drawer of Lepidoptera is not their first choice — but if they get in, the abdomen goes first.</li>
+    <li><strong>Unit trays in a drawer</strong> beat a display mount for anything you intend to study. A
+      <a href="/guides/riker-mount-vs-cornell-drawer/">Riker mount</a> presses on the wings with cotton batting.</li>
+    <li><strong>Never relax twice.</strong> Each humid cycle loses scales.</li>
+  </ul>
+
+  <h2>Labelling</h2>
+  <p>
+    Lepidoptera get the same two labels as everything else: a locality label and a determination label, stacked
+    below the specimen, with the catalog number at the bottom. Because the wings are large, the label can sit well
+    clear of them — leave 8 to 10 mm between the body and the top label. Five point type is the usual choice for
+    locality, 4 to 5 point for the determination line. The conventions are in
+    <a href="/guides/locality-label-standards/">locality label standards</a> and
+    <a href="/guides/determination-labels/">determination labels</a>, and the
+    <a href="/tools/label-generator/">label generator</a> prints them at true millimetre scale.
+  </p>
+
+  <h2>Featured species</h2>
+  <p>
+    <a href="/specimens/morpho-menelaus/">Morpho menelaus</a> — the Menelaus blue morpho: 120–150 mm wingspan,
+    structural blue, not CITES listed, #3 pin.
+  </p>
+  <p>
+    For beetles, see <a href="/specimens/coleoptera/">Coleoptera</a>, and for the catalogue index,
+    <a href="/specimens/">the specimen catalogue</a>.
+  </p>
+</ContentPage>

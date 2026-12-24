@@ -1,0 +1,140 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'What is the minimum a locality label must carry?',
+    a: 'Country, a sub-national unit (province, state, region), a precise locality, coordinates, elevation with its unit, the collection date, the collector and the collecting method or habitat. If any one of those is missing, the record is weaker than it needs to be — and a specimen without a country is essentially worthless to science.',
+  },
+  {
+    q: 'What font size should specimen labels be?',
+    a: 'Between 4 and 6 points. Six point is the usual choice for a drawer label that will be read by eye, 5 point is the museum workhorse, and 4 to 4.5 point is for micro-labels where space on the pin is tight. Below 4 point the ink starts to fill in on ordinary printers and the label becomes unreadable under a hand lens.',
+  },
+  {
+    q: 'Is it better to write dates as 12.vii.2024 or 12 July 2024?',
+    a: 'Either is acceptable as long as it cannot be misread. The roman-numeral form 12.vii.2024 is standard in European and museum practice and is compact; the spelled form 12 July 2024 is unambiguous anywhere and is the safer choice if the label may be read by non-specialists. Never use a purely numeric form such as 12/07/2024 — it means two different days depending on the country.',
+  },
+  {
+    q: 'Which elevation unit should I use?',
+    a: 'Metres, written with the unit, for example 1500 m. Feet are still used in parts of North America, but if you use them the label must say ft — an unlabelled number could be either. If your GPS reads elevation to the nearest metre, do not invent decimals.',
+  },
+  {
+    q: 'Should the label have a border?',
+    a: 'A hairline rule of about 0.25 pt is the most you should use, and no border at all is common. A thick border wastes the limited space on a small label, bleeds ink on cheap printers and can print unevenly. The label needs to be legible, not decorated.',
+  },
+  {
+    q: 'Where on the pin does the label go?',
+    a: 'Below the specimen, with the locality label nearest the specimen, then the determination label, then the catalog or voucher number lowest down. Leave 5 to 8 mm between the specimen and the top label so the specimen can be handled without touching the labels.',
+  },
+];
+
+const sample = `CHINA: Yunnan Prov., Baoshan Pref.
+Gaoligong Shan, Nankang valley, 1500 m
+24°57'04.3"N, 98°45'00.0"E  12.vii.2024
+leg. Li Wei — beating, shrub layer`;
+---
+
+<ContentPage
+  routeId="guide-locality-label-standards"
+  faq={faq}
+  updated="2026-12-24"
+  lead="What a collection data label has to contain, how big it should be, how to write the date and elevation, and the mistakes that quietly destroy a specimen's scientific value."
+>
+  <p>
+    A pinned insect is a physical object; a labelled insect is a scientific record. Everything that makes the
+    specimen useful in fifty years — where it came from, when, and who collected it — exists only on the label
+    underneath it. This page sets out the conventions that museum collections follow, so that a label you print at
+    your desk is as usable as one from a national collection.
+  </p>
+
+  <h2>The nine things a data label carries</h2>
+  <ol>
+    <li><strong>Country</strong>, spelled out and in capitals by convention.</li>
+    <li><strong>Sub-national unit</strong>: province, state, prefecture or region.</li>
+    <li><strong>Precise locality</strong>: the valley, ridge, village, reserve or road junction, in words.</li>
+    <li><strong>Coordinates</strong>: decimal degrees to four places, or degrees-minutes-seconds to a tenth of a second.</li>
+    <li><strong>Elevation</strong> with its unit — <code>1500 m</code>.</li>
+    <li><strong>Date</strong> of collection.</li>
+    <li><strong>Collector</strong>, conventionally introduced by <code>leg.</code> (from <em>legit</em>).</li>
+    <li><strong>Method or habitat</strong>: beating, light trap, malaise trap, at light, on <em>Quercus</em>, leaf litter.</li>
+    <li><strong>Collection code or voucher number</strong> if the specimen belongs to a numbered series.</li>
+  </ol>
+
+  <h2>Worked example</h2>
+  <figure>
+    <div class="callout">
+      <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.85rem;line-height:1.7">
+        {sample.split('\n').map((line) => <>{line}<br /></>)}
+      </p>
+    </div>
+    <figcaption>
+      A four-line data label at 5 pt: about 24 mm wide and 8 mm high. Coordinates and date share a line to save
+      vertical space on the pin.
+    </figcaption>
+  </figure>
+
+  <h2>Size, type size and border weight</h2>
+  <p>
+    The physical label is usually between 10 and 30 mm wide and 5 to 10 mm high, sized to the specimen rather than
+    the drawer. Type goes in the 4–6 pt range: 6 pt for a drawer label read by eye, 5 pt as the standard, 4–4.5 pt
+    only where space is genuinely tight. Below 4 pt, ordinary office printers start to close up the counters of
+    letters like <em>e</em> and <em>a</em>, and the label stops being readable under a hand lens.
+  </p>
+  <p>
+    Borders should be a hairline — around 0.25 pt — or omitted entirely. A heavy rule eats space you need for data,
+    bleeds on inkjet printers and is one more thing that can go wrong when the label is trimmed. What matters is
+    contrast and clean type, not decoration.
+  </p>
+  <p>
+    Print on acid-free, buffered paper (100% cotton or a museum-grade buffered stock) and use a laser printer or
+    pigment-based archival ink. Dye-based inkjet ink fades and can run when the drawer humidity rises; a
+    carbon-based toner line is stable for decades.
+  </p>
+
+  <h2>Dates: three formats that cannot be misread</h2>
+  <ul>
+    <li><strong>Roman month</strong>: <code>12.vii.2024</code> — compact, standard in museum and European practice.</li>
+    <li><strong>Spelled month</strong>: <code>12 July 2024</code> — unambiguous anywhere, slightly longer.</li>
+    <li><strong>ISO</strong>: <code>2024-07-12</code> — best if the label data will be transcribed into a database.</li>
+  </ul>
+  <p>
+    Avoid <code>12/07/2024</code>. It is 12 July in Britain and 7 December in the United States, and a label with a
+    date that might be off by five months is worse than a label with no date at all. If a range of dates is
+    involved, write both out.
+  </p>
+
+  <h2>Elevation: metres, with the unit</h2>
+  <p>
+    Write <code>1500 m</code>, not <code>1500</code>. Feet are still common in North American collections, so if
+    you use them the label must say <code>ft</code>. Do not add decimal places your instrument cannot support: a
+    handheld GPS that resolves elevation to ±10 m does not justify <code>1500.4 m</code>. If you have a range, for
+    example from a valley bottom to a ridge, write <code>1200–1600 m</code>.
+  </p>
+
+  <h2>Coordinates and their precision</h2>
+  <p>
+    Four decimal places is about 11 m on the ground and matches a tenth of a second in DMS; that is the honest
+    precision for a handheld GPS or a phone. Include a hemisphere letter or a minus sign, never both. Our
+    <a href="/tools/coordinates-converter/">coordinates converter</a> handles the two directions and normalises the
+    output to the trailing-hemisphere form used above.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Writing on the label after it is on the pin.</strong> You will snap the pin or write on the specimen. Print a second label instead.</li>
+    <li><strong>Abbreviating the country</strong> to two letters. "CN" is China in ISO 3166 and Cameroon in the old internet domain sense; spell it out.</li>
+    <li><strong>Copying the GPS elevation into the locality line.</strong> Keep locality and elevation separate so the locality can be searched.</li>
+    <li><strong>Using a habitat name as the locality.</strong> "Rainforest" is not a locality. The valley, village or reserve is.</li>
+    <li><strong>Forgetting the method.</strong> "light trap" versus "beating" changes what the record means for future sampling comparisons.</li>
+    <li><strong>Ballpoint pen.</strong> Oil-based ballpoint ink is stable but the pressure embosses the paper, and cheap pens fade. Use a pigment liner or print.</li>
+  </ul>
+
+  <h2>Print them properly</h2>
+  <p>
+    The <a href="/tools/label-generator/">specimen label generator</a> lays out locality, determination and catalog
+    number labels at true millimetre scale on A4 or Letter, with a 4–10 pt type ladder, roman or spelled dates, and
+    vector PDF output that prints at exactly the size you set. If you are writing a determination label as well,
+    the conventions for that are in <a href="/guides/determination-labels/">determination labels</a>, and the
+    vocabulary used here is defined in the <a href="/resources/glossary/">glossary</a>.
+  </p>
+</ContentPage>

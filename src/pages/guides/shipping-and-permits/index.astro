@@ -1,0 +1,151 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'Do dried insect specimens need a CITES permit?',
+    a: 'Only if the taxon is listed on Appendix I, II or III. Dried specimens, set specimens and framed displays are treated the same as live animals under the convention, so a listed butterfly in a frame still needs the paperwork. Check the taxon before you buy or ship — our CITES checker covers the taxa that come up most often, and the official checklist is the final word.',
+  },
+  {
+    q: 'What paperwork travels with a CITES Appendix II shipment?',
+    a: 'A valid export permit issued by the management authority of the exporting country, and — in the EU and most other importing jurisdictions — a prior import permit or an import notification. The permit numbers must appear on the commercial invoice, and the scientific names on the invoice must match the permit exactly.',
+  },
+  {
+    q: 'Is captive-bred stock exempt?',
+    a: 'No. Captive-breeding does not remove a CITES listing. For Appendix I species bred in captivity for commercial purposes there is a separate certificate regime, but the specimen is still regulated. For Appendix II, the export permit is required whether the specimen was wild-collected or bred.',
+  },
+  {
+    q: 'How should specimens be packed?',
+    a: 'Each specimen in its own glassine envelope or card tray, in a rigid foam-lined box, with nothing touching a wing or a horn, and the box double-cartoned with at least 2 cm of cushioning on every side. Add conditioned silica gel in a sealed bag so the box does not swing in humidity, and mark the outside clearly as fragile dried biological specimens.',
+  },
+  {
+    q: 'Are dried insects dangerous goods?',
+    a: 'No. Dead, dried, non-infectious biological specimens are not dangerous goods for air transport and do not need a shipper\u2019s declaration. Live insects and plant material are a different matter and often need permits from the agriculture department of the destination country.',
+  },
+  {
+    q: 'What HS code is used for dried insects?',
+    a: 'Dried natural history specimens are commonly declared under heading 9705, collections and collectors\u2019 pieces of zoological interest. Some shippers use a different code depending on the destination. Confirm the classification with your carrier or customs broker before the first shipment rather than after.',
+  },
+];
+
+const steps = [
+  ['1', 'Identify the taxon', 'Get the scientific name right — genus and species. The permit and the invoice must both use it.'],
+  ['2', 'Check CITES status', 'Look the taxon up against the current appendices. Listed taxa need an export permit from the origin country, and usually an import permit too.'],
+  ['3', 'Check national rules', 'Range-state export rules, EU directives, US Fish and Wildlife import rules and your carrier\u2019s own restrictions all apply on top of CITES.'],
+  ['4', 'Get the permits first', 'Never ship against a promise of paperwork. The permit numbers go on the invoice before the box is sealed.'],
+  ['5', 'Pack and declare', 'Rigid box, individual envelopes, silica, accurate declaration with scientific names, quantities, origin and permit numbers.'],
+  ['6', 'Keep the file', 'Retain copies of the invoice, permits, airway bill and any captive-bred declaration. Buyers and authorities ask for them years later.'],
+];
+---
+
+<ContentPage
+  routeId="guide-shipping-and-permits"
+  faq={faq}
+  updated="2026-12-24"
+  lead="How to pack, declare and document dried insect specimens for international post — and when a permit is actually required."
+>
+  <div class="callout is-stop">
+    <p>
+      <strong>This is general information, not legal advice.</strong> Wildlife trade rules change, and they differ
+      by country and by carrier. Before you ship anything, confirm the requirement with the management authority in
+      the exporting country, the authority in the importing country, and your carrier. See our
+      <a href="/legal/disclaimer/">disclaimer</a>.
+    </p>
+  </div>
+
+  <p>
+    Most shipments of dried insects are routine: correctly packed, honestly declared and paperwork-free because the
+    taxa are not listed. The problems come from a small number of situations — a listed species shipped as if it
+    were not, a declaration that says "gift" instead of what is in the box, or a parcel packed so that a pinned
+    specimen arrives in pieces. This guide covers both halves: the physical shipment and the compliance side.
+  </p>
+
+  <h2>The compliance sequence</h2>
+  <ol class="steps">
+    {
+      steps.map((step) => (
+        <li>
+          <span>{step[0]}</span>
+          <h4>{step[1]}</h4>
+          <p>{step[2]}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2>When a permit is required</h2>
+  <p>
+    CITES regulates international trade in listed species. For insects, the listed taxa are a short list and are
+    almost all swallowtail butterflies plus one rhinoceros beetle and one stag-beetle genus. Appendix I species
+    (<em>Ornithoptera alexandrae</em>, <em>Papilio chikae</em>, <em>Papilio homerus</em>) cannot be traded
+    commercially at all. Appendix II species — the birdwing genera <em>Ornithoptera</em>, <em>Trogonoptera</em> and
+    <em>Troides</em>, plus <em>Bhutanitis</em>, <em>Teinopalpus</em>, <em>Parnassius apollo</em>,
+    <em>Papilio hospiton</em> and <em>Dynastes satanas</em> — need an export permit from the country of origin for
+    every shipment. Appendix III (<em>Colophon</em> from South Africa) needs a South African export permit for
+    export from South Africa and a certificate of origin for re-export elsewhere.
+  </p>
+  <p>
+    Two details catch people out. First, the EU is stricter than the convention minimum and requires an import
+    permit for Appendix II specimens as well, so an origin export permit alone is not enough for a parcel entering
+    the EU. Second, the United States requires imports and exports of wildlife to go through designated ports with
+    Fish and Wildlife Service declarations. Neither of those is visible in the CITES appendices themselves.
+  </p>
+  <p>
+    Use the <a href="/tools/cites-checker/">CITES checker</a> to see whether a taxon is listed and on which
+    appendix, then confirm with the authority — the checker is a curated snapshot, not the official checklist.
+  </p>
+
+  <h2>What "not listed" still does not allow</h2>
+  <p>
+    A non-listed species still has to leave its country of origin legally. Range states restrict wild collection and
+    export of many unlisted species, and the EU Habitats Directive protects species such as <em>Lucanus cervus</em>
+    that appear nowhere in the appendices. Some destinations — Australia and New Zealand in particular — treat any
+    dried biological material as a biosecurity matter and may inspect, treat or destroy it. "Not CITES listed" is one
+    answer to one question.
+  </p>
+
+  <h2>Packing a shipment that survives</h2>
+  <p>
+    Specimens break in transit for predictable reasons: pins bend, horns snap at the base, and wings crack where
+    they were pressing against a neighbour. Pack against all three.
+  </p>
+  <ul>
+    <li>Put each specimen in its own glassine envelope or a small card tray with foam. Nothing should touch anything else.</li>
+    <li>For pinned specimens, cut a block of plastazote or foam to the depth of the pins and push the pins into it so the specimen cannot slide.</li>
+    <li>Double-box: an inner rigid box, at least 2 cm of cushioning on every face, then an outer carton.</li>
+    <li>Include a sealed bag of silica gel conditioned to about 45% relative humidity. A parcel that crosses a climate zone will otherwise arrive damp.</li>
+    <li>Mark the outside: "Fragile — dried biological specimens, non-hazardous, not for resale as food". Do not write "scientific specimens" alone; it invites inspection with no context.</li>
+  </ul>
+  <p>
+    Never ship a specimen that is not fully dry. A beetle that is still slightly soft will arrive with mould growing
+    on it, and a butterfly that was not set will arrive with its wings folded.
+  </p>
+
+  <h2>The commercial invoice and the declaration</h2>
+  <p>
+    The invoice is the document customs reads. It needs the scientific name of each taxon, the quantity, the country
+    of origin, the value, the HS code and — where applicable — the CITES permit numbers. Add "captive-bred" or
+    "wild-collected" as a factual statement, not as a marketing claim, and keep it consistent with whatever your
+    supplier told you. A declaration that does not match the contents is the fastest way to have a parcel held, and
+    the second-fastest way to lose it.
+  </p>
+
+  <h2>Choosing a carrier</h2>
+  <p>
+    Carriers vary in what they will accept. Express couriers generally take dried biological specimens with proper
+    documentation and refuse anything that looks like food or medicine; postal operators vary by country and often
+    exclude "animal products" in their terms even when the law would allow the shipment. Ask the carrier before you
+    buy the label, and keep the answer — if a parcel is refused, it is refused at your cost.
+  </p>
+
+  <h2>After it arrives</h2>
+  <p>
+    Quarantine the parcel: freeze it for 72 hours at −20 °C before it joins a collection, in case it brought
+    dermestids with it. The procedure is in
+    <a href="/guides/pest-and-humidity-control/">pest and humidity control</a>. File the invoice and permits with
+    the specimen record, and add a data label that reflects the actual collecting locality — not the address you
+    bought it from. The conventions for that label are in
+    <a href="/guides/locality-label-standards/">locality label standards</a>, and the terms used here are defined
+    in the <a href="/resources/glossary/">glossary</a>.
+  </p>
+</ContentPage>

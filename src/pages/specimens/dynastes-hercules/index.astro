@@ -1,0 +1,229 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import archive from '../../../../data/specimen-archive.json';
+import FigureDynastes from '../../../components/FigureDynastes.astro';
+import { getRoute, site } from '../../../lib/routes';
+
+const route = getRoute('species-dynastes-hercules');
+
+interface ArchiveItem {
+  id: string;
+  slug: string;
+  commonName: string;
+  scientificName: string;
+  summary: string;
+  morphology: {
+    bodyLengthMm?: { min: number; max: number };
+    diagnosticFeatures: string[];
+    notes?: string;
+  };
+  conservation: { citesAppendix: string; iucnStatus: string; sourcingNote: string };
+  citesRefId?: string;
+  curationNotes: { storage: string; handling: string; pestRisk: string; notes: string };
+  labelPreset: {
+    template: string;
+    fontSizePt: number;
+    pageSize: string;
+    columns: number;
+    marginMm: number;
+    gapMm: number;
+    romanMonth: boolean;
+    coordFormat: string;
+    collectionCode: string;
+  };
+}
+
+const item = (archive.items as unknown as ArchiveItem[]).find((i) => i.id === 'dynastes-hercules')!;
+
+const jsonLd = {
+  '@type': 'Taxon',
+  '@id': `${site.baseUrl}${route.slug}#main`,
+  name: 'Dynastes hercules',
+  scientificName: item.scientificName,
+  taxonRank: 'species',
+  description: route.description,
+  url: `${site.baseUrl}${route.slug}`,
+  parentTaxon: { '@type': 'Taxon', name: 'Dynastes', taxonRank: 'genus' },
+  isPartOf: { '@type': 'WebSite', name: site.brand, url: `${site.baseUrl}/` },
+};
+
+const faq = [
+  {
+    q: 'Is Dynastes hercules CITES listed?',
+    a: 'No. Dynastes hercules is not on CITES Appendix I, II or III. Its congener Dynastes satanas, from Bolivia, is Appendix II — which is why a genus-level search for Dynastes cannot be answered with a single yes or no.',
+  },
+  {
+    q: 'What pin gauge does a Hercules beetle need?',
+    a: 'A #5, 0.60 mm, in black enamel or stainless steel, 40 mm long, through the right elytron in the anterior third — that is what the pin size calculator returns for a 60 mm stout body. A #4 (0.55 mm) is enough for females and minor males around 40–50 mm. A thinner shaft lets the specimen rotate while it dries and the horn then dries at the wrong angle.',
+  },
+  {
+    q: 'Why must the specimen be degreased?',
+    a: 'Large scarabs carry fat that bleeds out over months, yellowing the label, staining the card and fuelling verdigris on a brass pin. Soak a fresh or relaxed specimen in acetone or ethyl acetate for 24–48 hours, change the solvent if it discolours, then dry it in moving air for at least a day before pinning.',
+  },
+  {
+    q: 'How long is a Hercules beetle?',
+    a: 'Males with full horns commonly reach 130–170 mm from the tip of the thoracic horn to the tip of the abdomen, and 50–80 mm is typical for smaller males and females. Published lengths differ on whether horns are included, so state your method on the record.',
+  },
+  {
+    q: 'Why did the elytra change colour in the drawer?',
+    a: 'The olive-yellow elytra of Dynastes hercules darken in humid air and lighten again when dry. It is a physical change in the elytral layers, not mould and not damage. Keep the drawer at 40–50% relative humidity and it will stay stable.',
+  },
+];
+---
+
+<ContentPage
+  routeId="species-dynastes-hercules"
+  variant="wide"
+  jsonLd={jsonLd}
+  faq={faq}
+  updated="2026-12-24"
+  lead="Taxonomy, body length range, horn morphology, conservation status, pin gauge, grease and verdigris risk, and a label preset for the Hercules beetle."
+>
+  <div class="tool-layout">
+    <div>
+      <p>{item.summary}</p>
+
+      <h2>Taxonomy</h2>
+      <p class="wrap-anywhere">
+        Animalia › Arthropoda › Insecta › Coleoptera › Scarabaeidae › <em>Dynastes</em> ›
+        <em>Dynastes hercules</em> (Linnaeus, 1758)
+      </p>
+      <div class="kv">
+        <div><span>Scientific name</span><span><em>Dynastes hercules</em> (Linnaeus, 1758)</span></div>
+        <div><span>Common name</span><span>{item.commonName}</span></div>
+        <div><span>Order</span><span>Coleoptera</span></div>
+        <div><span>Family</span><span>Scarabaeidae</span></div>
+        <div><span>Genus</span><span><em>Dynastes</em></span></div>
+        <div><span>Author</span><span>Linnaeus, 1758 (parentheses — originally described in <em>Scarabaeus</em>)</span></div>
+      </div>
+      <p>
+        The parenthesis rule again: Linnaeus described it as <em>Scarabaeus hercules</em>, so the author is
+        parenthesised now that the species sits in <em>Dynastes</em>. See
+        <a href="/guides/iczn-nomenclature-basics/">ICZN nomenclature basics</a> for the general rule.
+      </p>
+    </div>
+    <div>
+      <FigureDynastes>
+        Drawn illustration, not a photograph — male <em>Dynastes hercules</em> in dorsal view: thoracic and
+        cephalic horns, olive-yellow elytra, #5 pin through the right elytron (viewer’s left), data label below.
+      </FigureDynastes>
+      <div class="callout">
+        <p>
+          <strong>Image licensing.</strong> No photograph is published on this page. We have not verified a
+          public-domain or CC0 photograph of this species that we could attribute correctly, so the figure is a CSS
+          illustration drawn for the site rather than a borrowed image. See our
+          <a href="/legal/disclaimer/">disclaimer</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Size range</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Measurement</th><th class="num">Range</th><th>How it is measured</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Total length (male, with horns)</td>
+          <td class="num">{item.morphology.bodyLengthMm!.min}–{item.morphology.bodyLengthMm!.max} mm</td>
+          <td>Tip of the thoracic horn to the tip of the abdomen</td>
+        </tr>
+        <tr>
+          <td>Body length (female or minor male)</td>
+          <td class="num">40–60 mm</td>
+          <td>Front of head to tip of abdomen, horns excluded</td>
+        </tr>
+        <tr>
+          <td>Typical commercial male</td>
+          <td class="num">110–140 mm</td>
+          <td>Tip of thoracic horn to abdomen tip</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>{item.morphology.notes}</p>
+
+  <h2>Diagnostic features</h2>
+  <ul>
+    {item.morphology.diagnosticFeatures.map((f) => <li>{f}</li>)}
+  </ul>
+  <p>
+    Horns are sexually dimorphic: males carry the long thoracic horn and the cephalic horn, females are hornless
+    and duller. A hornless specimen is not a different species, and a male with short horns is not necessarily a
+    different subspecies.
+  </p>
+
+  <h2>Pin gauge and setting</h2>
+  <div class="kv">
+    <div><span>Recommended gauge</span><span>#5 — 0.60 mm shaft, 40 mm long (a #4 is enough for females and minor males at 40–50 mm)</span></div>
+    <div><span>Material</span><span>Black enamel or stainless steel</span></div>
+    <div><span>Pin position</span><span>Right elytron, anterior third, exiting between the middle and hind legs</span></div>
+    <div><span>Bracing</span><span>Crossed pins over the legs and beside the abdomen — mandatory above 30 mm</span></div>
+    <div><span>Drying time</span><span>14–21 days</span></div>
+  </div>
+  <p>
+    Check it in the <a href="/tools/pin-size-calculator/">pin size calculator</a>: body length 60 mm, build stout,
+    order group other. The sequence for relaxing, pinning and drying is in
+    <a href="/guides/relaxing-and-pinning/">relaxing and pinning</a>.
+  </p>
+
+  <h2>Conservation and sourcing</h2>
+  <div class="kv">
+    <div><span>CITES appendix</span><span>{item.conservation.citesAppendix}</span></div>
+    <div><span>IUCN status</span><span>{item.conservation.iucnStatus}</span></div>
+    <div><span>Sourcing note</span><span>{item.conservation.sourcingNote}</span></div>
+  </div>
+  <div class="callout is-warn">
+    <p>
+      <strong>Do not confuse it with <em>Dynastes satanas</em>.</strong> <em>D. hercules</em> is not listed, but
+      <em>D. satanas</em> (Bolivia) is CITES Appendix II and needs permits. A genus-level search cannot tell the two
+      apart — check the species in the <a href="/tools/cites-checker/">CITES checker</a>.
+    </p>
+  </div>
+
+  <h2>Care: grease and verdigris</h2>
+  <div class="kv">
+    <div><span>Storage</span><span>{item.curationNotes.storage}</span></div>
+    <div><span>Handling</span><span>{item.curationNotes.handling}</span></div>
+    <div><span>Pest risk</span><span>{item.curationNotes.pestRisk}</span></div>
+    <div><span>Notes</span><span>{item.curationNotes.notes}</span></div>
+  </div>
+  <p>
+    Grease risk is high. Degrease the specimen before final pinning — 24–48 hours in a sealed vial of acetone or
+    ethyl acetate, then a day of drying in moving air. Use stainless or black enamel pins, never brass: the fat load
+    plus a copper alloy plus humid air is exactly the combination that produces verdigris. The mechanism and the
+    materials comparison are in <a href="/guides/verdigris-and-pin-corrosion/">verdigris and pin corrosion</a>.
+  </p>
+  <p>
+    Hold the specimen by the body, never by the horns — a dried horn snaps at the base and cannot be repaired.
+  </p>
+
+  <h2>Label preset</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Setting</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Label template</td><td>Determination label, with locality label above</td></tr>
+        <tr><td>Type size</td><td class="num">{item.labelPreset.fontSizePt} pt</td></tr>
+        <tr><td>Page size</td><td>{item.labelPreset.pageSize === 'letter' ? 'Letter' : 'A4'}</td></tr>
+        <tr><td>Columns</td><td class="num">{item.labelPreset.columns}</td></tr>
+        <tr><td>Page margin</td><td class="num">{item.labelPreset.marginMm} mm</td></tr>
+        <tr><td>Label gap</td><td class="num">{item.labelPreset.gapMm} mm</td></tr>
+        <tr><td>Month format</td><td>{item.labelPreset.romanMonth ? 'Roman numerals (12.vii.2024)' : 'Spelled month'}</td></tr>
+        <tr><td>Coordinate format</td><td>{item.labelPreset.coordFormat === 'dms' ? 'Degrees-minutes-seconds' : 'Decimal degrees'}</td></tr>
+        <tr><td>Collection code</td><td>{item.labelPreset.collectionCode}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <p>
+      <strong>Prefill note:</strong> the <a href="/tools/label-generator/">label generator</a> does not yet read
+      these values from the URL, so copy them into the form manually for now. URL prefill from these presets is
+      planned; the preset values above are the ones to use.
+    </p>
+  </div>
+</ContentPage>

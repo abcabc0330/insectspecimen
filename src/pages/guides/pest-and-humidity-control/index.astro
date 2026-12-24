@@ -1,0 +1,147 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+
+const faq = [
+  {
+    q: 'What humidity should an insect collection be kept at?',
+    a: 'Between 40% and 50% relative humidity. Above about 60% mould and booklice become active and pins start to corrode; below about 35% paper labels curl, pinned joints become brittle and static makes loose specimens jump. A cheap hygrometer in the drawer is the single most useful piece of equipment in the room.',
+  },
+  {
+    q: 'How long do I freeze specimens to kill dermestids?',
+    a: 'At least 72 hours at −20 °C, sealed in a double bag so that condensation forms on the bag and not on the specimen. Thaw it still sealed for 24 hours before opening. That kills eggs, larvae, pupae and adults of dermestid beetles and most other insect pests.',
+  },
+  {
+    q: 'Are mothballs still recommended?',
+    a: 'No. Naphthalene and paradichlorobenzene are health hazards, they smell, they are restricted or banned in several jurisdictions, and they do not reach the sealed corners of a drawer reliably. Freezing plus a sealed drawer plus low humidity does the same job without the chemistry.',
+  },
+  {
+    q: 'How do I know if dermestids have got into a drawer?',
+    a: 'Look for frass — fine brown dust under the specimens — plus shed larval skins, bristly larvae about 3–5 mm long, and adults that look like tiny mottled brown beetles. Damage shows as a hollowed abdomen, holes in the elytra and clean gaps where setae used to be. A damaged specimen cannot be restored.',
+  },
+  {
+    q: 'Should I quarantine new specimens?',
+    a: 'Yes. Every specimen arriving from another collection is a potential introduction. Keep it in a sealed box away from the main collection for two to three weeks while you watch for frass, or freeze it for 72 hours at −20 °C before it goes in. That single habit prevents most infestations.',
+  },
+  {
+    q: 'Does cedar or lavender work?',
+    a: 'Not reliably. Cedar chests and lavender sachets are pleasant and do deter some insects for a while, but the effect fades as the volatile oils evaporate, and neither kills eggs already inside a specimen. Use them as a supplement if you like, not as the control.',
+  },
+];
+
+const signs = [
+  ['Frass under a specimen', 'Dermestid beetle', 'Freeze the whole drawer for 72 h at −20 °C, then clean and re-check'],
+  ['Hollow abdomen, clean holes', 'Dermestid larvae', 'Damage is permanent — isolate, freeze, discard badly infested specimens'],
+  ['Tiny pale wingless insects moving on labels', 'Booklice (Psocoptera)', 'Lower humidity below 50% and freeze; they feed on mould, not the specimen'],
+  ['White fuzzy growth on wings or labels', 'Mould', 'Get humidity under 50% immediately; isolate and dry before it spreads'],
+  ['Green crust around a pin', 'Verdigris, not a pest', 'Replace the brass pin with stainless — see the verdigris guide'],
+  ['Specimen rotating on its pin', 'Mechanical, not a pest', 'Re-pin or brace; a bent pin is not an infestation'],
+];
+---
+
+<ContentPage
+  routeId="guide-pest-and-humidity-control"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Dermestid beetles, booklice and mould are the three things that destroy dry insect collections. Here is how to keep humidity in range, how to run a freezer cycle that actually kills pests, and how to tell damage from corrosion."
+>
+  <p>
+    A dry insect collection is a concentrated supply of protein and fat, stored in the dark at room temperature —
+    exactly what dermestid beetles are adapted to eat. The good news is that the three threats are all controlled by
+    the same two levers: humidity and temperature. Get those right and a collection will outlive you.
+  </p>
+
+  <h2>Target humidity: 40–50%</h2>
+  <p>
+    Relative humidity is the number that matters. Above 60%, mould spores germinate, booklice multiply and brass
+    pins begin to corrode. Below 35%, labels curl and become brittle, pinned joints snap and static electricity
+    sends loose specimens skittering across the drawer. The band between 40% and 50% is stable for specimens,
+    labels, pins and woodwork alike.
+  </p>
+  <p>
+    Measure it where the specimens are, not where the room is: a hygrometer inside a closed drawer reads a
+    different number from one on the wall. Silica gel conditioned to about 45% (rather than bone dry) buffers the
+    drawer against swings, which matter more than the absolute value — a drawer that swings from 30% to 70% every
+    week is worse than one that sits at 55% all year.
+  </p>
+
+  <h2>Dermestid beetles</h2>
+  <p>
+    Dermestids — <em>Anthrenus</em> species in temperate regions, <em>Trogoderma</em> and <em>Dermestes</em> in
+    warmer and drier ones — are the main destroyers of insect collections worldwide. The adults are small mottled
+    brown beetles that fly in through window gaps; the larvae are bristly, brown, 3–5 mm long, and do the damage.
+    They eat dried muscle, fat and connective tissue, and they will hollow out an abdomen in a fortnight.
+  </p>
+  <p>
+    The first sign is usually frass: a fine brown dust of droppings and chewed fibres under the specimen, plus shed
+    larval skins. By the time the abdomen is hollow the specimen is unrecoverable — the diagnostic characters of
+    many species are inside it.
+  </p>
+
+  <h2>The freezer protocol</h2>
+  <ol>
+    <li>Put the specimens (or the whole unit tray) in a sealed zip bag, then in a second bag. The double bag is what stops condensation forming on the wings when the specimen warms up.</li>
+    <li>Freeze at −20 °C for at least 72 hours. A domestic chest freezer at −18 °C is acceptable; give it four days.</li>
+    <li>Take the bags out and leave them sealed at room temperature for 24 hours.</li>
+    <li>Open, check for frass, and only then integrate into the collection.</li>
+  </ol>
+  <p>
+    Freezing kills eggs, larvae, pupae and adults, but not the spores of mould, and it does not undo damage. Repeat
+    the cycle once a year as a routine, and always for incoming material. Do not repeatedly freeze and thaw a
+    specimen for fun: each cycle stresses pins and setae.
+  </p>
+
+  <h2>Mould and booklice</h2>
+  <p>
+    Mould needs humidity above about 65%. If you see white fuzzy growth on a wing or a label, isolate the drawer,
+    drop the humidity immediately with conditioned silica gel, and dry the affected specimens in moving air at room
+    temperature. Do not wipe mould off a wing — you will remove the scales with it.
+  </p>
+  <p>
+    Booklice (Psocoptera) are tiny pale wingless insects that graze on mould and on starch in old paper. They do
+    not eat specimens directly, but an outbreak of booklice means the humidity is too high and the mould is already
+    there. Fixing the humidity fixes the booklice.
+  </p>
+
+  <h2>Diagnosing what you are looking at</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>What you see</th><th>What it is</th><th>What to do</th></tr>
+      </thead>
+      <tbody>
+        {
+          signs.map((row) => (
+            <tr>
+              <td>{row[0]}</td>
+              <td>{row[1]}</td>
+              <td>{row[2]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Storage choices that reduce pest risk</h2>
+  <p>
+    Pest risk is largely a function of how sealed and how inspectable your storage is. A sealed Cornell drawer with
+    unit trays keeps specimens in a gasket-lined box you can inspect tray by tray; a
+    <a href="/guides/riker-mount-vs-cornell-drawer/">Riker mount</a> is sealed by its glass lid and cotton batting
+    and is excellent for display, but harder to inspect and impossible to reorganise. Card trays inside a
+    pest-tight cabinet are the museum standard for a reason.
+  </p>
+  <p>
+    Keep the collection away from windows, kitchens and any source of steam; keep it off the floor; and put sticky
+    monitoring traps in the corners of the cabinet so that an outbreak is detected while it is still one specimen
+    deep. Quarantine new material — three weeks in a sealed box, or a freezer cycle — before it goes anywhere near
+    the main collection.
+  </p>
+
+  <h2>Corrosion is not a pest</h2>
+  <p>
+    Green crust around a pin, orange stains on a label and a specimen that has turned greasy are chemistry, not
+    biology. That is covered in
+    <a href="/guides/verdigris-and-pin-corrosion/">verdigris and pin corrosion</a>. If you are storing beetles in
+    particular, read that guide before you buy another packet of brass pins.
+  </p>
+</ContentPage>

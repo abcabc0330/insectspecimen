@@ -1,0 +1,160 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import archive from '../../../data/specimen-archive.json';
+
+interface ArchiveItem {
+  slug: string;
+  commonName: string;
+  scientificName: string;
+  summary: string;
+  conservation?: { citesAppendix?: string; iucnStatus?: string; sourcingNote?: string };
+  morphology?: {
+    wingspanMm?: { min: number; max: number };
+    bodyLengthMm?: { min: number; max: number };
+  };
+}
+
+const archiveItems = archive.items as unknown as ArchiveItem[];
+
+const orderPages = [
+  {
+    href: '/specimens/lepidoptera/',
+    title: 'Lepidoptera — butterflies and moths',
+    desc: 'Morphology, wingspan ranges, spreading-board practice, storage and labelling for butterflies and moths.',
+  },
+  {
+    href: '/specimens/coleoptera/',
+    title: 'Coleoptera — beetles',
+    desc: 'Body length ranges, elytra and horn morphology, pinning positions, grease and verdigris risk.',
+  },
+];
+
+const species = archiveItems.map((item) => ({
+  href: item.slug,
+  title: item.scientificName,
+  common: item.commonName,
+  summary: item.summary,
+  cites: item.conservation?.citesAppendix ?? 'Not listed',
+  size: item.morphology?.wingspanMm
+    ? `${item.morphology.wingspanMm.min}–${item.morphology.wingspanMm.max} mm wingspan`
+    : item.morphology?.bodyLengthMm
+      ? `${item.morphology.bodyLengthMm.min}–${item.morphology.bodyLengthMm.max} mm body length`
+      : '',
+}));
+
+const faq = [
+  {
+    q: 'What is the specimen catalogue?',
+    a: 'It is a reference section, not a shop listing. Each page documents a taxon or an order the way a collection record should: taxonomy, diagnostic features, size range, conservation status, pinning and storage notes, and a label preset you can copy into the label generator.',
+  },
+  {
+    q: 'Are the specimens shown here for sale?',
+    a: 'No. The catalogue is reference material. Preserved specimens and displays are in the shop sections of the site, and the sourcing note on each species page explains where commercial stock normally comes from.',
+  },
+  {
+    q: 'Where do the images come from?',
+    a: 'The figures on these pages are CSS illustrations drawn for the site, not photographs. We would rather draw a silhouette than publish a photograph whose licence we cannot verify, and we do not hotlink images from other sites. See the disclaimer for our image licensing position.',
+  },
+  {
+    q: 'How do I check whether a species needs a CITES permit?',
+    a: 'Use the CITES checker for the taxa covered there, then confirm on the official checklist. Every species page links to the checker entry for that taxon, and the shipping and permits guide explains what the appendix actually means in practice.',
+  },
+];
+---
+
+<ContentPage
+  routeId="specimens-index"
+  variant="wide"
+  faq={faq}
+  updated="2026-12-24"
+  lead="Reference pages for the orders and species in the catalogue: morphology, size ranges, conservation status, pinning and storage notes, and a label preset for each featured species."
+  lead2="These pages are documentation, not product listings. Every fact is tied to a citation or a curation note, and every figure is a drawn illustration rather than a photograph."
+>
+  <section class="section-block">
+    <h2>Orders</h2>
+    <p class="section-note">
+      Two orders carry almost all of the specimen trade, and they behave differently enough to need separate pages:
+      Lepidoptera are set on a spreading board and their value is in the wing surface; Coleoptera are pinned through
+      the elytra and their value is in the horn and body structure.
+    </p>
+    <div class="index-grid">
+      {
+        orderPages.map((page) => (
+          <article class="index-card">
+            <div class="meta">Order</div>
+            <h3>{page.title}</h3>
+            <p>{page.desc}</p>
+            <a href={page.href}>Open the {page.title.split(' —')[0]} page →</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>Featured species</h2>
+    <p class="section-note">
+      Full reference pages with taxonomy, size range, recommended pin gauge, care notes and a label preset.
+    </p>
+    <div class="index-grid">
+      {
+        species.map((sp) => (
+          <article class="index-card">
+            <div class="meta">{sp.size}</div>
+            <h3><em>{sp.title}</em></h3>
+            <p><strong>{sp.common}</strong> — {sp.summary}</p>
+            <a href={sp.href}>Open the species page →</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>How to read a catalogue page</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Section</th><th>What it tells you</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Taxonomy</strong></td>
+            <td>Kingdom to species, with the author and year and the parenthesis rule explained.</td>
+          </tr>
+          <tr>
+            <td><strong>Size</strong></td>
+            <td>Wingspan or body length range in millimetres, measured the way the group is normally measured.</td>
+          </tr>
+          <tr>
+            <td><strong>Pin gauge</strong></td>
+            <td>The gauge and length that suit the body, and where the pin enters the specimen.</td>
+          </tr>
+          <tr>
+            <td><strong>Conservation</strong></td>
+            <td>CITES appendix and IUCN status, with a link to the CITES checker entry.</td>
+          </tr>
+          <tr>
+            <td><strong>Care</strong></td>
+            <td>Storage, handling, pest risk and the specific failure mode for that group.</td>
+          </tr>
+          <tr>
+            <td><strong>Label preset</strong></td>
+            <td>Type size, page size, columns, margins, date style and coordinate format for that specimen.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>Tools used on these pages</h2>
+    <div class="inline-links">
+      <a href="/tools/pin-size-calculator/">Pin size calculator</a>
+      <a href="/tools/label-generator/">Specimen label generator</a>
+      <a href="/tools/cites-checker/">CITES checker</a>
+      <a href="/tools/coordinates-converter/">Coordinates converter</a>
+      <a href="/resources/glossary/">Glossary</a>
+    </div>
+  </section>
+</ContentPage>

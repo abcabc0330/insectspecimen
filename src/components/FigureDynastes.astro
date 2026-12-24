@@ -1,0 +1,69 @@
+---
+/**
+ * Drawn illustration of a male Dynastes hercules (dorsal view), pinned through the
+ * right elytron — the beetle's right, which is on the viewer's left in a dorsal view.
+ * SVG drawn for this site — no photograph, no third-party image.
+ */
+---
+
+<div class="specimen-figure">
+  <svg
+    class="sil-svg"
+    viewBox="0 0 240 200"
+    role="img"
+    aria-label="Drawn diagram of a male Hercules beetle in dorsal view with long thoracic and cephalic horns, pinned through the right elytron, with a data label below"
+  >
+    <defs>
+      <linearGradient id="elytraOlive" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8a8642"></stop>
+        <stop offset="100%" stop-color="#3a3a1a"></stop>
+      </linearGradient>
+      <linearGradient id="pronotumDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3a3a20"></stop>
+        <stop offset="100%" stop-color="#1a1a0e"></stop>
+      </linearGradient>
+    </defs>
+
+    <!-- legs -->
+    <g stroke="#2b2b18" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <path d="M96 94 L64 86"></path>
+      <path d="M94 120 L62 124"></path>
+      <path d="M96 146 L70 160"></path>
+      <path d="M144 94 L176 86"></path>
+      <path d="M146 120 L178 124"></path>
+      <path d="M144 146 L170 160"></path>
+    </g>
+
+    <!-- elytra -->
+    <path
+      d="M120 80 C 152 80, 167 98, 167 126 C 167 156, 148 170, 120 170 C 92 170, 73 156, 73 126 C 73 98, 88 80, 120 80 Z"
+      fill="url(#elytraOlive)"
+      stroke="#2a2a12"
+      stroke-width="1.2"></path>
+    <line x1="120" y1="82" x2="120" y2="170" stroke="#2a2a12" stroke-width="1"></line>
+
+    <!-- pin through the right elytron (viewer's left) -->
+    <line x1="104" y1="8" x2="104" y2="192" stroke="#9aa0a6" stroke-width="2"></line>
+    <circle cx="104" cy="8" r="3.2" fill="#b9bec3"></circle>
+
+    <!-- head -->
+    <ellipse cx="120" cy="46" rx="12" ry="8" fill="#1a1a0e"></ellipse>
+
+    <!-- pronotum -->
+    <path
+      d="M120 42 C 140 42, 152 56, 152 72 C 152 84, 138 90, 120 90 C 102 90, 88 84, 88 72 C 88 56, 100 42, 120 42 Z"
+      fill="url(#pronotumDark)"
+      stroke="#1a1a0e"
+      stroke-width="1"></path>
+
+    <!-- thoracic horn: long, sweeping up and to the left, with an upturned tip -->
+    <path d="M110 50 C 98 36, 88 22, 83 4 C 87 2, 92 2, 95 5 C 99 22, 108 36, 122 50 Z" fill="#15150a"></path>
+    <!-- cephalic horn: from the head, curving up to the right of the thoracic horn -->
+    <path d="M128 48 C 134 34, 136 18, 131 3 C 135 2, 140 3, 142 6 C 146 21, 144 38, 134 52 Z" fill="#22220f"></path>
+    <!-- small tooth on the underside of the thoracic horn -->
+    <path d="M96 30 L 104 36 L 96 40 Z" fill="#15150a"></path>
+  </svg>
+
+  <div class="sil-label" aria-hidden="true"></div>
+  <p class="fig-cap"><slot /></p>
+</div>

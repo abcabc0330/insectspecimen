@@ -6,7 +6,7 @@
   "description": "insectspecimen.com — static Astro site + entomology tools",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && tsx scripts/build-seo.ts --sitemap --out dist/sitemap.xml",
     "preview": "astro preview",
     "validate": "tsx scripts/validate-datasets.ts",
     "seo": "tsx scripts/build-seo.ts",

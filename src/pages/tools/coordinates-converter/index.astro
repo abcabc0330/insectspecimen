@@ -1,0 +1,520 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { getRoute, site } from '../../../lib/routes';
+
+const route = getRoute('tool-coordinates-converter');
+
+const jsonLd = {
+  '@type': 'WebApplication',
+  '@id': `${site.baseUrl}${route.slug}#main`,
+  name: 'GPS Coordinates Converter',
+  url: `${site.baseUrl}${route.slug}`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (browser)',
+  browserRequirements: 'Requires JavaScript',
+  description:
+    'Convert GPS coordinates between decimal degrees and degrees-minutes-seconds in both directions, format them for collection locality labels, and batch-convert a pasted list to TSV.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isPartOf: { '@type': 'WebSite', name: site.brand, url: `${site.baseUrl}/` },
+};
+
+const faq = [
+  {
+    q: 'How many decimal places should a locality label carry?',
+    a: 'Four decimal places is about 11 metres on the ground and is the usual convention on specimen labels; five or six is fine if your GPS or phone gives it. More than six is false precision — a handheld GPS with ±5 m accuracy cannot support it, and it just makes the label longer.',
+  },
+  {
+    q: 'How many seconds of arc is one millimetre on a label?',
+    a: 'None — the coordinates are geographic, not printed. The relevant question is what precision means in the field: 1 second of latitude is about 31 m, 0.1 second is about 3 m, and 0.0001° is about 11 m. So DMS to a tenth of a second and decimal to four places carry roughly the same information.',
+  },
+  {
+    q: 'Should the hemisphere letter come before or after the number?',
+    a: 'Both conventions are in use, but the common museum style is a trailing letter with a degree sign: 24°57\u203204.3\u2033N, 98°45\u203200.0\u2033E. Trailing letters are what most label software and databases expect. If you use negative decimals instead, put the minus sign on the number and drop the letter — never both.',
+  },
+  {
+    q: 'Can I paste a whole list of coordinates in?',
+    a: 'Yes. The batch box takes one coordinate pair per line in decimal, DMS or mixed format, separated by a comma, tab, semicolon or space, and converts the lot to a table you can copy as TSV for a spreadsheet.',
+  },
+  {
+    q: 'Does this upload my coordinates anywhere?',
+    a: 'No. The conversion runs entirely in your browser with plain JavaScript; nothing is sent to a server, and there is no account or cookie involved. That matters when the localities are unpublished collecting sites.',
+  },
+];
+
+const examples = [
+  { raw: '24.9512, 98.7500', note: 'decimal pair' },
+  { raw: "24°57'04.3\"N, 98°45'00.0\"E", note: 'DMS with hemispheres' },
+  { raw: '-33.8651, 151.2094', note: 'southern / eastern hemisphere' },
+  { raw: 'N 24 57 4.3  E 98 45 0.0', note: 'spaced DMS' },
+];
+---
+
+<ContentPage
+  routeId="tool-coordinates-converter"
+  variant="wide"
+  jsonLd={jsonLd}
+  faq={faq}
+  updated="2026-12-24"
+  lead="Convert GPS coordinates between decimal degrees and degrees-minutes-seconds in both directions, format them the way collection locality labels expect, and batch-convert a pasted list."
+  lead2="Typing in either field updates the other. Nothing you enter leaves the page."
+>
+  <div class="tool-layout">
+    <form class="tool-card" id="cc-form" autocomplete="off" onsubmit="return false">
+      <h2>Single conversion</h2>
+
+      <div class="field-row">
+        <label for="latIn">Latitude</label>
+        <input type="text" id="latIn" value="24.9512" inputmode="text" spellcheck="false" />
+        <span class="hint">Decimal (24.9512 or -24.9512) or DMS (24°57'04.3"N). Hemisphere letter optional.</span>
+      </div>
+
+      <div class="field-row">
+        <label for="lonIn">Longitude</label>
+        <input type="text" id="lonIn" value="98.75" inputmode="text" spellcheck="false" />
+        <span class="hint">Decimal (98.75) or DMS (98°45'00.0"E).</span>
+      </div>
+
+      <p class="tool-note" id="cc-error" role="alert" style="color:#a51c1c"></p>
+
+      <div class="result-box">
+        <div class="result-head" id="cc-label-line">24°57'04.3"N, 98°45'00.0"E</div>
+        <div class="result-sub">Label-ready pair, trailing hemispheres</div>
+        <ul class="result-list">
+          <li>
+            <span>Latitude, DMS</span>
+            <span id="out-lat-dms">—</span>
+          </li>
+          <li>
+            <span>Longitude, DMS</span>
+            <span id="out-lon-dms">—</span>
+          </li>
+          <li>
+            <span>Latitude, decimal</span>
+            <span id="out-lat-dec">—</span>
+          </li>
+          <li>
+            <span>Longitude, decimal</span>
+            <span id="out-lon-dec">—</span>
+          </li>
+          <li>
+            <span>Signed decimal pair</span>
+            <span id="out-pair-dec">—</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-quiet" data-copy="out-lat-dms">Copy lat DMS</button>
+        <button type="button" class="btn-quiet" data-copy="out-lon-dms">Copy lon DMS</button>
+        <button type="button" class="btn-quiet" data-copy="out-pair-dec">Copy decimal pair</button>
+        <button type="button" class="btn-quiet" data-copy="cc-label-line">Copy label line</button>
+      </div>
+      <p class="copy-status" id="cc-copied" aria-live="polite"></p>
+
+      <h3>Examples to paste</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Input</th><th>Format</th></tr>
+          </thead>
+          <tbody>
+            {
+              examples.map((ex) => (
+                <tr>
+                  <td><code>{ex.raw}</code></td>
+                  <td>{ex.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <p>
+          Need the whole label, not just the numbers? The
+          <a href="/tools/label-generator/">specimen label generator</a> takes these coordinates, adds country,
+          locality, elevation, date and collector, and prints at true millimetre scale on A4 or Letter.
+        </p>
+      </div>
+    </form>
+
+    <div class="tool-card">
+      <h2>Batch convert</h2>
+      <div class="field-row">
+        <label for="batchIn">Paste coordinate pairs (one per line)</label>
+        <textarea id="batchIn" spellcheck="false" placeholder="24.9512, 98.7500
+24°57'04.3&quot;N, 98°45'00.0&quot;E
+-33.8651, 151.2094">24.9512, 98.7500
+24°57'04.3"N, 98°45'00.0"E
+-33.8651, 151.2094
+24.8801 102.8329</textarea
+        >
+        <span class="hint">Comma, tab, semicolon or space separated. Mixed formats are fine.</span>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-quiet" id="batch-run">Convert all</button>
+        <button type="button" class="btn-quiet" id="batch-copy">Copy TSV</button>
+        <button type="button" class="btn-quiet" id="batch-clear">Clear</button>
+      </div>
+      <p class="copy-status" id="batch-status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Lat (dec)</th>
+              <th>Lon (dec)</th>
+              <th>Lat DMS</th>
+              <th>Lon DMS</th>
+            </tr>
+          </thead>
+          <tbody id="batch-body">
+            <tr><td colspan="5">Press “Convert all”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tool-note" id="batch-note"></p>
+    </div>
+  </div>
+
+  <article class="prose">
+    <h2>Why the format matters on a label</h2>
+    <p>
+      A locality label is the only part of a specimen that a future researcher cannot reconstruct. The specimen can
+      be re-identified, re-pinned and re-labelled for taxonomy, but if the coordinates are wrong, ambiguous or
+      missing, the record is worth much less. Two failure modes are common: a decimal coordinate with no hemisphere
+      information (so 24.9512 could be N or S), and a DMS string that mixes degrees, decimal minutes and decimal
+      seconds in a way no one can parse.
+    </p>
+    <p>
+      The convention that avoids both is to write latitude first, longitude second, each with a trailing hemisphere
+      letter, and to keep the same precision for both numbers. This converter normalises to that form: degrees
+      followed by minutes and seconds, each with two digits, seconds to one decimal place, and a hemisphere letter
+      glued to the end.
+    </p>
+
+    <h2>Hemispheres, signs and the minus rule</h2>
+    <p>
+      Latitude is positive north of the equator and negative south; longitude is positive east of the prime meridian
+      and negative west. That signed-decimal form is what GPS units, GeoJSON and most databases use. When you write a
+      label in DMS, the sign is replaced by a letter: N or S for latitude, E or W for longitude. Never use both a
+      minus sign and a hemisphere letter — <code>-24.9512°S</code> is a contradiction that a database will happily
+      store as an error.
+    </p>
+
+    <h2>What precision to print</h2>
+    <p>
+      Four decimal places (about 11 m) is the standard for a specimen label. DMS to a tenth of a second is
+      equivalent (about 3 m), so if your source is a phone or handheld GPS, either form is honest and anything
+      longer is not. Round rather than truncate, and do not silently add digits: printing
+      <code>24.951234</code> from a source that said <code>24.95</code> invents information.
+    </p>
+
+    <h2>Batch conversion</h2>
+    <p>
+      If you have a field notebook or a spreadsheet column of coordinates, paste them into the batch box and press
+      “Convert all”. Each line is parsed independently, so one bad line does not stop the rest; failures are
+      reported with their line number. The result table can be copied as tab-separated values straight into a
+      spreadsheet, which is usually the fastest route to a label list.
+    </p>
+
+    <h2>Related tools</h2>
+    <p>
+      Once the coordinates are right, take them to the <a href="/tools/label-generator/">specimen label generator</a>,
+      which accepts either format, formats them for the label, and prints at true millimetre scale. For the
+      conventions a data label should follow in full, see
+      <a href="/guides/locality-label-standards/">locality label standards</a>.
+    </p>
+  </article>
+</ContentPage>
+
+<script is:inline>
+  (function () {
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function pad2(n, decimals) {
+      var str = decimals ? Number(n).toFixed(decimals) : String(Math.floor(Number(n)));
+      while (str.split('.')[0].length < 2) str = '0' + str;
+      return str;
+    }
+
+    /** Parse decimal or DMS in either direction. Returns null if it cannot be parsed. */
+    function parseCoord(input, isLat) {
+      if (input === null || input === undefined) return null;
+      var s = String(input).trim();
+      if (!s) return null;
+      s = s.replace(/[\u00BA\u02DA]/g, '\u00b0').replace(/[\u2032\u2019\u2018]/g, "'").replace(/[\u2033\u201d\u201c]/g, '"');
+
+      var hemi = null;
+      var tail = s.match(/([NSEWnsew])\s*$/);
+      if (tail) {
+        hemi = tail[1].toUpperCase();
+        s = s.slice(0, tail.index);
+      }
+      var lead = s.match(/^\s*([NSEWnsew])[\s,]+/);
+      if (lead) {
+        hemi = hemi || lead[1].toUpperCase();
+        s = s.slice(lead[0].length);
+      }
+
+      var sign = 1;
+      if (/^\s*-/.test(s)) {
+        sign = -1;
+        s = s.replace(/^\s*-+/, '');
+      } else {
+        s = s.replace(/^\s*\+/, '');
+      }
+
+      var parts;
+      if (/[\u00b0'"]/.test(s)) {
+        parts = s
+          .replace(/"/g, '')
+          .split(/[\u00b0']/)
+          .map(function (t) {
+            return t.trim();
+          })
+          .filter(function (t) {
+            return t !== '';
+          });
+      } else {
+        parts = s.split(/[\s,]+/).filter(function (t) {
+          return t !== '';
+        });
+      }
+      if (!parts.length || parts.length > 3) return null;
+
+      var nums = parts.map(function (t) {
+        return parseFloat(t);
+      });
+      if (
+        nums.some(function (n) {
+          return !isFinite(n);
+        })
+      )
+        return null;
+      if (nums.length > 1 && (nums[1] < 0 || nums[1] >= 60)) return null;
+      if (nums.length > 2 && (nums[2] < 0 || nums[2] >= 60)) return null;
+
+      var dec = (nums[0] || 0) + (nums[1] || 0) / 60 + (nums[2] || 0) / 3600;
+      dec *= sign;
+      if (hemi === 'S' || hemi === 'W') dec = -Math.abs(dec);
+      if (hemi === 'N' || hemi === 'E') dec = Math.abs(dec);
+
+      var limit = isLat ? 90 : 180;
+      if (Math.abs(dec) > limit) return null;
+      return dec;
+    }
+
+    function toDms(dec, isLat) {
+      if (dec === null || !isFinite(dec)) return '';
+      var hemi = isLat ? (dec < 0 ? 'S' : 'N') : dec < 0 ? 'W' : 'E';
+      var a = Math.abs(dec);
+      var d = Math.floor(a);
+      var mFull = (a - d) * 60;
+      var m = Math.floor(mFull);
+      var sec = (mFull - m) * 60;
+      if (sec >= 59.95) {
+        sec = 0;
+        m += 1;
+      }
+      if (m >= 60) {
+        m = 0;
+        d += 1;
+      }
+      return d + '\u00b0' + pad2(m) + "'" + pad2(sec, 1) + '"' + hemi;
+    }
+
+    function toDecimalLabel(dec, isLat) {
+      if (dec === null || !isFinite(dec)) return '';
+      var hemi = isLat ? (dec < 0 ? 'S' : 'N') : dec < 0 ? 'W' : 'E';
+      return Math.abs(dec).toFixed(4) + '\u00b0' + hemi;
+    }
+
+    function signed(dec) {
+      return dec.toFixed(4);
+    }
+
+    function copyText(text, statusEl) {
+      function done(ok) {
+        statusEl.textContent = ok ? 'Copied: ' + text : 'Could not copy — select the text and copy manually.';
+        if (ok) {
+          window.setTimeout(function () {
+            statusEl.textContent = '';
+          }, 2500);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () {
+            done(true);
+          },
+          function () {
+            fallback();
+          }
+        );
+      } else {
+        fallback();
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          done(ok);
+        } catch (e) {
+          done(false);
+        }
+      }
+    }
+
+    /* ---------- single conversion ---------- */
+    function updateSingle() {
+      var lat = parseCoord(el('latIn').value, true);
+      var lon = parseCoord(el('lonIn').value, false);
+      var err = [];
+
+      if (el('latIn').value.trim() && lat === null) err.push('Latitude could not be read — check the format.');
+      if (el('lonIn').value.trim() && lon === null) err.push('Longitude could not be read — check the format.');
+      el('cc-error').textContent = err.join(' ');
+
+      var latDms = lat === null ? '—' : toDms(lat, true);
+      var lonDms = lon === null ? '—' : toDms(lon, false);
+      var latDec = lat === null ? '—' : toDecimalLabel(lat, true) + ' (' + signed(lat) + ')';
+      var lonDec = lon === null ? '—' : toDecimalLabel(lon, false) + ' (' + signed(lon) + ')';
+      var pairDec = lat === null || lon === null ? '—' : signed(lat) + ', ' + signed(lon);
+      var labelLine = lat === null || lon === null ? '—' : latDms + ', ' + lonDms;
+
+      el('out-lat-dms').textContent = latDms;
+      el('out-lon-dms').textContent = lonDms;
+      el('out-lat-dec').textContent = latDec;
+      el('out-lon-dec').textContent = lonDec;
+      el('out-pair-dec').textContent = pairDec;
+      el('cc-label-line').textContent = labelLine;
+    }
+
+    /* ---------- batch conversion ---------- */
+    var batchRows = [];
+
+    function runBatch() {
+      var raw = el('batchIn').value;
+      var lines = raw.split(/\r?\n/);
+      var body = el('batch-body');
+      body.innerHTML = '';
+      batchRows = [];
+      var bad = [];
+
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim();
+        if (!line) continue;
+
+        // Split into two coordinate candidates: on tab, semicolon, comma, or 2+ spaces.
+        var parts = line.split(/\t|;|\s{2,}|,(?=\s*[-\dNSEWnsew])/).map(function (t) {
+          return t.trim();
+        });
+        parts = parts.filter(function (t) {
+          return t !== '';
+        });
+
+        var lat = null;
+        var lon = null;
+        if (parts.length >= 2) {
+          lat = parseCoord(parts[0], true);
+          lon = parseCoord(parts[1], false);
+        }
+        if (lat === null || lon === null) {
+          // last resort: whitespace split into exactly two halves
+          var bits = line.split(/\s+/);
+          if (bits.length >= 2) {
+            var half = Math.ceil(bits.length / 2);
+            var a = parseCoord(bits.slice(0, half).join(' '), true);
+            var b = parseCoord(bits.slice(half).join(' '), false);
+            if (a !== null && b !== null) {
+              lat = a;
+              lon = b;
+            }
+          }
+        }
+
+        if (lat === null || lon === null) {
+          bad.push(i + 1);
+          continue;
+        }
+
+        var row = {
+          n: batchRows.length + 1,
+          latDec: signed(lat),
+          lonDec: signed(lon),
+          latDms: toDms(lat, true),
+          lonDms: toDms(lon, false),
+        };
+        batchRows.push(row);
+
+        var tr = document.createElement('tr');
+        [row.n, row.latDec, row.lonDec, row.latDms, row.lonDms].forEach(function (v, idx) {
+          var td = document.createElement('td');
+          td.textContent = String(v);
+          if (idx > 0) td.className = 'num';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      }
+
+      if (!batchRows.length) {
+        body.innerHTML = '<tr><td colspan="5">No coordinate pairs found.</td></tr>';
+      }
+      el('batch-status').textContent = '';
+      el('batch-note').textContent = bad.length
+        ? 'Converted ' + batchRows.length + ' pair(s). Could not parse line(s): ' + bad.join(', ') + '.'
+        : batchRows.length
+          ? 'Converted ' + batchRows.length + ' pair(s).'
+          : '';
+    }
+
+    el('batch-run').addEventListener('click', runBatch);
+    el('batch-clear').addEventListener('click', function () {
+      el('batchIn').value = '';
+      el('batch-body').innerHTML = '<tr><td colspan="5">Press “Convert all”.</td></tr>';
+      el('batch-status').textContent = '';
+      el('batch-note').textContent = '';
+    });
+    el('batch-copy').addEventListener('click', function () {
+      if (!batchRows.length) runBatch();
+      if (!batchRows.length) {
+        el('batch-status').textContent = 'Nothing to copy yet.';
+        return;
+      }
+      var lines = ['n\tlat_dec\tlon_dec\tlat_dms\tlon_dms'];
+      batchRows.forEach(function (r) {
+        lines.push([r.n, r.latDec, r.lonDec, r.latDms, r.lonDms].join('\t'));
+      });
+      copyText(lines.join('\n'), el('batch-status'));
+    });
+
+    el('latIn').addEventListener('input', updateSingle);
+    el('lonIn').addEventListener('input', updateSingle);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var text = el(btn.getAttribute('data-copy')).textContent;
+        if (!text || text === '—') {
+          el('cc-copied').textContent = 'Nothing to copy — enter a valid coordinate first.';
+          return;
+        }
+        copyText(text, el('cc-copied'));
+      });
+    });
+
+    updateSingle();
+    runBatch();
+  })();
+</script>
