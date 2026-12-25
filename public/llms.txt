@@ -1,0 +1,37 @@
+# InsectSpecimen — free entomology tools & curation guides
+
+> InsectSpecimen is a free, browser-based tool set for people who curate insect collections:
+> specimen label generation, pin sizing, coordinate conversion and CITES listing checks,
+> plus curation guides, a specimen reference catalogue and an entomology glossary.
+> Everything runs client-side. No sign-up, nothing uploaded.
+
+## Tools
+
+- [Specimen Label Generator](https://insectspecimen.com/tools/label-generator/): millimetre-accurate locality, determination and catalog-number labels on A4 or Letter; DMS and decimal coordinates; roman-numeral dates; vector PDF export and print CSS.
+- [Pin Size Calculator](https://insectspecimen.com/tools/pin-size-calculator/): insect pin gauge (#000–#5) from wingspan and body length, plus spreading-board slot width and Riker mount / Cornell drawer capacity.
+- [Coordinates Converter](https://insectspecimen.com/tools/coordinates-converter/): decimal ↔ degrees-minutes-seconds conversion in both directions with hemisphere handling and a batch TSV converter.
+- [CITES Checker](https://insectspecimen.com/tools/cites-checker/): look up a taxon against a curated snapshot of CITES Appendix I, II and III listings. Informational only — not legal advice; always verify officially.
+
+## Guides
+
+- [Locality Label Standards](https://insectspecimen.com/guides/locality-label-standards/): what a data label must contain and the conventions museums follow.
+- [Relaxing and Pinning](https://insectspecimen.com/guides/relaxing-and-pinning/): rehydrating dried specimens and pinning without damaging wings.
+- [Pest and Humidity Control](https://insectspecimen.com/guides/pest-and-humidity-control/): dermestid beetles, mould, target humidity, desiccants and freezing.
+- [Shipping and Permits](https://insectspecimen.com/guides/shipping-and-permits/): packing, declaring and documenting dried specimens for international post.
+- [Determination Labels](https://insectspecimen.com/guides/determination-labels/): the format of a determination label and how to cite an authority.
+- [Verdigris and Pin Corrosion](https://insectspecimen.com/guides/verdigris-and-pin-corrosion/): grease on beetles, verdigris, and choosing stainless or enamel pins.
+- [Riker Mount vs. Cornell Drawer](https://insectspecimen.com/guides/riker-mount-vs-cornell-drawer/): trade-offs between display mounts and storage drawers.
+- [ICZN Nomenclature Basics](https://insectspecimen.com/guides/iczn-nomenclature-basics/): formatting scientific names, subgenera, cf./aff., and parenthetical authorship.
+
+## Specimen catalogue
+
+- [Specimen Catalogue](https://insectspecimen.com/specimens/): reference index for the orders and species in the catalogue.
+- [Lepidoptera](https://insectspecimen.com/specimens/lepidoptera/): butterflies and moths — morphology, scale, care and labelling.
+- [Coleoptera](https://insectspecimen.com/specimens/coleoptera/): beetles — morphology, greasing risk, care and labelling.
+- [Morpho menelaus](https://insectspecimen.com/specimens/morpho-menelaus/): size range, recommended pin gauge, care notes and a label preset.
+- [Dynastes hercules](https://insectspecimen.com/specimens/dynastes-hercules/): size range, recommended pin gauge, care notes and a label preset.
+
+## Resources
+
+- [Entomology Glossary](https://insectspecimen.com/resources/glossary/): definitions for the terms on specimen labels and in curation guides.
+- [Disclaimer](https://insectspecimen.com/legal/disclaimer/): informational only — not legal or professional advice; CITES results must be independently verified.
